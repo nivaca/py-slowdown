@@ -44,8 +44,12 @@ SHAPES = {
     # Una cinta de marcador con un «+»: añadir un marcador.
     "bookmark": f'<g {_LINE}><path d="M6 3h9v18l-4.5-4-4.5 4z"/><path d="M19 6v6M16 9h6"/></g>',
     # Un velocímetro: la aguja, del centro a la escala.
-    "speed": (f'<g {_LINE}><path d="M4 17a8.5 8.5 0 1 1 16 0"/><path d="M12 15l4-6"/></g>'
-              '<circle cx="12" cy="15" r="1.8" fill="INK"/>'),
+    # Las velocidades: un velocímetro, su arco con cinco marcas, la aguja hacia lo rápido y su eje.
+    "speed": (f'<g {_LINE}><path d="M3.79 17.7A8.5 8.5 0 1 1 20.21 17.7"/>'
+              '<path stroke-width="1.5" d="M6.69 14.08L5.34 13.71M8.65 11.14L7.8 10.03M12 10V8.6'
+              'M15.35 11.14L16.2 10.03M17.31 14.08L18.66 13.71"/>'
+              '<path stroke-width="2.2" d="M12 15.5L16.15 10.89"/></g>'
+              '<circle cx="12" cy="15.5" r="2.1" fill="INK"/>'),
 }
 SIZES = (24, 29, 38, 48, 58, 76)  # (los de los botones, y el doble, para las pantallas de alta densidad)
 

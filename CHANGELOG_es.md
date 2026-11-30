@@ -5,6 +5,12 @@ AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
 [Codeberg](https://codeberg.org/nivaca/py-slowdown/releases) y
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
+## 2.1.1 — 2026-11-29
+
+- El botón de las velocidades tiene un velocímetro nuevo: un arco con cinco
+  marcas, la aguja hacia lo rápido y su eje. Slowdown para Android tiene el
+  mismo, en lugar de su botón Velocidades.
+
 ## 2.1.0 — 2026-11-29
 
 Mandos más grandes, como en Slowdown para Android.

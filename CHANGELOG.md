@@ -5,6 +5,12 @@ Debian package, the RPM, the wheel and the source, are on
 [Codeberg](https://codeberg.org/nivaca/py-slowdown/releases) and
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
+## 2.1.1 — 2026-11-29
+
+- The button of the speeds has a new speedometer: an arc with five ticks,
+  the needle pointing to the fast side, and its hub. Slowdown for Android
+  has the same one, in place of its button Speeds.
+
 ## 2.1.0 — 2026-11-29
 
 Larger controls, as in Slowdown for Android.

@@ -1019,7 +1019,9 @@ the default here, unlike on the phone, where Large is.  The sizes are
 always computed from the ones of the layout, so going back to Normal
 gives exactly what was there; the number inside a knob grows with it,
 and the button Tap, whose width is fixed to its longest text, is measured
-again with the larger letters.
+again with the larger letters.  In 2.1.1 the speedometer of the speeds
+was drawn again, with ticks on its arc and a heavier needle, and the
+Android version took it for its button Speeds, which had been a word.
 
 Testing
 -------

@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-slowdown
-Version:        2.1.0
+Version:        2.1.1
 Release:        1%{?dist}
 Summary:        Play audio slower or faster without changing its pitch
 
@@ -101,6 +101,9 @@ export HOME="$PWD/check-home"
 %lang(es) %{_mandir}/es/man1/py-slowdown.1*
 
 %changelog
+* Sun Nov 29 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 2.1.1-1
+- The button of the speeds: a new speedometer
+
 * Sun Nov 29 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 2.1.0-1
 - Settings > Size of the controls: the knobs and the buttons under the waveform
   1.15 or 1.3 times as large
