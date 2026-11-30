@@ -116,6 +116,8 @@ Lo que hace
 - Los atajos de teclado se pueden cambiar (Configuración > Atajos de
   teclado), también para un pedal de pie que mande teclas.
 - Interfaz en inglés y en español (Configuración > Idioma).
+- Las perillas y los botones bajo la forma de onda en tres tamaños
+  (Configuración > Tamaño de los mandos): Normal, Grande y Más grande.
 
 Teclado
 -------

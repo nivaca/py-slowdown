@@ -1941,3 +1941,21 @@ def test_silence_has_no_note(window, app, tmp_path):
     window.find_note()
     assert window.found is None and window.wave.note == "No clear note"
     assert window.notes_panel.found.text() == "—" and not window.a_tone_found.isEnabled()
+
+
+def test_size_of_the_controls(window, app):
+    from py_slowdown.window import PLAY_BIG, Knob
+
+    # Normal: as they were
+    assert window.a_control_sizes["normal"].isChecked()
+    assert window.speed_knob.width() == Knob.SIZE and window.b_play.iconSize().width() == PLAY_BIG
+    tap = window.b_tap.width()
+    window.a_control_sizes["larger"].trigger()
+    app.processEvents()
+    assert window.settings.value("controls/size") == "larger"
+    assert window.speed_knob.width() == round(Knob.SIZE * 1.3) == window.cent_dial.height()
+    assert window.b_play.iconSize().width() == round(PLAY_BIG * 1.3)
+    assert window.b_tap.width() > tap  # (su ancho fijo, con la letra mayor)
+    # y vuelve a lo de siempre
+    window.set_control_size("normal")
+    assert window.volume.width() == Knob.SIZE and window.b_eq.iconSize().width() == 24

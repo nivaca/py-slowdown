@@ -5,6 +5,16 @@ AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
 [Codeberg](https://codeberg.org/nivaca/py-slowdown/releases) y
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
+## 2.1.0 — 2026-11-29
+
+Mandos más grandes, como en Slowdown para Android.
+
+- Configuración > Tamaño de los mandos: las perillas, los íconos de los
+  botones bajo la forma de onda y los textos de esos botones como eran
+  (Normal), o 1,15 o 1,3 veces mayores (Grande, Más grande), para una
+  pantalla grande vista desde el atril, o una pantalla táctil. Las cifras
+  dentro de las perillas crecen con ellas.
+
 ## 2.0.0 — 2026-11-27
 
 La altura de un pasaje, seguida nota a nota, con el detector de la altura

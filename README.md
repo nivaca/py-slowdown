@@ -108,6 +108,8 @@ What it does
 - The keyboard shortcuts can be changed (Settings > Keyboard shortcuts),
   also for a foot pedal that sends keys.
 - Interface in English and in Spanish (Settings > Language).
+- The knobs and the buttons under the waveform in three sizes (Settings >
+  Size of the controls): Normal, Large and Larger.
 
 Keyboard
 --------

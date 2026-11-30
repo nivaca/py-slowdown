@@ -23,6 +23,7 @@ from PySide6.QtCore import QEvent, QObject, QPointF, QRectF, QSettings, QSize, Q
 from PySide6.QtGui import (QAction, QActionGroup, QColor, QFont, QIcon, QKeySequence, QPainter, QPainterPath,
                            QPalette, QPen)
 from PySide6.QtWidgets import (
+    QApplication,
     QCheckBox,
     QComboBox,
     QDial,
@@ -67,6 +68,8 @@ MAX_CENTS = 50  # cents, centésimas de semitono, arriba o abajo: más allá, el
 SPEED_PRESETS = (50, 60, 70, 75, 80, 90, 100, 110, 125, 150)
 COUNT_CHOICES = (1, 2, 3, 4, 5, 6, 7, 8, 12, 16)  # golpes de la cuenta previa, en su menú (el diálogo, de 1 a 16)
 NORMAL_VOLUME = 100  # por ciento: el sonido de la grabación, lo más que da la perilla
+# El tamaño de los mandos (Configuración): cuánto más grandes las perillas, los íconos y los textos de los botones
+CONTROL_SIZES = {"normal": 1.0, "large": 1.15, "larger": 1.3}
 BOOSTS = (1.2, 1.5, 1.8, 2.0, 2.5, 3.0)  # por cuánto puede multiplicar el sonido el refuerzo (Configuración)
 BOOST = 1.8  # el de siempre; la perilla no cambia de número
 OLD_MAX_VOLUME = 150  # por ciento: lo más que guardaban las versiones 1.3 (sin refuerzo, la perilla llegaba allí)
@@ -367,7 +370,8 @@ class Knob(QDial):
         painter.drawLine(point(angle, face * 0.84), point(angle, face - 1))
         # El valor, en el centro.
         font = painter.font()
-        font.setPixelSize(10)
+        # (la letra crece con la perilla, si los mandos se agrandaron)
+        font.setPixelSize(max(10, round(10 * min(self.width(), self.height()) / self.SIZE)))
         font.setBold(loud)
         painter.setFont(font)
         painter.setPen(WARNING if loud else palette.color(group, QPalette.ColorRole.ButtonText))
@@ -1078,7 +1082,7 @@ class Window(QMainWindow):
         self.speed_knob.detents = tuple(self.speed_presets())  # (las velocidades elegidas: topes de la perilla)
         self.boost.setChecked(self.settings.value("volume_boost", False, type=bool))
         self._show_eq()
-        self._draw_icons()
+        self.set_control_size(str(self.settings.value("controls/size", "normal")), save=False)  # (y los íconos)
         self.show_start()
         self.volume.setValue(int(self.settings.value("volume", NORMAL_VOLUME, type=int)))
         self._update_enabled()
@@ -1525,6 +1529,15 @@ class Window(QMainWindow):
             action.setChecked(seconds == self.skip)
             action.triggered.connect(lambda _=False, s=seconds: self._set_skip(s))
             group.addAction(action)
+        sizes = settings.addMenu(tr("Size of the &controls"))
+        group = QActionGroup(self)
+        self.a_control_sizes: dict[str, QAction] = {}
+        for key, name in (("normal", tr("Normal")), ("large", tr("Large")), ("larger", tr("Larger"))):
+            action = sizes.addAction(name)
+            action.setCheckable(True)
+            action.triggered.connect(lambda _=False, k=key: self.set_control_size(k))
+            group.addAction(action)
+            self.a_control_sizes[key] = action
         languages = settings.addMenu(tr("&Language"))
         group = QActionGroup(self)
         chosen = self.settings.value("interface", "")
@@ -2444,7 +2457,8 @@ class Window(QMainWindow):
         self._play_icons = {False: glyphs.icon("play", self.b_play.palette()),
                             True: glyphs.icon("pause", self.b_play.palette())}
         self.b_play.setIcon(self._play_icons[self.player.playing])
-        self.speaker.setPixmap(glyphs.icon("volume", self.speaker.palette()).pixmap(QSize(20, 20)))
+        side = round(20 * getattr(self, "control_scale", 1.0))
+        self.speaker.setPixmap(glyphs.icon("volume", self.speaker.palette()).pixmap(QSize(side, side)))
 
     def changeEvent(self, event) -> None:
         # Otro tema (claro u oscuro): los íconos propios, otra vez en sus colores.
@@ -2835,6 +2849,35 @@ class Window(QMainWindow):
         self._update_loop_saving()
         self._update_hearing_choices()
         self._update_play_button()
+
+    def set_control_size(self, key: str, save: bool = True) -> None:
+        """The knobs, the icons and the texts of the buttons under the waveform, as large as KEY says (Normal, as
+        they were; Large, 1.15 times; Larger, 1.3 times)."""
+        if key not in CONTROL_SIZES:
+            key = "normal"
+        if save:
+            self.settings.setValue("controls/size", key)
+        self.a_control_sizes[key].setChecked(True)
+        s = self.control_scale = CONTROL_SIZES[key]
+        for knob in (self.speed_knob, self.volume, self.semitone_dial, self.cent_dial):
+            knob.setFixedSize(round(Knob.SIZE * s), round(Knob.SIZE * s))
+        # los íconos, desde su tamaño de siempre
+        for button, base in ((self.b_play, PLAY_BIG), (self.b_start, PLAY_ICON), (self.b_back, PLAY_ICON),
+                             (self.b_stop, PLAY_ICON), (self.b_forward, PLAY_ICON), (self.b_end, PLAY_ICON),
+                             (self.b_mark, 24), (self.b_repeat, 24), (self.b_speeds, 24), (self.b_eq, 24)):
+            button.setIconSize(QSize(round(base * s), round(base * s)))
+        # los textos de los botones y del refuerzo, desde la letra de la aplicación
+        base = QApplication.font()
+        for widget in (self.b_normal, self.b_pitch, self.b_tap, self.boost):
+            font = QFont(base)
+            if base.pointSizeF() > 0:
+                font.setPointSizeF(base.pointSizeF() * s)
+            widget.setFont(font)
+        # (el ancho fijo de Tap, el de su texto más largo, crece con la letra)
+        if not hasattr(self, "_tap_width"):
+            self._tap_width = self.b_tap.minimumWidth()
+        self.b_tap.setFixedWidth(round(self._tap_width * s))
+        self._draw_icons()
 
     def _set_skip(self, seconds: float) -> None:
         self.skip = float(seconds)

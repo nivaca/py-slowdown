@@ -1577,4 +1577,20 @@
     <en>The spectrum of the selection, with its clearest peaks named; the dashed lines are the harmonics of the note found</en>
     <tr>El espectro de la selección, con sus picos más claros nombrados; las líneas discontinuas son los armónicos de la nota encontrada</tr>
   </text>
+  <text>
+    <en>Size of the &amp;controls</en>
+    <tr>&amp;Tamaño de los mandos</tr>
+  </text>
+  <text>
+    <en>Normal</en>
+    <tr>Normal</tr>
+  </text>
+  <text>
+    <en>Large</en>
+    <tr>Grande</tr>
+  </text>
+  <text>
+    <en>Larger</en>
+    <tr>Más grande</tr>
+  </text>
 </interface>

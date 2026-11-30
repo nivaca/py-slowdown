@@ -5,6 +5,16 @@ Debian package, the RPM, the wheel and the source, are on
 [Codeberg](https://codeberg.org/nivaca/py-slowdown/releases) and
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
+## 2.1.0 — 2026-11-29
+
+Larger controls, as in Slowdown for Android.
+
+- Settings > Size of the controls: the knobs, the icons of the buttons
+  under the waveform and the texts of those buttons as they were
+  (Normal), or 1.15 or 1.3 times as large (Large, Larger), for a large
+  screen seen from the music stand, or a touch screen. The numbers inside
+  the knobs grow with them.
+
 ## 2.0.0 — 2026-11-27
 
 The pitch of a passage, followed note by note, with the pitch detector of

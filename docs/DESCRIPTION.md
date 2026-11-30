@@ -9,7 +9,7 @@ again at a speed one can follow. It is an app for music, not for
 transcribing speech. It follows the shape of his other desktop
 programs, such as py-pdftools (a Qt window, an interface in English and
 Spanish, settings kept between sessions). Here I explain how it was made,
-in thirty-two stages.
+in thirty-three stages.
 
 py-slowdown is free software, under the GNU General Public License,
 version 3 or later. The stretching is done by the Rubber Band Library, by
@@ -1004,10 +1004,27 @@ string, so in a mix it follows only the strongest line, and where nothing
 is clearly periodic the curve has a gap; I prefer an honest gap to a
 wrong note. The result is kept in the `.slx` of the recording.
 
+
+33. Larger controls
+-------------------
+
+The Android version got a setting for the size of its knobs and buttons,
+since on a phone held beside an instrument they were small for a finger,
+and the same setting came here.  On the desktop the reasons are a large
+screen seen from the music stand, a few steps away, and a touch screen.
+Settings > Size of the controls leaves the knobs, the icons of the buttons
+under the waveform and the texts of those buttons as they were (Normal),
+or makes them 1.15 or 1.3 times as large (Large, Larger).  Normal stays
+the default here, unlike on the phone, where Large is.  The sizes are
+always computed from the ones of the layout, so going back to Normal
+gives exactly what was there; the number inside a knob grows with it,
+and the button Tap, whose width is fixed to its longest text, is measured
+again with the larger letters.
+
 Testing
 -------
 
-The program has 329 tests (`tests/`), which `tools/test.py` runs at once,
+The program has 330 tests (`tests/`), which `tools/test.py` runs at once,
 each file in a process of its own, in a few seconds; the `%check` of the
 RPM runs them the same way, with Fedora's Python, on the installed package. They read the five
 main kinds of files (WAV, FLAC, MP3, AAC and Opus), made by the tests
@@ -1052,4 +1069,4 @@ Rubber Band compiled for the AppImage; the AppImage was built and started
 with a file, the Debian package was built and its contents checked, the
 RPM was built (its tests need two Fedora packages not installed here), and
 the installer installed the program in a temporary home and removed it.
-The program has 93 text files and about 28,100 lines (18,200 of them in Python).
+The program has 93 text files and about 28,350 lines (18,250 of them in Python).
