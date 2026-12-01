@@ -36,9 +36,7 @@
 3. The installers for Windows and macOS are not published, since
    December 2026: not with each release, nor afterwards. Whoever needs one
    makes it from the source on that system, with
-   `tools/bundle-installer.py` (the README says how). Do not run
-   `tools/release.py --installers`, which would still add them to the
-   release of the tag.
+   `tools/bundle-installer.py` (the README says how).
 
    To check that they still build, run `.github/workflows/installers.yml`
    by hand on a branch (GitHub, Actions > installers > Run workflow): it
@@ -46,34 +44,6 @@
    Apple Silicon and one for Intel), each on its own system, installs each
    one, tries it and removes it, and keeps them only as artifacts of the
    run.
-
-## Signing the Windows installer with SignPath (not used)
-
-With no installer for Windows published, nothing is signed by SignPath, and
-the project was never set up there; the workflow skips those steps. This is
-kept in case it is wanted again. The installer for Windows would be signed
-with Authenticode by SignPath, for free, with SignPath Foundation's
-certificate; `CODE_SIGNING_POLICY.md` is the policy that SignPath asks for,
-and the README links to it. To set it up, once:
-
-1. Apply at https://signpath.org/apply, with the repository and that policy.
-2. When accepted, in SignPath: add the trusted build system "GitHub.com" to
-   the organization and link it to the project, install the SignPath GitHub
-   App (https://github.com/apps/signpath) on the repository, and paste
-   `packaging/signpath/artifact-configuration.xml` as the project's
-   artifact configuration. Turn on multi-factor authentication there (and on
-   GitHub, where it is already on).
-3. In the repository's settings on GitHub (Secrets and variables > Actions):
-   the secret `SIGNPATH_API_TOKEN` (a SignPath user that may submit), and
-   the variables `SIGNPATH_ORGANIZATION_ID`, `SIGNPATH_PROJECT_SLUG` and
-   `SIGNPATH_SIGNING_POLICY_SLUG`.
-
-From then on `installers.yml` sends each Windows installer to SignPath,
-waits for the approval, checks the signature (`Get-AuthenticodeSignature`)
-and installs the signed one to try it. Without those variables the steps
-are skipped. The release notes say, with the files: "Code signing policy:
-see CODE_SIGNING_POLICY.md", as SignPath asks for on the download pages.
-`tools/release.py --installers` then adds the GPG signatures, as before.
 
 ## What the RPM build needs
 

@@ -267,9 +267,9 @@ Uninstalling the program never removes them.
 Code signing policy
 -------------------
 
-No installer for Windows is published any more, so there is nothing for
-SignPath to sign with Authenticode. The GPG signatures of every release, the team roles and the
-privacy policy (the program never connects to the internet) are in
+No installer for Windows or macOS is published, so none is signed with
+Authenticode or by Apple. The GPG signatures of every release, the team
+roles and the privacy policy (the program never connects to the internet) are in
 [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
 
 License

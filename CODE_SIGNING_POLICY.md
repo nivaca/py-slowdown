@@ -1,20 +1,15 @@
 Code signing policy
 ===================
 
-Free code signing provided by [SignPath.io](https://about.signpath.io),
-certificate by [SignPath Foundation](https://signpath.org).
-
 What is signed
 --------------
 
 Since December 2026 the installers for Windows and macOS are not published
 with the releases. Whoever needs one makes it from the source, on that
-system, with `tools/bundle-installer.py` (see the README). So there is no
-installer for Windows that SignPath could sign with Authenticode: the
-workflow `.github/workflows/installers.yml` still has the steps to send one
-to SignPath, but it is run by hand only to check that the installers still
-build, and nothing it makes is published. An installer made anywhere else
-is not signed, neither by SignPath nor with the project's key.
+system, with `tools/bundle-installer.py` (see the README). No installer is
+signed with Authenticode or by Apple, nor with the project's key: the
+workflow `.github/workflows/installers.yml` is run by hand only to check
+that the installers still build, and nothing it makes is published.
 
 The libraries that an installer carries (Python, Qt, FFmpeg, NumPy,
 Rubber Band and the others, listed with their licences in
@@ -34,8 +29,7 @@ py-slowdown has one maintainer, who holds every role:
 - Approvers: [Nicolas Vaughan](https://github.com/nivaca)
 
 Changes proposed by anyone else (pull requests) are reviewed by him
-before they are merged. Multi-factor authentication is used for GitHub and
-for SignPath.
+before they are merged. Multi-factor authentication is used for GitHub.
 
 Privacy policy
 --------------

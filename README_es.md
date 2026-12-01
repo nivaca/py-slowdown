@@ -278,8 +278,8 @@ Desinstalar el programa nunca los quita.
 Política de firma de código (Code signing policy)
 -------------------------------------------------
 
-Ya no se publica ningún instalador para Windows, así que SignPath no tiene
-nada que firmar con Authenticode. Las firmas GPG de cada versión, los papeles del equipo y
+No se publica ningún instalador para Windows ni para macOS, así que ninguno
+va firmado con Authenticode ni por Apple. Las firmas GPG de cada versión, los papeles del equipo y
 la política de privacidad (el programa nunca se conecta a internet) están
 en [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
 

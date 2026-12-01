@@ -120,11 +120,13 @@ def test_installer_tool():
     compile((INSTALLER / "check.py").read_text(), "check.py", "exec")
 
 
-def test_workflow_and_release_agree():
-    """The names the workflow makes are those release.py --installers looks for."""
-    release = (ROOT / "tools" / "release.py").read_text()
+def test_workflow():
+    """El workflow hace los tres instaladores, solo a mano, y no publica nada."""
     workflow = (ROOT / ".github" / "workflows" / "installers.yml").read_text()
-    for suffix in ("windows-x64-setup.exe", "macos-arm64.dmg", "macos-x86_64.dmg"):
-        assert suffix in release
     assert "--system windows" in workflow and "--arch ${{ matrix.arch }}" in workflow
     assert "macos-15-intel" in workflow and "x86_64" in workflow
+    assert "workflow_dispatch" in workflow and "tags:" not in workflow
+    # (only artifacts: no upload to a release, no SignPath)
+    assert "contents: read" in workflow
+    assert "gh release" not in workflow and "signpath" not in workflow.lower()
+    assert "--installers" not in (ROOT / "tools" / "release.py").read_text()
