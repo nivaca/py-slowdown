@@ -17,6 +17,10 @@ la AppImage) y el Rubber Band de tools/build-libs.py:
   que se arrastra a Aplicaciones; la aplicación abre los archivos de audio («Abrir con» del Finder).
   Necesita macOS (hdiutil, codesign, y clang para el Rubber Band).
 
+Desde diciembre de 2026 estos instaladores no se publican con las versiones: quien necesite uno lo hace con
+este programa, en ese sistema (véase el README). GitHub los hace solo cuando se corre a mano
+.github/workflows/installers.yml, para comprobar que todavía se hacen.
+
 Los paquetes de Python se instalan con el Python del instalador cuando este corre en el sistema para el que
 es (así se hace en GitHub, en .github/workflows/installers.yml); en otro sistema, con --stage-only, uv los
 instala para esa plataforma, y queda solo la carpeta del instalador, para revisarla (y para las pruebas). El

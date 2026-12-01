@@ -1024,13 +1024,19 @@ was drawn again, with ticks on its arc and a heavier needle, and the
 Android version took it for its button Speeds, which had been a word.
 
 In December 2026 I stopped making the installers for Windows and macOS
-with every release. The tag no longer starts `installers.yml`; I start it
-myself, with `tools/release.py --installers`, only for the versions where
-I want them. Each run took half an hour or so, GitHub often had no Mac
-free and the release waited for one, and most releases changed little
-for those two systems. A release without them still has everything for
-Linux, and on Windows or macOS one takes the installers of an earlier
-release, or installs from the source.
+with every release. Each run took half an hour or so, GitHub often had no
+Mac free and the release waited for one, and most releases changed little
+for those two systems. The tag no longer starts `installers.yml`. At first
+I kept `tools/release.py --installers`, to make them only for the versions
+where I wanted them; the same day I decided not to publish them at all.
+Whoever needs one makes it from the source, on that system, with
+`tools/bundle-installer.py`: on Windows it needs Inno Setup, on macOS the
+command line tools of Xcode, and on both uv. The README and the manuals
+tell how. Such an installer carries no signature of mine, and SignPath,
+which I had prepared for the Windows one but never set up, has nothing to
+sign. I still run `installers.yml` by hand on a branch, to see that the
+installers build, install and run on the two systems; what it makes stays
+in the artifacts of the run.
 
 Testing
 -------

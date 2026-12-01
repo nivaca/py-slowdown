@@ -5,28 +5,28 @@
 #   Windows   py-slowdown-VERSION-windows-x64-setup.exe   (Inno Setup)
 #   macOS     py-slowdown-VERSION-macos-arm64.dmg, -macos-x86_64.dmg
 #
-# It runs only by hand, for the versions that get these installers.
-# tools/release.py --installers starts it on a tag: then they are added to the
-# release of the tag once tools/release.py has published it (it is waited for,
-# never made here), and release.py signs them and copies them to Codeberg. Run
-# on a branch ("Run workflow"), they are only kept as artifacts of the run. (The
-# installer for Linux, the .run, is made and signed by tools/release.py.)
+# Since December 2026 these installers are not published with the releases:
+# whoever needs one makes it on that system with tools/bundle-installer.py
+# (README). This workflow runs only by hand, on a branch ("Run workflow"), to
+# check that they still build, install and run; they are kept only as
+# artifacts of the run. (Its steps for a tag, which add them to the release,
+# and tools/release.py --installers, which starts it there, are no longer
+# used. The installer for Linux, the .run, is made and signed by
+# tools/release.py.)
 #
-# The installer for Windows is also signed with Authenticode by SignPath
-# (CODE_SIGNING_POLICY.md), once the repository has the variables
-# SIGNPATH_ORGANIZATION_ID, SIGNPATH_PROJECT_SLUG and
-# SIGNPATH_SIGNING_POLICY_SLUG and the secret SIGNPATH_API_TOKEN; each
-# request waits until it is approved on SignPath (up to four hours). Without
-# them, those steps are skipped and the installer is not signed.
+# The steps for SignPath (CODE_SIGNING_POLICY.md) are skipped: the repository
+# has none of the variables SIGNPATH_ORGANIZATION_ID, SIGNPATH_PROJECT_SLUG,
+# SIGNPATH_SIGNING_POLICY_SLUG nor the secret SIGNPATH_API_TOKEN, and with no
+# installer published there is nothing to sign.
 
 name: installers
 
 on:
-  # (only by hand, no longer with each tag: tools/release.py --installers starts it on the tag)
+  # (solo a mano, en una rama, para comprobar que se hacen; nada se publica)
   workflow_dispatch:
 
 permissions:
-  contents: write             # (to add them to the release)
+  contents: write             # (for the job release, on a tag, no longer used)
   actions: read               # (SignPath fetches the installer from the artifacts of the run)
 
 jobs:

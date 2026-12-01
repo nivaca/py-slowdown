@@ -190,11 +190,30 @@ The window is in English or Spanish. This manual describes version
 The releases are on GitHub and Codeberg (the addresses are on the first
 page). Each one has the packages for Linux below, and every file is
 signed: see section~\ref{sec:signatures}. The installers for Windows and
-macOS come only with some versions; when a release lacks them, take them
-from an earlier release that has them, or install the program from the
-source (see below). Each installer carries all the
-program needs, its own Python and libraries included; nothing else has to
-be installed.
+macOS are not published: whoever needs one makes it from the source, on
+that system (see below). Each installer carries all the program needs, its
+own Python and libraries included; nothing else has to be installed.
+
+\subsection{Windows and macOS: making the installer}
+
+\index{installer}\index{uv}%
+The installer is made with \texttt{tools/bundle-installer.py}, from the
+source (a clone, or the ZIP of a release unpacked), on the system it is
+for, with \texttt{uv} and an internet connection (it downloads its Python,
+the packages and the source of Rubber Band):
+
+\begin{quote}
+\texttt{uv run python tools/bundle-installer.py -{}-system windows}\\
+\texttt{uv run python tools/bundle-installer.py -{}-system macos}
+\end{quote}
+
+\noindent On Windows it needs Inno Setup~6 (\texttt{-{}-iscc} gives its
+\texttt{ISCC.exe} if it is not found); on macOS, the command line tools of
+Xcode (\texttt{xcode-select -{}-install}). On a Mac it makes the disk image
+for the kind of that Mac; \texttt{-{}-arch arm64} or \texttt{-{}-arch
+x86\_64} asks for the other. The installer is written in the folder
+\texttt{dist}. It carries no signature of the author; it is what the
+source gives.
 
 \subsection{Windows}
 
@@ -210,9 +229,7 @@ removed in \menu{Settings\then Apps}, as any other.
 \index{smartscreen@SmartScreen}%
 The installer is not signed with a certificate that Windows knows, so the
 first time Windows may say that it protected the computer
-(SmartScreen). \menu{More info\then Run anyway} goes on. The signature of
-section~\ref{sec:signatures} is what proves that the file is the one
-published.
+(SmartScreen). \menu{More info\then Run anyway} goes on.
 
 \subsection{macOS}
 
@@ -324,10 +341,7 @@ They are checked with the public key published with the release:
 \texttt{gpg -{}-verify FILE.asc FILE}
 \end{quote}
 
-\noindent The installers for Windows and macOS, which are made by GitHub,
-have their sums in \texttt{SHA256SUMS-installers}, also signed, in the
-releases that have them. The RPM is
-signed inside too; \texttt{dnf} checks it once the key is imported
+\noindent The RPM is signed inside too; \texttt{dnf} checks it once the key is imported
 (\texttt{sudo rpm -{}-import RPM-GPG-KEY-py-slowdown}).
 
 \section{Starting the program}

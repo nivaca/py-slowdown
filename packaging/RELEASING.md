@@ -33,35 +33,28 @@
    deleted at the end, once published: only the RPM is kept here, in
    `build/rpm/` and its copy in `dist/`.
 
-3. The installers for Windows and macOS are no longer made for each
-   release, only when wanted. Then:
+3. The installers for Windows and macOS are not published, since
+   December 2026: not with each release, nor afterwards. Whoever needs one
+   makes it from the source on that system, with
+   `tools/bundle-installer.py` (the README says how). Do not run
+   `tools/release.py --installers`, which would still add them to the
+   release of the tag.
 
-   ```bash
-   uv run python tools/release.py --installers
-   ```
+   To check that they still build, run `.github/workflows/installers.yml`
+   by hand on a branch (GitHub, Actions > installers > Run workflow): it
+   makes the installers for Windows (Inno Setup) and macOS (a `.dmg` for
+   Apple Silicon and one for Intel), each on its own system, installs each
+   one, tries it and removes it, and keeps them only as artifacts of the
+   run.
 
-   This starts `.github/workflows/installers.yml` on GitHub on the tag
-   (the tag no longer starts it), which makes the installers for Windows
-   (Inno Setup) and macOS (a `.dmg` for Apple Silicon and one for Intel),
-   each on its own system, installs each one, tries it, removes it, and
-   adds them to the release. It waits for that (half an hour or so), then
-   downloads them, signs them here (`FILE.asc`, and
-   `SHA256SUMS-installers` with its signature), checks each signature with
-   the published key, and attaches the signatures to GitHub's release and
-   the installers with their signatures to Codeberg's. Then it deletes
-   `build/installers/`: the forges have them.
+## Signing the Windows installer with SignPath (not used)
 
-   With SignPath set up (below), the Windows job waits for its signing
-   request to be approved: approve it on SignPath (signing requests of the
-   project py-slowdown) once `--installers` has started the run; it waits up
-   to four hours.
-
-## Signing the Windows installer with SignPath
-
-The installer for Windows is signed with Authenticode by SignPath, for free,
-with SignPath Foundation's certificate; `CODE_SIGNING_POLICY.md` is the
-policy that SignPath asks for, and the README links to it. To set it up,
-once:
+With no installer for Windows published, nothing is signed by SignPath, and
+the project was never set up there; the workflow skips those steps. This is
+kept in case it is wanted again. The installer for Windows would be signed
+with Authenticode by SignPath, for free, with SignPath Foundation's
+certificate; `CODE_SIGNING_POLICY.md` is the policy that SignPath asks for,
+and the README links to it. To set it up, once:
 
 1. Apply at https://signpath.org/apply, with the repository and that policy.
 2. When accepted, in SignPath: add the trusted build system "GitHub.com" to
@@ -100,15 +93,16 @@ instead of `ffmpeg-free`.)
 
 ## The installers for Windows and macOS
 
-`tools/bundle-installer.py` makes them, on their own systems (that is,
-on GitHub): a Python 3.14 of python-build-standalone, pinned with its
+`tools/bundle-installer.py` makes them, each on its own system (whoever
+needs one, or the workflow on GitHub when it is run by hand): a Python 3.14 of python-build-standalone, pinned with its
 SHA-256, with py-slowdown and its wheels installed into it, Qt trimmed as
 in the AppImage, and the Rubber Band of `tools/build-libs.py` (for
 Windows compiled with zig, from any system; for macOS with Apple's clang,
 on macOS). `--stage-only` lays out the folder of an installer on any
-system, to look at it. They are not signed by Microsoft or Apple (that
-needs paid certificates), so SmartScreen and Gatekeeper warn the first
-time; the manuals say what to do.
+system, to look at it. They are written in `dist/`. They are not signed
+by Microsoft or Apple (that needs paid certificates), nor with the
+project's GPG key, so SmartScreen and Gatekeeper warn the first time; the
+manuals say what to do.
 
 ## The libraries in the AppImage and the Debian package
 

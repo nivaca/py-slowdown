@@ -155,22 +155,13 @@ Installing
 ----------
 
 The releases are on [GitHub](https://github.com/nivaca/py-slowdown/releases)
-and [Codeberg](https://codeberg.org/nivaca/py-slowdown/releases). Their
-installers carry all the program needs (their own Python, Qt, FFmpeg and
-Rubber Band), so nothing else has to be installed. The ones for Windows and
-macOS come only with some versions: when a release lacks them, take them
-from an earlier release that has them, or install the program from the
-source (below).
+and [Codeberg](https://codeberg.org/nivaca/py-slowdown/releases). They
+carry the packages for Linux, the wheel and the source. The installers for
+Windows and macOS are not published there: whoever needs one makes it from
+the source, on that system (see [Windows and macOS](#windows-and-macos)
+below). Each installer carries all the program needs (its own Python, Qt,
+FFmpeg and Rubber Band), so nothing else has to be installed.
 
-- **Windows** 10 or later: `py-slowdown-VERSION-windows-x64-setup.exe`. It
-  installs for you alone, without administrator's rights (or for everyone,
-  if you choose so), with a Start-menu entry and "Open with" for audio
-  files; it opens the `.slx` files too. The installer is not signed by Microsoft: if SmartScreen stops it,
-  choose *More info > Run anyway*.
-- **macOS** 13 or later: `py-slowdown-VERSION-macos-arm64.dmg` (Apple
-  Silicon) or `-macos-x86_64.dmg` (Intel). Drag py-slowdown to
-  Applications. It is not notarized by Apple: the first time, choose *Open
-  Anyway* in System Settings > Privacy & Security.
 - **Linux**: an RPM for Fedora (also in Copr: `sudo dnf copr enable
   nivaca/py-slowdown` and `sudo dnf install py-slowdown`), which uses
   Fedora's Rubber Band, PortAudio and ffmpeg; a Debian package for Debian
@@ -183,10 +174,37 @@ source (below).
 - The wheel and the source, for installing with pip.
 
 Every file is signed with the key in `packaging/RPM-GPG-KEY-py-slowdown`
-(`FILE.asc`, and `SHA256SUMS` with its signature; those of the installers
-for Windows and macOS, which GitHub makes, in `SHA256SUMS-installers`, in
-the releases that have them):
+(`FILE.asc`, and `SHA256SUMS` with its signature):
 `gpg --import RPM-GPG-KEY-py-slowdown`, then `gpg --verify FILE.asc FILE`.
+
+### Windows and macOS
+
+The installer is made with `tools/bundle-installer.py`, from the source (a
+clone, or the ZIP of a release unpacked), on the system it is for, with
+[uv](https://docs.astral.sh/uv/) and an internet connection (it downloads
+its Python, the packages and the source of Rubber Band):
+
+    uv run python tools/bundle-installer.py --system windows
+    uv run python tools/bundle-installer.py --system macos [--arch arm64|x86_64]
+
+On Windows it needs [Inno Setup](https://jrsoftware.org/isinfo.php) 6
+(`--iscc` gives its `ISCC.exe` if it is not found); on macOS, the command
+line tools of Xcode (`xcode-select --install`), for clang, `hdiutil` and
+`codesign`. The installer is written in `dist/`:
+
+- **Windows** 10 or later: `py-slowdown-VERSION-windows-x64-setup.exe`. It
+  installs for you alone, without administrator's rights (or for everyone,
+  if you choose so), with a Start-menu entry and "Open with" for audio
+  files; it opens the `.slx` files too. It is not signed by Microsoft: if
+  SmartScreen stops it, choose *More info > Run anyway*.
+- **macOS** 13 or later: `py-slowdown-VERSION-macos-arm64.dmg` (Apple
+  Silicon) or `-macos-x86_64.dmg` (Intel; by default, the kind of the Mac
+  that makes it). Drag py-slowdown to Applications. It is not notarized by
+  Apple: the first time, choose *Open Anyway* in System Settings > Privacy
+  & Security.
+
+An installer made this way carries no signature of mine; it is what the
+source gives.
 
 From the source, with Python 3.14 or later, `install/install.sh` installs it
 for one user on Linux or macOS, in an environment of its own, with a menu
@@ -249,12 +267,10 @@ Uninstalling the program never removes them.
 Code signing policy
 -------------------
 
-Free code signing provided by [SignPath.io](https://about.signpath.io),
-certificate by [SignPath Foundation](https://signpath.org). The installer
-for Windows is signed with Authenticode, and only when GitHub builds it from
-this repository; every signing is approved by hand. What is signed, the
-team roles and the privacy policy (the program never connects to the
-internet) are in [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
+No installer for Windows is published any more, so there is nothing for
+SignPath to sign with Authenticode. The GPG signatures of every release, the team roles and the
+privacy policy (the program never connects to the internet) are in
+[CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
 
 License
 -------
