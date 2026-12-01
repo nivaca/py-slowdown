@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Publica una versión de py-slowdown en GitHub (con gh) y en Codeberg (con
-tea): la etiqueta vVERSIÓN (la versión de pyproject.toml), firmada, con el wheel, el
+"""Publica una versión de py-slowdown en GitHub (con gh) y en Codeberg (por
+su API, tools/codeberg.py): la etiqueta vVERSIÓN (la versión de pyproject.toml), firmada, con el wheel, el
 paquete del código, un ZIP del código, la AppImage, el paquete de Debian y el RPM firmado adjuntos (el RPM
 también en Copr), y el código de la biblioteca Rubber Band que llevan dentro la AppImage y el paquete de Debian
 (la GPL lo pide), cada uno con su firma (ARCHIVO.asc), con SHA256SUMS y su firma, y con la clave pública que
@@ -20,7 +20,7 @@ En orden, cada paso solo si hace falta:
 
 1. comprueba que el repositorio esté en main, sin nada por confirmar, que
    las versiones coincidan (pyproject.toml, __init__.py y, salvo con --no-rpm,
-   el spec), que las herramientas estén instaladas (gh, tea, gpg; salvo con
+   el spec), que las herramientas estén instaladas (gh, gpg; salvo con
    --no-rpm, rpmbuild y copr-cli) y que la clave de firma esté en gpg;
 2. corre las pruebas (salvo con --no-tests);
 3. hace el wheel y el paquete del código (uv build), el ZIP del código
@@ -75,7 +75,6 @@ DOI nuevo; con --zenodo-draft queda como borrador, para publicarlo a mano.
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import re
 import shlex
@@ -194,7 +193,7 @@ class Release:
     # -------------------------------------------------------------- checks
 
     def check(self):
-        tools = ["git", "uv"] + [t for t, f in (("gh", "github"), ("tea", "codeberg")) if f in self.forges]
+        tools = ["git", "uv"] + [t for t, f in (("gh", "github"),) if f in self.forges]
         tools += ["gpg"]
         if self.args.rpm:
             tools += ["rpmbuild", "rpmsign"] + ([] if self.args.no_copr else ["copr-cli"])
@@ -298,9 +297,9 @@ class Release:
 
     def notes(self, github: bool) -> list[str]:
         if self.args.notes_file:
-            return ["--notes-file" if github else "--note-file", self.args.notes_file]
+            return ["--notes-file", self.args.notes_file]
         if self.args.notes:
-            return ["--notes" if github else "--note", self.args.notes]
+            return ["--notes", self.args.notes]
         return ["--generate-notes"] if github else []
 
     def github(self, repo: str):
@@ -314,29 +313,24 @@ class Release:
                       "--verify-tag", *self.notes(True), "--repo", repo)
 
     def codeberg(self, repo: str):
-        where = ["--repo", repo, "--login", self.args.tea_login]
-        releases = self.tea_json("releases", "ls", "--limit", "50", *where)
-        if any(TAG in (r.get("tagname"), r.get("tag")) for r in releases):
-            names = {a.get("name") for a in self.tea_json("releases", "assets", "ls", TAG, *where)}
-            old = [Path(f).name for f in self.files if Path(f).name in names]
-            if old:
-                self.plan("Codeberg: remove the files of the same name (tea cannot replace them)", "tea",
-                          "releases", "assets", "delete", TAG, *old, "--confirm", *where)
-            self.plan("Codeberg: attach the files to the release", "tea", "releases", "assets", "create", TAG,
-                      *self.files, *where)
-        else:
-            assets = [a for f in self.files for a in ("--asset", f)]
-            self.plan("Codeberg: make the release", "tea", "releases", "create", "--tag", TAG, "--title", TITLE,
-                      *self.notes(False), *assets, *where)
+        # Por la API de Codeberg (tools/codeberg.py), no con tea
+        sys.path.insert(0, str(ROOT / "tools"))
+        import codeberg
 
-    def tea_json(self, *command) -> list[dict]:
-        """The rows tea gives in JSON, with its keys made plain ("tag-_name" is tagname)."""
-        out = self.read("tea", *command, "--output", "json")
+        codeberg.LOGIN = self.args.codeberg_login
+        tool = [sys.executable, "tools/codeberg.py", "--repo", repo, "--login", self.args.codeberg_login]
         try:
-            rows = json.loads(out or "[]")
-        except ValueError:
-            sys.exit(f"release.py: tea {' '.join(command)}: not JSON: {out[:200]}")
-        return [{re.sub("[^a-z]", "", k.lower()): v for k, v in r.items()} for r in rows]
+            exists = codeberg.release(repo, TAG) is not None
+        except codeberg.CodebergError as e:
+            sys.exit(f"release.py: {e}")
+        if exists:
+            # (codeberg.py borra antes los del mismo nombre: así se reemplazan)
+            self.plan("Codeberg: attach the files to the release (replacing those there)", *tool, "upload", TAG,
+                      *self.files)
+        else:
+            self.plan("Codeberg: make the release", *tool, "create", TAG, "--title", TITLE,
+                      *self.notes(False), *self.files)
+
 
     def copr(self):
         if self.args.no_build and not (ROOT / srpm()).is_file():
@@ -438,7 +432,9 @@ def main(argv=None):
                         help=f"move {TAG} to HEAD if it is on another commit (here and on the remotes), and "
                              "replace the files of the releases")
     parser.add_argument("--only", choices=("github", "codeberg"), help="publish on one forge only")
-    parser.add_argument("--tea-login", default="codeberg", help="the login of tea for Codeberg (default: codeberg)")
+    parser.add_argument("--codeberg-login", default="codeberg",
+                        help="the login of tea's configuration whose token reaches "
+                             "Codeberg's API (default: codeberg)")
     parser.add_argument("--no-zenodo", action="store_true",
                         help="don't upload build/zenodo/ to Zenodo (by default it is uploaded and "
                              "published, with the token in $ZENODO_TOKEN or the keyring)")
