@@ -9,11 +9,11 @@ Cada uno lleva un Python 3.14 del proyecto python-build-standalone
 paquetes instalados dentro (PyAV con su FFmpeg, NumPy, sounddevice con su PortAudio, PySide6 recortado como en
 la AppImage) y el Rubber Band de tools/build-libs.py:
 
-* Windows: dist/py-slowdown-VERSIÓN-windows-x64-setup.exe, hecho con Inno Setup
+* Windows: build/installers/py-slowdown-VERSIÓN-windows-x64-setup.exe, hecho con Inno Setup
   (packaging/installer/py-slowdown.iss): para el usuario (sin permisos de administrador) o para todos, con
   la entrada del menú Inicio, un ícono en el escritorio si se pide, py-slowdown en «Abrir con» de los
   archivos de audio y el desinstalador en Configuración > Aplicaciones. Necesita ISCC, es decir, Windows.
-* macOS: dist/py-slowdown-VERSIÓN-macos-ARQ.dmg (arm64 o x86_64), una imagen de disco con py-slowdown.app,
+* macOS: build/installers/py-slowdown-VERSIÓN-macos-ARQ.dmg (arm64 o x86_64), una imagen de disco con py-slowdown.app,
   que se arrastra a Aplicaciones; la aplicación abre los archivos de audio («Abrir con» del Finder).
   Necesita macOS (hdiutil, codesign, y clang para el Rubber Band).
 
@@ -45,7 +45,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DIST = ROOT / "dist"
+OUTPUT = ROOT / "build" / "installers"  # (no dist/, que guarda solo el RPM, el ZIP y el tar.gz)
 INSTALLER = ROOT / "packaging" / "installer"
 ICONS = ROOT / "src" / "py_slowdown" / "icons"
 VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
@@ -423,7 +423,7 @@ def build(system: str, arch: str, output: Path, stage_only: bool = False, iscc: 
         image = make_image(work, system, arch, native)
         path = build_windows(image, output, arch, iscc) if system == "windows" else build_macos(
             image, work, output, arch)
-    # Solo el de esta versión en dist/, por sistema y arquitectura
+    # Solo el de esta versión en build/installers/, por sistema y arquitectura
     for old in output.glob(name(system, arch).replace(VERSION, "*")):
         if old.name != path.name:
             old.unlink()
@@ -435,7 +435,8 @@ def main(argv=None) -> int:
                                      description="Make the installer of py-slowdown for Windows or macOS.")
     parser.add_argument("--system", choices=("windows", "macos"), required=True)
     parser.add_argument("--arch", help="x64 (Windows), arm64 or x86_64 (macOS); default: this machine's")
-    parser.add_argument("-o", "--output", type=Path, default=DIST, help="the folder to write it in (dist)")
+    parser.add_argument("-o", "--output", type=Path, default=OUTPUT,
+                        help="the folder to write it in (build/installers)")
     parser.add_argument("--stage-only", action="store_true",
                         help="only lay out the folder of the installer (on any system)")
     parser.add_argument("--iscc", help="the ISCC.exe of Inno Setup (default: found)")

@@ -44,7 +44,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $setup = (Get-ChildItem dist\*-windows-x64-setup.exe).FullName
+          $setup = (Get-ChildItem build\installers\*-windows-x64-setup.exe).FullName
           Start-Process -Wait -FilePath $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER', '/TASKS=openwith', '/LOG=install.log'
           $app = "$env:LOCALAPPDATA\Programs\py-slowdown"
           & "$app\python\python.exe" -s packaging\installer\check.py
@@ -74,7 +74,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: installer-windows
-          path: dist/*.exe
+          path: build/installers/*.exe
 
   macos:
     strategy:
@@ -99,7 +99,7 @@ jobs:
       - name: Install it, try it and remove it
         run: |
           set -ex
-          dmg=$(ls dist/*-macos-${{ matrix.arch }}.dmg)
+          dmg=$(ls build/installers/*-macos-${{ matrix.arch }}.dmg)
           hdiutil verify "$dmg"
           mount=$(mktemp -d)
           hdiutil attach "$dmg" -nobrowse -readonly -mountpoint "$mount"
@@ -117,4 +117,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: installer-macos-${{ matrix.arch }}
-          path: dist/*.dmg
+          path: build/installers/*.dmg

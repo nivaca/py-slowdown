@@ -69,7 +69,8 @@ SHA-256, with py-slowdown and its wheels installed into it, Qt trimmed as
 in the AppImage, and the Rubber Band of `tools/build-libs.py` (for
 Windows compiled with zig, from any system; for macOS with Apple's clang,
 on macOS). `--stage-only` lays out the folder of an installer on any
-system, to look at it. They are written in `dist/`. They are not signed
+system, to look at it. They are written in `build/installers/`, not in
+`dist/`. They are not signed
 by Microsoft or Apple (that needs paid certificates), nor with the
 project's GPG key, so SmartScreen and Gatekeeper warn the first time; the
 manuals say what to do.

@@ -1034,7 +1034,9 @@ added them to a release.
 Whoever needs one makes it from the source, on that system, with
 `tools/bundle-installer.py`: on Windows it needs Inno Setup, on macOS the
 command line tools of Xcode, and on both uv. The README and the manuals
-tell how. Such an installer carries no signature of mine. The steps for
+tell how. It is written in `build/installers/`, no longer in `dist/`,
+which keeps only the RPM, the source package and the ZIP. Such an
+installer carries no signature of mine. The steps for
 SignPath, which I had prepared for the Windows one but never set up, went
 out of the workflow too, with their configuration. I still run `installers.yml` by hand on a branch, to see that the
 installers build, install and run on the two systems; what it makes stays

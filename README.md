@@ -190,7 +190,7 @@ its Python, the packages and the source of Rubber Band):
 On Windows it needs [Inno Setup](https://jrsoftware.org/isinfo.php) 6
 (`--iscc` gives its `ISCC.exe` if it is not found); on macOS, the command
 line tools of Xcode (`xcode-select --install`), for clang, `hdiutil` and
-`codesign`. The installer is written in `dist/`:
+`codesign`. The installer is written in `build/installers/`:
 
 - **Windows** 10 or later: `py-slowdown-VERSION-windows-x64-setup.exe`. It
   installs for you alone, without administrator's rights (or for everyone,

@@ -199,7 +199,7 @@ Python, los paquetes y el código de Rubber Band):
 En Windows necesita [Inno Setup](https://jrsoftware.org/isinfo.php) 6
 (`--iscc` da su `ISCC.exe` si no lo encuentra); en macOS, las herramientas
 de línea de órdenes de Xcode (`xcode-select --install`), por clang,
-`hdiutil` y `codesign`. El instalador queda en `dist/`:
+`hdiutil` y `codesign`. El instalador queda en `build/installers/`:
 
 - **Windows** 10 o posterior: `py-slowdown-VERSIÓN-windows-x64-setup.exe`.
   Lo instala solo para usted, sin permisos de administrador (o para todos,
