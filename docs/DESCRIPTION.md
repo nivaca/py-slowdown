@@ -1023,6 +1023,15 @@ again with the larger letters.  In 2.1.1 the speedometer of the speeds
 was drawn again, with ticks on its arc and a heavier needle, and the
 Android version took it for its button Speeds, which had been a word.
 
+In December 2026 I stopped making the installers for Windows and macOS
+with every release. The tag no longer starts `installers.yml`; I start it
+myself, with `tools/release.py --installers`, only for the versions where
+I want them. Each run took half an hour or so, GitHub often had no Mac
+free and the release waited for one, and most releases changed little
+for those two systems. A release without them still has everything for
+Linux, and on Windows or macOS one takes the installers of an earlier
+release, or installs from the source.
+
 Testing
 -------
 

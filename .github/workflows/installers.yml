@@ -5,10 +5,11 @@
 #   Windows   py-slowdown-VERSION-windows-x64-setup.exe   (Inno Setup)
 #   macOS     py-slowdown-VERSION-macos-arm64.dmg, -macos-x86_64.dmg
 #
-# With each tag that is pushed, they are added to the release of the tag once
-# tools/release.py has published it (it is waited for, never made here); then
-# tools/release.py --installers signs them and copies them to Codeberg. Run by
-# hand ("Run workflow"), they are only kept as artifacts of the run. (The
+# It runs only by hand, for the versions that get these installers.
+# tools/release.py --installers starts it on a tag: then they are added to the
+# release of the tag once tools/release.py has published it (it is waited for,
+# never made here), and release.py signs them and copies them to Codeberg. Run
+# on a branch ("Run workflow"), they are only kept as artifacts of the run. (The
 # installer for Linux, the .run, is made and signed by tools/release.py.)
 #
 # The installer for Windows is also signed with Authenticode by SignPath

@@ -53,7 +53,8 @@
 
    With SignPath set up (below), the Windows job waits for its signing
    request to be approved: approve it on SignPath (signing requests of the
-   project py-slowdown) once the tag is pushed; it waits up to four hours.
+   project py-slowdown) once `--installers` has started the run; it waits up
+   to four hours.
 
 ## Signing the Windows installer with SignPath
 

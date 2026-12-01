@@ -188,8 +188,11 @@ La ventana está en inglés o en español. Este manual describe la versión
 
 \index{instalacion@instalación}%
 Las versiones están en GitHub y en Codeberg (las direcciones están en la
-primera página). Cada una trae los instaladores y paquetes que siguen, y
-todos los archivos van firmados: véase la sección~\ref{sec:firmas}. Cada
+primera página). Cada una trae los paquetes para Linux que siguen, y
+todos los archivos van firmados: véase la sección~\ref{sec:firmas}. Los
+instaladores para Windows y macOS vienen solo con algunas versiones; si una
+no los trae, se toman de una anterior que los tenga, o se instala el
+programa desde el código (véase más abajo). Cada
 instalador lleva todo lo que el programa necesita, su propio Python y sus
 bibliotecas incluidos; no hay que instalar nada más.
 
@@ -326,7 +329,8 @@ comprueban con la clave pública que se publica con la versión:
 \end{quote}
 
 \noindent Los instaladores para Windows y macOS, que hace GitHub, tienen
-sus sumas en \texttt{SHA256SUMS-installers}, también firmado. El RPM va
+sus sumas en \texttt{SHA256SUMS-installers}, también firmado, en las
+versiones que los traen. El RPM va
 firmado también por dentro; \texttt{dnf} lo comprueba una vez importada la
 clave (\texttt{sudo rpm -{}-import RPM-GPG-KEY-py-slowdown}).
 

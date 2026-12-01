@@ -154,10 +154,13 @@ These are the keys of always; Settings > Keyboard shortcuts changes them.
 Installing
 ----------
 
-Each release, on [GitHub](https://github.com/nivaca/py-slowdown/releases)
-and [Codeberg](https://codeberg.org/nivaca/py-slowdown/releases), has
-installers that carry all the program needs (their own Python, Qt, FFmpeg
-and Rubber Band), so nothing else has to be installed:
+The releases are on [GitHub](https://github.com/nivaca/py-slowdown/releases)
+and [Codeberg](https://codeberg.org/nivaca/py-slowdown/releases). Their
+installers carry all the program needs (their own Python, Qt, FFmpeg and
+Rubber Band), so nothing else has to be installed. The ones for Windows and
+macOS come only with some versions: when a release lacks them, take them
+from an earlier release that has them, or install the program from the
+source (below).
 
 - **Windows** 10 or later: `py-slowdown-VERSION-windows-x64-setup.exe`. It
   installs for you alone, without administrator's rights (or for everyone,
@@ -181,7 +184,8 @@ and Rubber Band), so nothing else has to be installed:
 
 Every file is signed with the key in `packaging/RPM-GPG-KEY-py-slowdown`
 (`FILE.asc`, and `SHA256SUMS` with its signature; those of the installers
-for Windows and macOS, which GitHub makes, in `SHA256SUMS-installers`):
+for Windows and macOS, which GitHub makes, in `SHA256SUMS-installers`, in
+the releases that have them):
 `gpg --import RPM-GPG-KEY-py-slowdown`, then `gpg --verify FILE.asc FILE`.
 
 From the source, with Python 3.14 or later, `install/install.sh` installs it

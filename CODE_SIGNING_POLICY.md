@@ -9,8 +9,9 @@ What is signed
 
 The installer for Windows (`py-slowdown-VERSION-windows-x64-setup.exe`) is
 signed with Authenticode by SignPath Foundation's certificate. It is built
-from the source of this repository, at the tag of each release, by the
-workflow `.github/workflows/installers.yml` on GitHub's own runners, and it
+from the source of this repository, at the tag of a release (only some
+releases have it), by the workflow `.github/workflows/installers.yml` on
+GitHub's own runners, and it
 is sent to SignPath from that same workflow; no installer built anywhere
 else is signed. Each signing request is approved by hand.
 

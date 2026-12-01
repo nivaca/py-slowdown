@@ -162,10 +162,13 @@ Son las teclas de siempre; Configuración > Atajos de teclado las cambia.
 Instalación
 -----------
 
-Cada versión, en [GitHub](https://github.com/nivaca/py-slowdown/releases) y
-en [Codeberg](https://codeberg.org/nivaca/py-slowdown/releases), trae
-instaladores que llevan todo lo que el programa necesita (su propio Python,
-Qt, FFmpeg y Rubber Band), así que no hay que instalar nada más:
+Las versiones están en [GitHub](https://github.com/nivaca/py-slowdown/releases)
+y en [Codeberg](https://codeberg.org/nivaca/py-slowdown/releases). Sus
+instaladores llevan todo lo que el programa necesita (su propio Python, Qt,
+FFmpeg y Rubber Band), así que no hay que instalar nada más. Los de Windows
+y macOS vienen solo con algunas versiones: si una no los trae, tómelos de
+una anterior que los tenga, o instale el programa desde el código (más
+abajo).
 
 - **Windows** 10 o posterior: `py-slowdown-VERSIÓN-windows-x64-setup.exe`.
   Lo instala solo para usted, sin permisos de administrador (o para todos,
@@ -191,7 +194,7 @@ Qt, FFmpeg y Rubber Band), así que no hay que instalar nada más:
 Todos los archivos van firmados con la clave de
 `packaging/RPM-GPG-KEY-py-slowdown` (`ARCHIVO.asc`, y `SHA256SUMS` con su
 firma; los de los instaladores para Windows y macOS, que hace GitHub, en
-`SHA256SUMS-installers`): `gpg --import RPM-GPG-KEY-py-slowdown` y luego
+`SHA256SUMS-installers`, en las versiones que los traen): `gpg --import RPM-GPG-KEY-py-slowdown` y luego
 `gpg --verify ARCHIVO.asc ARCHIVO`.
 
 Desde el código, con Python 3.14 o posterior, `install/install.sh` lo
