@@ -1049,7 +1049,8 @@ In Spanish, the command line is now «línea de comandos» everywhere, in the
 interface and in the documentation, never «línea de órdenes». The release
 script, at the same time, began sending the source RPM to Copr first, and
 waiting for its builds, which run the tests again on each Fedora: the tag
-and the releases on GitHub and then Codeberg come only once they pass.
+and the release on GitHub come only once they pass. Codeberg was left at
+the same time: the releases are published on GitHub alone.
 
 Testing
 -------

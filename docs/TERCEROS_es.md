@@ -73,7 +73,7 @@ exactitud de Buscar la nota) viene de py-tuner, un afinador del mismo autor:
 
 | Software | Licencia | Lo que py-slowdown tomó de él |
 |---|---|---|
-| [py-tuner](https://github.com/nivaca/py-tuner) (también en [Codeberg](https://codeberg.org/nivaca/py-tuner)), de Nicolas Vaughan | GPL-3.0-or-later | Código copiado: su detector de la altura (el `pitch.py` de py-tuner 0.3.0, ahora `src/py_slowdown/pitch.py`), que halla el período por el método de McLeod, elige la octava por los armónicos y mide cada armónico con exactitud para ajustar la fundamental con la inarmonicidad de la cuerda; sus pruebas (`tests/test_pitch.py`). Adaptado: la división de una grabación en notas (de su informe de un archivo WAV y de su estabilizador) y el espectro con sus picos más claros nombrados |
+| [py-tuner](https://github.com/nivaca/py-tuner), de Nicolas Vaughan | GPL-3.0-or-later | Código copiado: su detector de la altura (el `pitch.py` de py-tuner 0.3.0, ahora `src/py_slowdown/pitch.py`), que halla el período por el método de McLeod, elige la octava por los armónicos y mide cada armónico con exactitud para ajustar la fundamental con la inarmonicidad de la cuerda; sus pruebas (`tests/test_pitch.py`). Adaptado: la división de una grabación en notas (de su informe de un archivo WAV y de su estabilizador) y el espectro con sus picos más claros nombrados |
 
 py-tuner debe algunas ideas de ese detector a otros tres afinadores, cuyo
 código se leyó para py-tuner, sin copiarlo (ni py-tuner ni py-slowdown

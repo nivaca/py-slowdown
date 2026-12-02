@@ -29,7 +29,6 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/nivaca/py-slowdown"
 Source = "https://github.com/nivaca/py-slowdown"
-Mirror = "https://codeberg.org/nivaca/py-slowdown"
 
 [project.gui-scripts]
 py-slowdown = "py_slowdown.app:main"

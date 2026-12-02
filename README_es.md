@@ -162,8 +162,8 @@ Son las teclas de siempre; Configuración > Atajos de teclado las cambia.
 Instalación
 -----------
 
-Las versiones están en [GitHub](https://github.com/nivaca/py-slowdown/releases)
-y en [Codeberg](https://codeberg.org/nivaca/py-slowdown/releases). Traen los
+Las versiones están en [GitHub](https://github.com/nivaca/py-slowdown/releases).
+Traen los
 paquetes para Linux, el wheel y el código. Los instaladores para Windows y
 macOS no se publican allí: quien necesite uno lo hace desde el código, en
 ese sistema (véase [Windows y macOS](#windows-y-macos) más abajo). Cada

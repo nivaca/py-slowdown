@@ -154,9 +154,8 @@ These are the keys of always; Settings > Keyboard shortcuts changes them.
 Installing
 ----------
 
-The releases are on [GitHub](https://github.com/nivaca/py-slowdown/releases)
-and [Codeberg](https://codeberg.org/nivaca/py-slowdown/releases). They
-carry the packages for Linux, the wheel and the source. The installers for
+The releases are on [GitHub](https://github.com/nivaca/py-slowdown/releases).
+They carry the packages for Linux, the wheel and the source. The installers for
 Windows and macOS are not published there: whoever needs one makes it from
 the source, on that system (see [Windows and macOS](#windows-and-macos)
 below). Each installer carries all the program needs (its own Python, Qt,

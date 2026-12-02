@@ -70,7 +70,7 @@ exactness of Find the note) comes from py-tuner, a tuner by the same author:
 
 | Software | Licence | What py-slowdown took from it |
 |---|---|---|
-| [py-tuner](https://github.com/nivaca/py-tuner) (also on [Codeberg](https://codeberg.org/nivaca/py-tuner)), by Nicolas Vaughan | GPL-3.0-or-later | Code copied: its pitch detector (`pitch.py` of py-tuner 0.3.0, now `src/py_slowdown/pitch.py`), which finds the period by McLeod's method, chooses the octave from the harmonics, and measures each harmonic exactly to fit the fundamental with the string's inharmonicity; its tests (`tests/test_pitch.py`). Adapted: the splitting of a recording into notes (from its report of a WAV file and its stabilizer) and the spectrum with its clearest peaks named |
+| [py-tuner](https://github.com/nivaca/py-tuner), by Nicolas Vaughan | GPL-3.0-or-later | Code copied: its pitch detector (`pitch.py` of py-tuner 0.3.0, now `src/py_slowdown/pitch.py`), which finds the period by McLeod's method, chooses the octave from the harmonics, and measures each harmonic exactly to fit the fundamental with the string's inharmonicity; its tests (`tests/test_pitch.py`). Adapted: the splitting of a recording into notes (from its report of a WAV file and its stabilizer) and the spectrum with its clearest peaks named |
 
 py-tuner owes some ideas of that detector to three other tuners, whose
 sources were read, not copied, for py-tuner (no code of them is in
