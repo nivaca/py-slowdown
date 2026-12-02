@@ -5,6 +5,11 @@ Debian package, the RPM, the wheel and the source, are on
 [Codeberg](https://codeberg.org/nivaca/py-slowdown/releases) and
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
+## 2.1.2 — 2026-12-01
+
+- Spanish: «línea de comandos», not «línea de órdenes», for the command
+  line, in the interface and the documentation.
+
 ## 2.1.1 — 2026-11-29
 
 - The button of the speeds has a new speedometer: an arc with five ticks,

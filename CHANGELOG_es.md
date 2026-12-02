@@ -5,6 +5,11 @@ AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
 [Codeberg](https://codeberg.org/nivaca/py-slowdown/releases) y
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
+## 2.1.2 — 2026-12-01
+
+- En español, «línea de comandos» en lugar de «línea de órdenes», en la
+  interfaz y en la documentación.
+
 ## 2.1.1 — 2026-11-29
 
 - El botón de las velocidades tiene un velocímetro nuevo: un arco con cinco

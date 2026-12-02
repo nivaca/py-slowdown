@@ -9,7 +9,7 @@ again at a speed one can follow. It is an app for music, not for
 transcribing speech. It follows the shape of his other desktop
 programs, such as py-pdftools (a Qt window, an interface in English and
 Spanish, settings kept between sessions). Here I explain how it was made,
-in thirty-three stages.
+in thirty-four stages.
 
 py-slowdown is free software, under the GNU General Public License,
 version 3 or later. The stretching is done by the Rubber Band Library, by
@@ -1041,6 +1041,15 @@ SignPath, which I had prepared for the Windows one but never set up, went
 out of the workflow too, with their configuration. I still run `installers.yml` by hand on a branch, to see that the
 installers build, install and run on the two systems; what it makes stays
 in the artifacts of the run.
+
+34. «Línea de comandos»
+-----------------------
+
+In Spanish, the command line is now «línea de comandos» everywhere, in the
+interface and in the documentation, never «línea de órdenes». The release
+script, at the same time, began sending the source RPM to Copr first, and
+waiting for its builds, which run the tests again on each Fedora: the tag
+and the releases on GitHub and then Codeberg come only once they pass.
 
 Testing
 -------

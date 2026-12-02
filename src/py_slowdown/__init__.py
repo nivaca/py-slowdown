@@ -1,3 +1,3 @@
 """py-slowdown: reproducir audio más lento o más rápido sin cambiar su altura."""
 
-__version__ = "2.1.1"
+__version__ = "2.1.2"
