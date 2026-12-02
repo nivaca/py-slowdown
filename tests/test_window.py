@@ -1049,7 +1049,7 @@ def test_reopen_the_last_file(app, output, tmp_path, monkeypatch, wav):
     other = tmp_path / "other.wav"
     other.write_bytes(wav.read_bytes())
     fourth = window()
-    fourth.open_at_start(str(other))  # (uno nombrado en la línea de órdenes, primero)
+    fourth.open_at_start(str(other))  # (uno nombrado en la línea de comandos, primero)
     assert fourth.audio.path == other
     fourth.close()
     other.unlink()  # (el último ya no está: nada, sin error)

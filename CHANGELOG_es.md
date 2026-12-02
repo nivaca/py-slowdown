@@ -69,7 +69,7 @@ Seleccionar arrastrando, la nota de un pasaje y un tono de referencia.
 Un menú Archivo más corto.
 
 - Archivo > Importar .xsc ya no está en el menú. Un archivo de Transcribe!
-  (`.xsc`) se sigue abriendo con Archivo > Abrir, desde la línea de órdenes
+  (`.xsc`) se sigue abriendo con Archivo > Abrir, desde la línea de comandos
   o soltándolo en la ventana, como antes.
 - `tools/release.py` publica ahora cada versión en Zenodo
   (`tools/zenodo.py upload --publish`), en vez de dejar un borrador;
@@ -116,7 +116,7 @@ Se abren los archivos de Transcribe!, y el botón Marcar muestra el tempo
 marcado.
 
 - Se abren los **archivos de Transcribe!** (`.xsc`) (Archivo > Importar
-  .xsc, Archivo > Abrir, la línea de órdenes, o soltándolos en la
+  .xsc, Archivo > Abrir, la línea de comandos, o soltándolos en la
   ventana): su grabación llega con
   sus secciones y sus compases con nombre como marcadores, el primer pulso
   y el tempo de sus pulsos, sus bucles, su selección, su velocidad y su
@@ -491,7 +491,7 @@ La primera versión estable.
   golpe, que no se corta.
 - **Reabrir el último archivo al empezar** (Configuración): el programa
   vuelve a abrir el último archivo, donde se dejó, salvo que se nombre otro
-  en la línea de órdenes. Al principio, desactivado.
+  en la línea de comandos. Al principio, desactivado.
 - **El primer pulso sobre la forma de onda**: un clic derecho sobre el
   primer pulso de la grabación, Cuenta previa: el primer pulso está aquí,
   fija el desfase de la posición a él (y activa la cuenta previa); una línea

@@ -4,7 +4,7 @@
     uv run python tools/manpage.py [--check]
 
 Escribe packaging/man/py-slowdown.1 (inglés) y packaging/man/es/py-slowdown.1 (español), que instalan el
-RPM y el paquete de Debian. Cada una tiene la descripción y las opciones de la línea de órdenes, como las
+RPM y el paquete de Debian. Cada una tiene la descripción y las opciones de la línea de comandos, como las
 imprime --help, y los atajos de teclado de la ventana, como los muestra Ayuda > Atajos de teclado: el manual
 no puede decir nada que el programa no diga. --check solo dice si están al día (las pruebas lo usan).
 (De la de py-pdftools.)
