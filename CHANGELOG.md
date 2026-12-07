@@ -15,22 +15,21 @@ The audio of a YouTube video, from its link.
   the window, does the same without the dialog. A link of a list opens
   only its video.
 - The audio is kept as YouTube sends it (Opus or AAC), named after the
-  video's title and id, in `~/Music/py-slowdown` or the folder chosen in
-  the dialog; a video already downloaded is opened from there at once.
+  video's title and id, in `~/Music/py-slowdown` or another folder; a
+  video already downloaded is opened from there at once.
 - yt-dlp is a separate program, not included: without it, the program
   says how to install it. The RPM and the Debian package recommend it.
-- With an account (YouTube Premium, say): *Sign in as in* in the dialog
-  chooses a browser signed in to YouTube (Firefox or Google Chrome), whose
-  cookies yt-dlp reads; no
-  password is asked. With Premium the audio is up to Opus at about 300
-  kbps, and videos that need an account open. The choice is remembered.
-  yt-dlp gets Node.js as its JavaScript runtime when there is no Deno, and
+- Settings > YouTube…: the folder of the downloads; the account, None or
+  a browser signed in to YouTube (Firefox or Google Chrome), whose
+  cookies yt-dlp reads, with no password asked; and, with a browser, the
+  folder of its cookies (where the browser keeps them, or a profile or
+  the folder of the profiles, chosen; a folder without them is refused).
+  With Premium the audio is up to Opus at about 300 kbps, and videos that
+  need an account open. The dialog of Open from YouTube asks only for the
+  link and says in one line where and how it downloads, with a button
+  Settings….
+- yt-dlp gets Node.js as its JavaScript runtime when there is no Deno, and
   the status bar says which audio came.
-- The folder of the browser's cookies can be chosen (Cookies in, in the
-  dialog): a profile, or the folder of the profiles; a folder without them
-  is refused, and Usual place lets yt-dlp find them again.
-- Settings > YouTube: the folder of the downloads, the browser of the
-  account and the folder of its cookies, the same as in the dialog.
 
 ## 2.1.2 — 2026-12-01
 

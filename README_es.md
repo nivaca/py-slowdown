@@ -29,17 +29,15 @@ Lo que hace
   como lo manda YouTube (Opus o AAC), con el título del video por nombre;
   un enlace que ya se descargó se abre enseguida. El enlace de una lista
   abre solo su video. Descargue solo lo que tenga derecho a descargar.
-- Con una cuenta de YouTube (YouTube Premium, por ejemplo): en el mismo
-  diálogo, *Entrar como en* elige un navegador donde haya entrado a
-  YouTube, Firefox o Google Chrome, cuyas cookies lee yt-dlp. Con
-  Premium el audio es mejor, hasta Opus a unos 300 kbps frente a unos 160
-  sin él, y se abren también los videos que piden una cuenta. El programa
-  nunca pide una contraseña. Descargar mucho con una cuenta puede hacer
-  que la limiten. yt-dlp busca las cookies donde el navegador las guarda;
-  *Cookies en* (Elegir…) le indica otra carpeta: un perfil, o la carpeta
-  que contiene los perfiles (si hay varios, toma el usado por última vez).
-  La carpeta de las descargas, el navegador y la carpeta de sus cookies
-  están también en Configuración > YouTube.
+- Configuración > YouTube… tiene adónde van las descargas y la cuenta: un
+  navegador donde haya entrado a YouTube, Firefox o Google Chrome, cuyas
+  cookies lee yt-dlp (donde el navegador las guarda, o en una carpeta
+  elegida: un perfil, o la carpeta de los perfiles). Con YouTube Premium el
+  audio es mejor, hasta Opus a unos 300 kbps frente a unos 160 sin él, y
+  se abren también los videos que piden una cuenta. El programa nunca pide
+  una contraseña. Descargar mucho con una cuenta puede hacer que la
+  limiten. El diálogo Abrir de YouTube dice en una línea dónde y cómo
+  descarga, con un botón a esta configuración.
 - Muestra el audio como forma de onda, con una regla de tiempos. Un clic
   lleva allí la posición; Ctrl+rueda acerca o aleja alrededor del puntero,
   y la rueda corre la vista. Un archivo largo se puede tocar mientras

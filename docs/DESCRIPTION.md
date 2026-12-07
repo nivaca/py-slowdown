@@ -1122,10 +1122,22 @@ of the profiles (yt-dlp accepts both, after `firefox:` or `chrome:`), kept
 for each browser; a folder without `cookies.sqlite` (Firefox) or
 `Cookies` (Chrome) a few levels down is refused before anything is tried.
 
+By then Settings > YouTube had become a submenu of nine entries in three
+groups (the folder, three accounts, a folder of cookies for each browser
+and a way back to the usual place), and the dialog of Open from YouTube
+repeated most of it. Each choice was in two places, and neither was easy
+to read. So the submenu became a single item, Settings > YouTube…, which
+opens a small window with three rows: the folder of the downloads, the
+account, and the folder of the cookies of the browser chosen (the row is
+hidden with None; each browser still keeps its own folder). The dialog of
+Open from YouTube now asks only for the link, and says in one line where
+and as whom it downloads, with a button Settings… that opens the same
+window. Nothing was lost; every setting is now in one place.
+
 Testing
 -------
 
-The program has 375 tests (`tests/`), which `tools/test.py` runs at once,
+The program has 373 tests (`tests/`), which `tools/test.py` runs at once,
 each file in a process of its own, in a few seconds; the `%check` of the
 RPM runs them the same way, with Fedora's Python, on the installed package. They read the five
 main kinds of files (WAV, FLAC, MP3, AAC and Opus), made by the tests

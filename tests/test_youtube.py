@@ -232,22 +232,26 @@ def window(app, output, tmp_path, monkeypatch):
 
 
 def test_open_from_youtube(window, app, fake, tmp_path, monkeypatch):
-    """File > Open from YouTube downloads the audio of the link in the clipboard into the folder chosen, and
-    opens it; the same link again opens what is there, without downloading it again."""
+    """File > Open from YouTube asks for the link (from the clipboard) and says where and how it downloads; its
+    Settings… changes that (as Settings > YouTube) and the line follows. The audio is downloaded and opened; the
+    same link again opens what is there, without downloading it again."""
     QGuiApplication.clipboard().setText(f"https://www.youtube.com/watch?v={ID}&list=RD{ID}")
     chosen = tmp_path / "chosen"
 
-    monkeypatch.setattr(youtube, "browsers", lambda: [("firefox", "Firefox"), ("chrome", "Google Chrome")])
-
-    def exec_(dialog):
-        assert dialog.link.text().endswith(f"list=RD{ID}") and dialog.ok.isEnabled()
-        assert dialog.folder == tmp_path / "downloads"
-        # (sin cuenta, la primera vez; luego, la del navegador elegido)
-        assert dialog.browser() == "" and dialog.account.count() == 3
+    def settings_exec(dialog):
+        assert dialog.folder == tmp_path / "downloads" and dialog.browser() == ""
         dialog.folder = chosen
         dialog.account.setCurrentIndex(dialog.account.findData("firefox"))
         return True
 
+    def exec_(dialog):
+        assert dialog.link.text().endswith(f"list=RD{ID}") and dialog.ok.isEnabled()
+        assert str(tmp_path / "downloads") in dialog.summary.text() and "not signed in" in dialog.summary.text()
+        dialog.settings_button.click()
+        assert str(chosen) in dialog.summary.text() and "Firefox" in dialog.summary.text()
+        return True
+
+    monkeypatch.setattr(youtubedialog.YouTubeSettings, "exec", settings_exec)
     monkeypatch.setattr(youtubedialog.YouTubeDialog, "exec", exec_)
     window.a_open_youtube.trigger()
     assert window.audio is not None and window.audio.path == chosen / f"Liberia [{ID}].wav"
@@ -328,45 +332,32 @@ def test_without_yt_dlp_the_window_explains(window, app, monkeypatch):
     assert len(said) == 2
 
 
-def test_settings_menu(window, app, tmp_path, monkeypatch):
-    """Settings > YouTube: the folder of the downloads and the browser of the account, the same as the dialog's,
-    each kept for the next time."""
-    window._fill_youtube_menu()
-    assert [a.text() for a in window.a_youtube_browsers.values()] == ["None (not signed in)", "Firefox",
-                                                                      "Google Chrome"]
-    texts = [a.text() for a in window.youtube_menu.actions()]
-    assert str(tmp_path / "downloads") in texts[0]
-    assert window.a_youtube_browsers[""].isChecked()
-    window.a_youtube_browsers["chrome"].trigger()
-    assert window.settings.value("youtube/browser") == "chrome" and window._youtube_browser() == "chrome"
+def test_settings(window, app, tmp_path, monkeypatch):
+    """Settings > YouTube…: one dialog with the folder of the downloads, the account (None, Firefox or Google
+    Chrome) and, for a browser, the folder of its cookies; kept with OK, not with Cancel."""
+    assert window.a_youtube_settings in window.menuBar().actions()[-2].menu().actions()
     chosen = tmp_path / "elsewhere"
     chosen.mkdir()
-    monkeypatch.setattr("py_slowdown.window.QFileDialog.getExistingDirectory", lambda *a: str(chosen))
-    window.youtube_menu.actions()[0].trigger()
-    assert window._youtube_folder() == chosen
-    window._fill_youtube_menu()
-    assert str(chosen) in window.youtube_menu.actions()[0].text()
-    assert window.a_youtube_browsers["chrome"].isChecked()
-    # (el diálogo empieza con lo mismo)
-    dialog = youtubedialog.YouTubeDialog(window, window._youtube_folder(), browser=window._youtube_browser())
-    assert dialog.folder == chosen and dialog.browser() == "chrome"
+    monkeypatch.setattr(youtubedialog.QFileDialog, "getExistingDirectory", lambda *a: str(chosen))
+    seen = []
 
+    def exec_(dialog):
+        seen.append((dialog.folder, dialog.browser(), [dialog.account.itemText(i) for i in
+                                                       range(dialog.account.count())]))
+        # (sin cuenta, la fila de las cookies no se ve)
+        assert dialog.cookie_place.isHidden() == (dialog.browser() == "")
+        dialog.findChildren(youtubedialog.QPushButton)[0].click()  # Change…
+        dialog.account.setCurrentIndex(dialog.account.findData("chrome"))
+        assert not dialog.cookie_place.isHidden() and "usual" not in dialog.cookie_place.text()
+        return len(seen) == 1  # (la primera vez OK; la segunda, Cancel)
 
-def test_where_the_cookies_are(tmp_path, monkeypatch):
-    monkeypatch.setattr(youtube.Path, "home", lambda: tmp_path)
-    profiles = tmp_path / ".config" / "mozilla" / "firefox"
-    profile = profiles / "abc123.default-release"
-    profile.mkdir(parents=True)
-    assert youtube.usual_folder("firefox") == profiles and youtube.usual_folder("chrome") == tmp_path
-    assert not youtube.has_cookies("firefox", profiles)
-    (profile / "cookies.sqlite").write_text("")
-    # (en el perfil, o en la carpeta de los perfiles; no en la de otro navegador, ni demasiado abajo)
-    assert youtube.has_cookies("firefox", profile) and youtube.has_cookies("firefox", profiles)
-    assert youtube.has_cookies("firefox", tmp_path / ".config")
-    assert not youtube.has_cookies("chrome", profiles)
-    assert not youtube.has_cookies("firefox", tmp_path / "none")
-    assert youtube.cookie_source("firefox") == "firefox"
-    assert youtube.cookie_source("firefox", profile) == f"firefox:{profile}"
+    monkeypatch.setattr(youtubedialog.YouTubeSettings, "exec", exec_)
+    window.a_youtube_settings.trigger()
+    assert seen[0] == (tmp_path / "downloads", "", ["None (not signed in)", "Firefox", "Google Chrome"])
+    assert window._youtube_folder() == chosen and window._youtube_browser() == "chrome"
+    window.settings.setValue("youtube/folder", str(tmp_path / "downloads"))
+    assert not window.youtube_settings()
+    assert window._youtube_folder() == tmp_path / "downloads" and seen[1][1] == "chrome"
 
 
 def chrome_profile(tmp_path):
@@ -376,10 +367,9 @@ def chrome_profile(tmp_path):
     return folder
 
 
-def test_cookie_folder_in_the_dialog(window, app, fake, tmp_path, monkeypatch):
-    """The dialog chooses where the cookies of the browser chosen are (a folder without them is refused), or
-    leaves them where the browser keeps them; the folder reaches yt-dlp, and is kept for each browser."""
-    QGuiApplication.clipboard().setText(f"https://youtu.be/{ID}")
+def test_cookie_folder(window, app, fake, tmp_path, monkeypatch):
+    """Where the cookies of the browser chosen are: a folder without them is refused; the one chosen reaches
+    yt-dlp and is kept for that browser alone; Usual place forgets it."""
     folder = chrome_profile(tmp_path)
     empty = tmp_path / "empty"
     empty.mkdir()
@@ -389,36 +379,24 @@ def test_cookie_folder_in_the_dialog(window, app, fake, tmp_path, monkeypatch):
     monkeypatch.setattr(youtubedialog.QMessageBox, "warning", lambda *a: warned.append(a[2]))
 
     def exec_(dialog):
-        assert not dialog.cookie_choose.isEnabled()  # (sin cuenta, sin cookies)
         dialog.account.setCurrentIndex(dialog.account.findData("chrome"))
-        assert dialog.cookie_choose.isEnabled() and not dialog.cookie_auto.isEnabled()
+        assert not dialog.cookie_auto.isEnabled()
         dialog.cookie_choose.click()
         assert warned and dialog.cookies.get("chrome", "") == ""
         dialog.cookie_choose.click()
         assert dialog.cookies["chrome"] == str(folder) and str(folder) in dialog.cookie_place.text()
+        # (cada navegador, la suya: Firefox sigue donde la guarda)
+        dialog.account.setCurrentIndex(dialog.account.findData("firefox"))
+        assert str(folder) not in dialog.cookie_place.text() and not dialog.cookie_auto.isEnabled()
+        dialog.account.setCurrentIndex(dialog.account.findData("chrome"))
         assert dialog.cookie_auto.isEnabled()
         return True
 
-    monkeypatch.setattr(youtubedialog.YouTubeDialog, "exec", exec_)
-    window.a_open_youtube.trigger()
+    monkeypatch.setattr(youtubedialog.YouTubeSettings, "exec", exec_)
+    window.a_youtube_settings.trigger()
+    assert window._cookie_folder("chrome") == str(folder) and window._cookie_folder("firefox") == ""
+    assert window.open_youtube(ID)
     assert f"--cookies-from-browser chrome:{folder}" in (tmp_path / "downloads" / "calls.txt").read_text()
-    assert window.settings.value("youtube/cookies/chrome") == str(folder)
-    # (la vez siguiente, el diálogo empieza con ella; «Lugar habitual» la olvida)
-    dialog = youtubedialog.YouTubeDialog(window, tmp_path, browser="chrome",
-                                         cookies={"chrome": window._cookie_folder("chrome")})
-    assert dialog.cookies["chrome"] == str(folder)
+    dialog = youtubedialog.YouTubeSettings(window, tmp_path, "chrome", {"chrome": str(folder)})
     dialog.cookie_auto.click()
     assert dialog.cookies["chrome"] == "" and not dialog.cookie_auto.isEnabled()
-
-
-def test_cookie_folders_in_the_settings_menu(window, app, tmp_path, monkeypatch):
-    folder = chrome_profile(tmp_path)
-    monkeypatch.setattr(youtubedialog.QFileDialog, "getExistingDirectory", lambda *a: str(folder))
-    window._fill_youtube_menu()
-    assert not window.a_cookies_by_itself.isEnabled()
-    window.a_cookie_folders["chrome"].trigger()
-    assert window._cookie_folder("chrome") == str(folder) and window._cookie_folder("firefox") == ""
-    assert str(folder) in window.a_cookie_folders["chrome"].text()
-    assert window.a_cookies_by_itself.isEnabled()
-    window.a_cookies_by_itself.trigger()
-    assert window._cookie_folder("chrome") == ""

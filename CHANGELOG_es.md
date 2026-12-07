@@ -16,21 +16,20 @@ El audio de un video de YouTube, a partir de su enlace.
   hace lo mismo sin el diálogo. El enlace de una lista abre solo su video.
 - El audio se guarda tal como lo manda YouTube (Opus o AAC), con el título
   y el identificador del video por nombre, en `~/Música/py-slowdown` o en
-  la carpeta elegida en el diálogo; un video ya descargado se abre de allí
-  enseguida.
+  otra carpeta; un video ya descargado se abre de allí enseguida.
 - yt-dlp es un programa aparte, que no viene incluido: sin él, el programa
   dice cómo instalarlo. El RPM y el paquete de Debian lo recomiendan.
-- Con una cuenta (YouTube Premium, por ejemplo): *Entrar como en*, en el
-  diálogo, elige un navegador donde se entró a YouTube (Firefox o Google
-  Chrome), cuyas cookies lee yt-dlp; no se pide ninguna contraseña. Con Premium el audio llega hasta
-  Opus a unos 300 kbps, y se abren los videos que piden una cuenta. La
-  elección se recuerda. yt-dlp recibe Node.js como entorno de JavaScript
-  si no hay Deno, y la barra de estado dice qué audio llegó.
-- Se puede elegir la carpeta de las cookies del navegador (Cookies en, en
-  el diálogo): un perfil, o la carpeta de los perfiles; una carpeta sin
-  ellas no se acepta, y Lugar habitual deja que yt-dlp las busque otra vez.
-- Configuración > YouTube: la carpeta de las descargas, el navegador de la
-  cuenta y la carpeta de sus cookies, lo mismo que en el diálogo.
+- Configuración > YouTube…: la carpeta de las descargas; la cuenta,
+  ninguna o la de un navegador donde se entró a YouTube (Firefox o Google
+  Chrome), cuyas cookies lee yt-dlp, sin pedir contraseña; y, con un
+  navegador, la carpeta de sus cookies (donde el navegador las guarda, o
+  un perfil o la carpeta de los perfiles, elegidos; una carpeta sin ellas
+  no se acepta). Con Premium el audio llega hasta Opus a unos 300 kbps, y
+  se abren los videos que piden una cuenta. El diálogo de Abrir de YouTube
+  pide solo el enlace y dice en una línea dónde y cómo descarga, con un
+  botón Configuración….
+- yt-dlp recibe Node.js como entorno de JavaScript si no hay Deno, y la
+  barra de estado dice qué audio llegó.
 
 ## 2.1.2 — 2026-12-01
 

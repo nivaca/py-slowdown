@@ -29,17 +29,15 @@ What it does
   as YouTube sends it (Opus or AAC), and named after the video's title; a
   link that was already downloaded opens at once. A link of a list opens
   only its video. Download only what you may.
-- With a YouTube account (YouTube Premium, for instance): in the same
-  dialog, *Sign in as in* chooses a browser where you are signed in to
-  YouTube, Firefox or Google Chrome, whose cookies yt-dlp reads. With
-  Premium the audio is better, up to Opus at about 300 kbps against about
-  160 without it, and videos that ask for an account open too. The
-  program never asks for a password. Downloading a great deal with an
-  account may get it limited. yt-dlp finds the cookies where the browser
-  keeps them; *Cookies in* (Choose…) points it to another folder: a
-  profile, or the folder that holds the profiles (with several, it takes
-  the one used last). The folder of the downloads, the browser and the
-  folder of its cookies are also in Settings > YouTube.
+- Settings > YouTube… holds where the downloads go and the account: a
+  browser where you are signed in to YouTube, Firefox or Google Chrome,
+  whose cookies yt-dlp reads (where the browser keeps them, or a folder
+  chosen: a profile, or the folder of the profiles). With YouTube Premium
+  the audio is better, up to Opus at about 300 kbps against about 160
+  without it, and videos that ask for an account open too. The program
+  never asks for a password. Downloading a great deal with an account may
+  get it limited. The Open from YouTube dialog says in one line where and
+  how it downloads, with a button to these settings.
 - Shows the audio as a waveform, with a time ruler. A click moves the
   position there; Ctrl+wheel zooms around the pointer, the wheel scrolls.
   A long file can be played while it is still being read.

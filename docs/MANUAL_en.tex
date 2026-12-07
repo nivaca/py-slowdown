@@ -410,21 +410,22 @@ beginning.
 \label{sec:youtube}
 
 \index{YouTube}\index{yt-dlp}%
-\menu{File\then Open from YouTube} (\key{Ctrl+Shift+O}) asks for the link
+\menu{File\then Open from YouTube} (\key{Ctrl+Shift+O}) asks only for the link
 of a video on YouTube or YouTube Music; if one is copied, it is already
-there. The audio is downloaded and opened as any other file, with its own
-\texttt{.slx}. The link of a list (\texttt{\ldots\&list=\ldots}) opens only
-the video it shows. Two quicker ways, without the dialog: \key{Ctrl+V} with
-the link copied (\menu{File\then Paste a YouTube link}), and the link
-dragged from the browser and dropped on the window.
+there. Under it, one line says where the audio goes and with which account
+it is downloaded, and \menu{Settings\ldots} changes that (it is the same as
+\menu{Settings\then YouTube}, below). The audio is downloaded and opened as
+any other file, with its own \texttt{.slx}. The link of a list
+(\texttt{\ldots\&list=\ldots}) opens only the video it shows. Two quicker
+ways, without the dialog: \key{Ctrl+V} with the link copied
+(\menu{File\then Paste a YouTube link}), and the link dragged from the
+browser and dropped on the window.
 
-The audio is kept as YouTube sends it, Opus or AAC, without converting it,
-in \texttt{\textasciitilde/Music/py-slowdown} (the folder \texttt{py-slowdown}
-in the Music folder of the system), or in the folder chosen with
-\menu{Change\ldots} in the dialog (or in \menu{Settings\then YouTube}), which is remembered. Each file is named
-after the title of the video and its id, as \texttt{Liberia [1ORFirKSpXs].webm}:
-a link already downloaded is opened from there, at once, without
-downloading it again. A download can be stopped with \menu{Cancel}.
+The audio is kept as YouTube sends it, Opus or AAC, without converting it.
+Each file is named after the title of the video and its id, as
+\texttt{Liberia [1ORFirKSpXs].webm}: a link already downloaded is opened
+from there, at once, without downloading it again. A download can be
+stopped with \menu{Cancel}.
 
 The download is made by \href{https://github.com/yt-dlp/yt-dlp}{yt-dlp},
 a program that must be installed apart (\texttt{sudo dnf install yt-dlp},
@@ -433,33 +434,41 @@ without it, the program says how to install it. YouTube changes often, and
 an old yt-dlp stops working: it should be kept up to date. Download only
 what you are allowed to.
 
-\index{YouTube!account}\index{YouTube Premium}%
-With a YouTube account, YouTube Premium for instance, \menu{Sign in as in}
-in the same dialog chooses a browser where you are signed in to YouTube:
-Firefox or Google Chrome. yt-dlp then reads
-that browser's cookies and downloads as that account; the program never
-asks for a password. With Premium the audio is better (up to Opus at about
-300\,kbps, where without it the best is about 160), and videos that ask for
-an account, for members or for adults, can be opened. The choice is
-remembered (it is also in \menu{Settings\then YouTube}), also for \key{Ctrl+V} and for a link dropped; \menu{None (not
-signed in)} goes back to downloading without an account. After a
-download, the status bar says which audio came, as \emph{Opus, 301 kbps}.
-Downloading a great deal with an account may get it limited by YouTube.
+\subsubsection*{The settings of YouTube}
 
-\index{cookies}%
-yt-dlp looks for the cookies where the browser usually keeps them
-(\texttt{\textasciitilde/.mozilla/firefox} or
-\texttt{\textasciitilde/.config/mozilla/firefox} for Firefox,
-\texttt{\textasciitilde/.config/google-chrome} for Chrome). If they are
-elsewhere, or the browser has several profiles and the one signed in to
-YouTube is not the one used last, \menu{Cookies in\then Choose\ldots} in
-the dialog points to the right folder: a profile, or the folder that holds
-the profiles, where yt-dlp takes the one used last. A folder without the
-cookies of that browser (\texttt{cookies.sqlite} in Firefox,
-\texttt{Cookies} in Chrome) is refused. \menu{Usual place} goes back to
-letting yt-dlp find them. Each browser keeps its own folder, and
-\menu{Settings\then YouTube} has them too: \menu{Cookies of Firefox} and
-\menu{Cookies of Google Chrome}, and \menu{Cookies in their usual place}.
+\index{YouTube!settings}\index{YouTube!account}\index{YouTube Premium}\index{cookies}%
+\menu{Settings\then YouTube\ldots} opens a small window with three rows,
+kept with \menu{OK}:
+\begin{description}
+\item[Save the audio in] the folder of the downloads:
+  \texttt{\textasciitilde/Music/py-slowdown} (the folder
+  \texttt{py-slowdown} in the Music folder of the system), or the one
+  chosen with \menu{Change\ldots}.
+\item[Sign in as in] \menu{None (not signed in)}, or a browser where you
+  are signed in to YouTube, \menu{Firefox} or \menu{Google Chrome}: yt-dlp
+  then reads that browser's cookies and downloads as that account; the
+  program never asks for a password. With YouTube Premium the audio is
+  better (up to Opus at about 300\,kbps, where without it the best is about
+  160), and videos that ask for an account, for members or for adults, can
+  be opened. After a download, the status bar says which audio came, as
+  \emph{Opus, 301 kbps}. Downloading a great deal with an account may get
+  it limited by YouTube.
+\item[Cookies in] shown only with a browser: where its cookies are. At
+  first, where the browser usually keeps them
+  (\texttt{\textasciitilde/.mozilla/firefox} or
+  \texttt{\textasciitilde/.config/mozilla/firefox} for Firefox,
+  \texttt{\textasciitilde/.config/google-chrome} for Chrome), and yt-dlp
+  finds them. If they are elsewhere, or the browser has several profiles
+  and the one signed in to YouTube is not the one used last,
+  \menu{Choose\ldots} points to the right folder: a profile, or the folder
+  that holds the profiles, where yt-dlp takes the one used last. A folder
+  without the cookies of that browser (\texttt{cookies.sqlite} in Firefox,
+  \texttt{Cookies} in Chrome) is refused. \menu{Usual place} goes back to
+  letting yt-dlp find them. Each browser keeps its own folder.
+\end{description}
+
+\noindent The same settings serve \menu{Open from YouTube}, \key{Ctrl+V} and a
+link dropped.
 
 With an account, YouTube asks yt-dlp to solve a challenge in JavaScript.
 For that yt-dlp needs a JavaScript runtime, Deno or Node.js (if there is
@@ -1012,10 +1021,9 @@ controls} leaves the knobs, the icons of the buttons under the waveform and
 the texts of those buttons as they were (\menu{Normal}), or makes them 1.15
 or 1.3 times as large (\menu{Large}, \menu{Larger}), for a large screen seen from the music
 stand, or a touch screen. The language follows that of the system unless one is chosen;
-a new one is used when the program starts again. \menu{YouTube} has the
-folder of the downloads and the browser whose account is used
-(section~\ref{sec:youtube}), the same as the dialog of \menu{File\then Open
-from YouTube}. The program also
+a new one is used when the program starts again. \menu{YouTube\ldots} has the
+folder of the downloads, the browser whose account is used and the folder
+of its cookies (section~\ref{sec:youtube}). The program also
 remembers the size and place of the window and of its panel, the volume,
 whether the view follows the position, the folder of the last file opened,
 the recent files, the way of hearing, whether the formants are kept, and

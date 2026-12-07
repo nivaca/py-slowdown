@@ -1,14 +1,16 @@
 """El diálogo de Archivo > Abrir de YouTube, y la descarga con su barra de progreso.
 
-YouTubeDialog pide el enlace (lo toma del portapapeles si hay uno de YouTube), muestra la carpeta donde se guarda
-el audio, que se puede cambiar, y deja elegir el navegador con cuya cuenta de YouTube se descarga (sus cookies),
-o ninguno. run_download descarga el audio en un hilo aparte (youtube.download) con un diálogo de
+YouTubeDialog pide el enlace (lo toma del portapapeles si hay uno de YouTube) y dice en una línea dónde y con
+qué cuenta se descarga. YouTubeSettings, el de Configuración > YouTube, elige la carpeta donde se guarda el audio,
+el navegador con cuya cuenta de YouTube se descarga (sus cookies), o ninguno, y dónde están esas cookies.
+run_download descarga el audio en un hilo aparte (youtube.download) con un diálogo de
 progreso que la puede cancelar. Sin yt-dlp, missing_downloader explica cómo instalarlo.
 """
 
 from __future__ import annotations
 
 import threading
+from collections.abc import Callable
 from pathlib import Path
 
 from PySide6.QtCore import QStandardPaths, QTimer
@@ -72,28 +74,24 @@ def missing_downloader(parent: QWidget) -> None:
         "<a href='https://github.com/yt-dlp/yt-dlp'>github.com/yt-dlp/yt-dlp</a>.</p>"))
 
 
-class YouTubeDialog(QDialog):
-    """The link of a video, and the folder where its audio is saved."""
+class YouTubeSettings(QDialog):
+    """Settings > YouTube: the folder of the downloads, the browser whose account is used (or none), and the
+    folder of its cookies (each browser keeps its own; only that of the browser chosen is shown)."""
 
-    def __init__(self, parent: QWidget | None, folder: Path, link: str = "", browser: str = "",
+    def __init__(self, parent: QWidget | None, folder: Path, browser: str = "",
                  cookies: dict[str, str] | None = None):
         super().__init__(parent)
-        self.setWindowTitle(tr("Open from YouTube"))
+        self.setWindowTitle(tr("YouTube"))
         self.folder = folder
-        # La carpeta de las cookies de cada navegador ('' si yt-dlp la busca solo)
+        # La carpeta de las cookies de cada navegador ('' si yt-dlp la busca donde él las guarda)
         self.cookies = dict(cookies or {})
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(tr("The link of a video on YouTube or YouTube Music (of a list, only its "
-                                   "video):")))
-        self.link = QLineEdit(link or clipboard_link())
-        self.link.setPlaceholderText("https://www.youtube.com/watch?v=…")
-        self.link.setMinimumWidth(480)
-        self.link.textChanged.connect(self._check)
-        layout.addWidget(self.link)
         form = QFormLayout()
+        # Dónde se guarda el audio
         row = QHBoxLayout()
         self.where = QLabel()
         self.where.setWordWrap(True)
+        self.where.setMinimumWidth(360)
         change = QPushButton(tr("Change…"))
         change.clicked.connect(self._choose_folder)
         row.addWidget(self.where, 1)
@@ -106,7 +104,7 @@ class YouTubeDialog(QDialog):
             self.account.addItem(shown, name)
         self.account.setCurrentIndex(max(0, self.account.findData(browser)))
         form.addRow(tr("Sign in as in:"), self.account)
-        # Dónde están las cookies del navegador elegido: donde yt-dlp las busca, o una carpeta elegida
+        # Dónde están sus cookies: donde el navegador las guarda, o una carpeta elegida
         row = QHBoxLayout()
         self.cookie_place = QLabel()
         self.cookie_place.setWordWrap(True)
@@ -117,52 +115,25 @@ class YouTubeDialog(QDialog):
         row.addWidget(self.cookie_place, 1)
         row.addWidget(self.cookie_choose)
         row.addWidget(self.cookie_auto)
-        form.addRow(tr("Cookies in:"), row)
+        self.cookie_label = QLabel(tr("Cookies in:"))
+        form.addRow(self.cookie_label, row)
         self.account.currentIndexChanged.connect(self._show_cookies)
         layout.addLayout(form)
-        note = QLabel(tr("<small>The audio is kept as YouTube sends it (Opus or AAC). With a browser where you are "
-                         "signed in to YouTube, its account is used: with Premium the audio is better (up to "
-                         "about 300 kbps), and videos that ask for an account can be opened. Downloading a great "
-                         "deal with an account may get it limited. Download only what you may.</small>"))
+        note = QLabel(tr("<small>With a browser where you are signed in to YouTube, its account is used: with "
+                         "Premium the audio is better (up to about 300 kbps), and videos that ask for an account "
+                         "can be opened. Downloading a great deal with an account may get it limited.</small>"))
         note.setWordWrap(True)
         layout.addWidget(note)
-        self.buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Cancel)
-        self.ok = self.buttons.addButton(tr("Download and open"), QDialogButtonBox.ButtonRole.AcceptRole)
-        self.buttons.accepted.connect(self.accept)
-        self.buttons.rejected.connect(self.reject)
-        layout.addWidget(self.buttons)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
         self._show_folder()
         self._show_cookies()
-        self._check()
 
     def browser(self) -> str:
         """yt-dlp's name of the browser whose account is used, or '' (none)."""
         return self.account.currentData() or ""
-
-    def _show_cookies(self) -> None:
-        browser = self.browser()
-        folder = self.cookies.get(browser, "")
-        self.cookie_place.setText(folder or tr("Where the browser keeps them") if browser else tr("(none)"))
-        self.cookie_choose.setEnabled(bool(browser))
-        self.cookie_auto.setEnabled(bool(folder))
-
-    def _choose_cookies(self) -> None:
-        browser = self.browser()
-        chosen = choose_cookie_folder(self, browser, self.cookies.get(browser, ""))
-        if chosen:
-            self.cookies[browser] = chosen
-            self._show_cookies()
-
-    def _cookies_by_itself(self) -> None:
-        self.cookies[self.browser()] = ""
-        self._show_cookies()
-
-    def video(self) -> str | None:
-        """The id of the video the link is of, if it is one."""
-        return youtube.video_id(self.link.text())
-
-    def _check(self) -> None:
-        self.ok.setEnabled(self.video() is not None)
 
     def _show_folder(self) -> None:
         self.where.setText(str(self.folder))
@@ -176,6 +147,73 @@ class YouTubeDialog(QDialog):
         if chosen:
             self.folder = Path(chosen)
             self._show_folder()
+
+    def _show_cookies(self) -> None:
+        # Sin cuenta no hay cookies: la fila no se ve
+        browser = self.browser()
+        for widget in (self.cookie_label, self.cookie_place, self.cookie_choose, self.cookie_auto):
+            widget.setVisible(bool(browser))
+        folder = self.cookies.get(browser, "")
+        self.cookie_place.setText(folder or tr("Where the browser keeps them"))
+        self.cookie_auto.setEnabled(bool(folder))
+
+    def _choose_cookies(self) -> None:
+        browser = self.browser()
+        chosen = choose_cookie_folder(self, browser, self.cookies.get(browser, ""))
+        if chosen:
+            self.cookies[browser] = chosen
+            self._show_cookies()
+
+    def _cookies_by_itself(self) -> None:
+        self.cookies[self.browser()] = ""
+        self._show_cookies()
+
+
+class YouTubeDialog(QDialog):
+    """File > Open from YouTube: the link of a video, and one line that says where and how it is downloaded,
+    with a button to the YouTube settings (SETTINGS, which changes them and returns the new line)."""
+
+    def __init__(self, parent: QWidget | None, summary: str, settings: Callable[[], str] | None = None,
+                 link: str = ""):
+        super().__init__(parent)
+        self.setWindowTitle(tr("Open from YouTube"))
+        self._settings = settings
+        layout = QVBoxLayout(self)
+        layout.addWidget(QLabel(tr("The link of a video on YouTube or YouTube Music (of a list, only its "
+                                   "video):")))
+        self.link = QLineEdit(link or clipboard_link())
+        self.link.setPlaceholderText("https://www.youtube.com/watch?v=…")
+        self.link.setMinimumWidth(480)
+        self.link.textChanged.connect(self._check)
+        layout.addWidget(self.link)
+        row = QHBoxLayout()
+        self.summary = QLabel(summary)
+        self.summary.setWordWrap(True)
+        row.addWidget(self.summary, 1)
+        self.settings_button = QPushButton(tr("Settings…"))
+        self.settings_button.clicked.connect(self._open_settings)
+        self.settings_button.setVisible(settings is not None)
+        row.addWidget(self.settings_button)
+        layout.addLayout(row)
+        layout.addWidget(QLabel(tr("<small>The audio is kept as YouTube sends it (Opus or AAC). Download only what "
+                                   "you may.</small>")))
+        self.buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Cancel)
+        self.ok = self.buttons.addButton(tr("Download and open"), QDialogButtonBox.ButtonRole.AcceptRole)
+        self.buttons.accepted.connect(self.accept)
+        self.buttons.rejected.connect(self.reject)
+        layout.addWidget(self.buttons)
+        self._check()
+
+    def video(self) -> str | None:
+        """The id of the video the link is of, if it is one."""
+        return youtube.video_id(self.link.text())
+
+    def _check(self) -> None:
+        self.ok.setEnabled(self.video() is not None)
+
+    def _open_settings(self) -> None:
+        if self._settings is not None:
+            self.summary.setText(self._settings())
 
 
 def run_download(parent: QWidget, id_: str, folder: Path, browser: str = "") -> tuple[Path, str] | None:
@@ -225,7 +263,7 @@ def run_download(parent: QWidget, id_: str, folder: Path, browser: str = "") -> 
         # Lo que se puede hacer, según lo que falló
         if getattr(error, "cookies", False):
             said += "\n\n" + tr("The browser's cookies could not be read. Close the browser and try again, or "
-                                  "choose None (not signed in) in File > Open from YouTube.")
+                                  "choose None (not signed in) in Settings > YouTube.")
         if getattr(error, "solver", False):
             said += "\n\n" + tr("yt-dlp needs a JavaScript runtime (Deno or Node.js) and its solver of YouTube's "
                                   "challenges, which comes with pip install -U \"yt-dlp[default]\". See "

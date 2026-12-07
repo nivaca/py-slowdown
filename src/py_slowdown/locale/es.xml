@@ -1660,32 +1660,12 @@
     <tr>Entrar como en:</tr>
   </text>
   <text>
-    <en>&lt;small&gt;The audio is kept as YouTube sends it (Opus or AAC). With a browser where you are signed in to YouTube, its account is used: with Premium the audio is better (up to about 300 kbps), and videos that ask for an account can be opened. Downloading a great deal with an account may get it limited. Download only what you may.&lt;/small&gt;</en>
-    <tr>&lt;small&gt;El audio se guarda tal como lo manda YouTube (Opus o AAC). Con un navegador donde haya entrado a YouTube, se usa su cuenta: con Premium el audio es mejor (hasta unos 300 kbps), y se pueden abrir los videos que piden una cuenta. Descargar mucho con una cuenta puede hacer que la limiten. Descargue solo lo que tenga derecho a descargar.&lt;/small&gt;</tr>
-  </text>
-  <text>
-    <en>The browser's cookies could not be read. Close the browser and try again, or choose None (not signed in) in File &gt; Open from YouTube.</en>
-    <tr>No se pudieron leer las cookies del navegador. Ciérrelo y vuelva a intentarlo, o elija Ninguno (sin entrar) en Archivo &gt; Abrir de YouTube.</tr>
-  </text>
-  <text>
     <en>yt-dlp needs a JavaScript runtime (Deno or Node.js) and its solver of YouTube's challenges, which comes with pip install -U "yt-dlp[default]". See github.com/yt-dlp/yt-dlp/wiki/EJS.</en>
     <tr>yt-dlp necesita un entorno de JavaScript (Deno o Node.js) y su solucionador de los acertijos de YouTube, que viene con pip install -U "yt-dlp[default]". Véase github.com/yt-dlp/yt-dlp/wiki/EJS.</tr>
   </text>
   <text>
     <en>Downloaded from YouTube ({audio}); reading {name}…</en>
     <tr>Descargado de YouTube ({audio}); leyendo {name}…</tr>
-  </text>
-  <text>
-    <en>&amp;YouTube</en>
-    <tr>&amp;YouTube</tr>
-  </text>
-  <text>
-    <en>&amp;Folder of the downloads ({folder})…</en>
-    <tr>&amp;Carpeta de las descargas ({folder})…</tr>
-  </text>
-  <text>
-    <en>Sign in as in</en>
-    <tr>Entrar como en</tr>
   </text>
   <text>
     <en>The cookies of {browser}</en>
@@ -1712,19 +1692,35 @@
     <tr>Donde el navegador las guarda</tr>
   </text>
   <text>
-    <en>Cookies</en>
-    <tr>Cookies</tr>
+    <en>&amp;YouTube…</en>
+    <tr>&amp;YouTube…</tr>
   </text>
   <text>
-    <en>Cookies of {browser} ({folder})…</en>
-    <tr>Cookies de {browser} ({folder})…</tr>
+    <en>YouTube</en>
+    <tr>YouTube</tr>
   </text>
   <text>
-    <en>where the browser keeps them</en>
-    <tr>donde el navegador las guarda</tr>
+    <en>&lt;small&gt;The audio is kept as YouTube sends it (Opus or AAC). Download only what you may.&lt;/small&gt;</en>
+    <tr>&lt;small&gt;El audio se guarda tal como lo manda YouTube (Opus o AAC). Descargue solo lo que tenga derecho a descargar.&lt;/small&gt;</tr>
   </text>
   <text>
-    <en>Cookies in their usual place</en>
-    <tr>Las cookies en su lugar habitual</tr>
+    <en>&lt;small&gt;With a browser where you are signed in to YouTube, its account is used: with Premium the audio is better (up to about 300 kbps), and videos that ask for an account can be opened. Downloading a great deal with an account may get it limited.&lt;/small&gt;</en>
+    <tr>&lt;small&gt;Con un navegador donde haya entrado a YouTube, se usa su cuenta: con Premium el audio es mejor (hasta unos 300 kbps), y se pueden abrir los videos que piden una cuenta. Descargar mucho con una cuenta puede hacer que la limiten.&lt;/small&gt;</tr>
+  </text>
+  <text>
+    <en>Into {folder}, not signed in.</en>
+    <tr>En {folder}, sin entrar con una cuenta.</tr>
+  </text>
+  <text>
+    <en>Into {folder}, signed in as in {browser}.</en>
+    <tr>En {folder}, con la cuenta de {browser}.</tr>
+  </text>
+  <text>
+    <en>Settings…</en>
+    <tr>Configuración…</tr>
+  </text>
+  <text>
+    <en>The browser's cookies could not be read. Close the browser and try again, or choose None (not signed in) in Settings &gt; YouTube.</en>
+    <tr>No se pudieron leer las cookies del navegador. Ciérrelo y vuelva a intentarlo, o elija Ninguno (sin entrar) en Configuración &gt; YouTube.</tr>
   </text>
 </interface>
