@@ -19,7 +19,8 @@ ID = "1ORFirKSpXs"
 
 # Un yt-dlp falso: escribe las líneas que el verdadero escribe con nuestros --print y --progress-template, y
 # copia FAKE_SOURCE a la carpeta (-P) como «Liberia [ID].wav». FAKE_MODE=fail falla como un video que no está;
-# FAKE_MODE=slow deja un .part y no termina nunca (hasta que lo detienen).
+# FAKE_MODE=slow deja un .part y no termina nunca (hasta que lo detienen); FAKE_MODE=cookies falla como cuando no
+# encuentra las cookies del navegador, y FAKE_MODE=solver como cuando no resuelve el acertijo de JavaScript.
 FAKE = textwrap.dedent('''
     import os, shutil, sys, time
     args = sys.argv[1:]
@@ -32,7 +33,15 @@ FAKE = textwrap.dedent('''
     if mode == "fail":
         print("ERROR: [youtube] " + video + ": Video unavailable", flush=True)
         sys.exit(1)
+    if mode == "cookies":
+        print("ERROR: could not find firefox cookies database in /nowhere", flush=True)
+        sys.exit(1)
+    if mode == "solver":
+        print("WARNING: [youtube] " + video + ": n challenge solving failed: Some formats may be missing", flush=True)
+        print("ERROR: [youtube] " + video + ": Requested format is not available", flush=True)
+        sys.exit(1)
     print("@@T Liberia", flush=True)
+    print("@@A opus 301.2", flush=True)
     if mode == "slow":
         open(os.path.join(folder, f"Liberia [{video}].webm.part"), "w").write("half")
         while True:
@@ -80,6 +89,48 @@ def fake(tmp_path, monkeypatch, wav):
 ])
 def test_video_id(link, found):
     assert youtube.video_id(link) == found
+
+
+def test_arguments_with_an_account():
+    args = youtube.arguments(ID, youtube.Path("/music"), "firefox", ["--js-runtimes", "node:/usr/bin/node"])
+    assert args[:4] == ["--cookies-from-browser", "firefox", "--js-runtimes", "node:/usr/bin/node"]
+    assert "--cookies-from-browser" not in youtube.arguments(ID, youtube.Path("/music"))
+
+
+def test_browsers_with_a_profile(tmp_path, monkeypatch):
+    monkeypatch.setattr(youtube.sys, "platform", "linux")
+    monkeypatch.setattr(youtube.Path, "home", lambda: tmp_path)
+    assert youtube.browsers() == []
+    (tmp_path / ".config" / "mozilla" / "firefox").mkdir(parents=True)
+    (tmp_path / ".config" / "vivaldi").mkdir(parents=True)
+    assert youtube.browsers() == [("firefox", "Firefox"), ("vivaldi", "Vivaldi")]
+    monkeypatch.setattr(youtube.sys, "platform", "darwin")
+    assert ("safari", "Safari") in youtube.browsers() and len(youtube.browsers()) == len(youtube.BROWSERS) + 1
+
+
+def test_js_runtime(tmp_path, monkeypatch):
+    """Deno, which yt-dlp looks for by itself, also where it installs itself; else Node.js; nothing for a yt-dlp
+    too old to know the option."""
+    monkeypatch.setattr(youtube.Path, "home", lambda: tmp_path)
+    found = {"node": "/usr/bin/node"}
+    monkeypatch.setattr(youtube.shutil, "which", lambda name: found.get(name))
+    monkeypatch.setattr(youtube, "version", lambda run: "2026.12.06")
+    assert youtube.js_runtime(["yt-dlp"]) == ["--js-runtimes", "node:/usr/bin/node"]
+    deno = tmp_path / ".deno" / "bin" / "deno"
+    deno.parent.mkdir(parents=True)
+    deno.write_text("")
+    assert youtube.js_runtime(["yt-dlp"]) == ["--js-runtimes", f"deno:{deno}"]
+    monkeypatch.setattr(youtube, "version", lambda run: "2025.10.22")
+    assert youtube.js_runtime(["yt-dlp"]) == []
+    monkeypatch.setattr(youtube, "version", lambda run: "")
+    assert youtube.js_runtime(["yt-dlp"]) == []
+
+
+def test_audio_of():
+    assert youtube.audio_of("opus 301.2") == "Opus, 301 kbps"
+    assert youtube.audio_of("mp4a.40.2 258") == "AAC, 258 kbps"
+    assert youtube.audio_of("opus NA") == "Opus"
+    assert youtube.audio_of("none NA") == ""
 
 
 def test_arguments_ask_for_the_video_alone():
@@ -131,8 +182,24 @@ def test_download(fake, tmp_path):
 
 def test_download_fails(fake, tmp_path, monkeypatch):
     monkeypatch.setenv("FAKE_MODE", "fail")
-    with pytest.raises(youtube.YouTubeError, match="Video unavailable"):
+    with pytest.raises(youtube.YouTubeError, match="Video unavailable") as error:
         youtube.download(ID, tmp_path)
+    assert not error.value.cookies and not error.value.solver
+
+
+def test_download_with_an_account(fake, tmp_path):
+    heard = []
+    youtube.download(ID, tmp_path, browser="firefox", heard=heard.append)
+    assert "--cookies-from-browser firefox" in (tmp_path / "calls.txt").read_text()
+    assert heard == ["Opus, 301 kbps"]
+
+
+@pytest.mark.parametrize("mode, cookies, solver", [("cookies", True, False), ("solver", False, True)])
+def test_what_failed_with_an_account(fake, tmp_path, monkeypatch, mode, cookies, solver):
+    monkeypatch.setenv("FAKE_MODE", mode)
+    with pytest.raises(youtube.YouTubeError) as error:
+        youtube.download(ID, tmp_path, browser="firefox")
+    assert (error.value.cookies, error.value.solver) == (cookies, solver)
 
 
 def test_download_stopped(fake, tmp_path, monkeypatch):
@@ -177,16 +244,24 @@ def test_open_from_youtube(window, app, fake, tmp_path, monkeypatch):
     QGuiApplication.clipboard().setText(f"https://www.youtube.com/watch?v={ID}&list=RD{ID}")
     chosen = tmp_path / "chosen"
 
+    monkeypatch.setattr(youtube, "browsers", lambda: [("firefox", "Firefox"), ("chrome", "Google Chrome")])
+
     def exec_(dialog):
         assert dialog.link.text().endswith(f"list=RD{ID}") and dialog.ok.isEnabled()
         assert dialog.folder == tmp_path / "downloads"
+        # (sin cuenta, la primera vez; luego, la del navegador elegido)
+        assert dialog.browser() == "" and dialog.account.count() == 3
         dialog.folder = chosen
+        dialog.account.setCurrentIndex(dialog.account.findData("firefox"))
         return True
 
     monkeypatch.setattr(youtubedialog.YouTubeDialog, "exec", exec_)
     window.a_open_youtube.trigger()
     assert window.audio is not None and window.audio.path == chosen / f"Liberia [{ID}].wav"
     assert window.settings.value("youtube/folder") == str(chosen)
+    assert window.settings.value("youtube/browser") == "firefox"
+    assert "--cookies-from-browser firefox" in (chosen / "calls.txt").read_text()
+    assert "Opus, 301 kbps" in window.statusBar().currentMessage()
     assert len((chosen / "calls.txt").read_text().splitlines()) == 1
     window.close_file()
     assert window.open_youtube(ID)
@@ -228,6 +303,26 @@ def test_download_fails_in_the_window(window, app, fake, monkeypatch):
     monkeypatch.setattr(youtubedialog.QMessageBox, "warning", lambda *a: said.append(a[2]))
     assert not window.open_youtube(ID)
     assert window.audio is None and "Video unavailable" in said[0]
+
+
+def test_a_browser_no_longer_there(window, app, fake, tmp_path, monkeypatch):
+    """The browser chosen once, if it is not there any more, is not used (nor offered in the dialog)."""
+    window.settings.setValue("youtube/browser", "opera")
+    monkeypatch.setattr(youtube, "browsers", lambda: [("firefox", "Firefox")])
+    assert window._youtube_browser() == ""
+    assert window.open_youtube(ID)
+    assert "--cookies-from-browser" not in (tmp_path / "downloads" / "calls.txt").read_text()
+
+
+@pytest.mark.parametrize("mode, hint", [("cookies", "None (not signed in)"), ("solver", "JavaScript runtime")])
+def test_what_to_do_when_the_account_fails(window, app, fake, monkeypatch, mode, hint):
+    monkeypatch.setenv("FAKE_MODE", mode)
+    window.settings.setValue("youtube/browser", "firefox")
+    monkeypatch.setattr(youtube, "browsers", lambda: [("firefox", "Firefox")])
+    said = []
+    monkeypatch.setattr(youtubedialog.QMessageBox, "warning", lambda *a: said.append(a[2]))
+    assert not window.open_youtube(ID)
+    assert hint in said[0]
 
 
 def test_without_yt_dlp_the_window_explains(window, app, monkeypatch):

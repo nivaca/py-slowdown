@@ -50,7 +50,10 @@ Archivo > Abrir de YouTube corre el programa
 de sus contribuidores), si está instalado: py-slowdown no lo trae ni copia
 nada de su código, solo lo llama como un programa aparte, con sus opciones
 de línea de comandos, y lee lo que escribe. El RPM y el paquete de Debian
-lo recomiendan (en las pruebas se usó yt-dlp 2026.12).
+lo recomiendan (en las pruebas se usó yt-dlp 2026.12). Con una cuenta de
+YouTube, yt-dlp puede correr un entorno de JavaScript instalado aparte
+([Deno](https://deno.com), MIT, o [Node.js](https://nodejs.org), MIT), que
+py-slowdown le indica; tampoco se trae nada de ellos.
 
 La AppImage y el paquete de Debian traen su propio Python
 ([python-appimage](https://github.com/niess/python-appimage), Python bajo

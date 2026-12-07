@@ -29,6 +29,13 @@ What it does
   as YouTube sends it (Opus or AAC), and named after the video's title; a
   link that was already downloaded opens at once. A link of a list opens
   only its video. Download only what you may.
+- With a YouTube account (YouTube Premium, for instance): in the same
+  dialog, *Sign in as in* chooses a browser where you are signed in to
+  YouTube (Firefox, Chrome, Vivaldi…), whose cookies yt-dlp reads. With
+  Premium the audio is better, up to Opus at about 300 kbps against about
+  160 without it, and videos that ask for an account open too. The
+  program never asks for a password. Downloading a great deal with an
+  account may get it limited.
 - Shows the audio as a waveform, with a time ruler. A click moves the
   position there; Ctrl+wheel zooms around the pointer, the wheel scrolls.
   A long file can be played while it is still being read.
@@ -228,6 +235,11 @@ install yt-dlp`, `sudo apt install yt-dlp`, or `pip install --user
 yt-dlp`. YouTube changes often and an old yt-dlp stops working, so it is
 better kept up to date (`pip install --user -U yt-dlp`, or `yt-dlp -U`).
 The RPM and the Debian package recommend it.
+With an account, YouTube asks yt-dlp to solve a challenge in JavaScript:
+that needs a JavaScript runtime (Deno, or Node.js, which py-slowdown
+passes to yt-dlp when there is no Deno) and yt-dlp's solver, which comes
+with `pip install --user -U "yt-dlp[default]"` (see the
+[yt-dlp wiki](https://github.com/yt-dlp/yt-dlp/wiki/EJS)).
 
 To run it from the source, with [uv](https://docs.astral.sh/uv/):
 

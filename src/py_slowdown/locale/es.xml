@@ -1630,10 +1630,6 @@
     <tr>Guardar el audio en</tr>
   </text>
   <text>
-    <en>&lt;small&gt;The audio is kept as YouTube sends it (Opus or AAC). Download only what you may.&lt;/small&gt;</en>
-    <tr>&lt;small&gt;El audio se guarda tal como lo manda YouTube (Opus o AAC). Descargue solo lo que tenga derecho a descargar.&lt;/small&gt;</tr>
-  </text>
-  <text>
     <en>Download and open</en>
     <tr>Descargar y abrir</tr>
   </text>
@@ -1654,5 +1650,29 @@
   <text>
     <en>Open the YouTube link copied</en>
     <tr>Abrir el enlace de YouTube copiado</tr>
+  </text>
+  <text>
+    <en>None (not signed in)</en>
+    <tr>Ninguno (sin entrar)</tr>
+  </text>
+  <text>
+    <en>Sign in as in:</en>
+    <tr>Entrar como en:</tr>
+  </text>
+  <text>
+    <en>&lt;small&gt;The audio is kept as YouTube sends it (Opus or AAC). With a browser where you are signed in to YouTube, its account is used: with Premium the audio is better (up to about 300 kbps), and videos that ask for an account can be opened. Downloading a great deal with an account may get it limited. Download only what you may.&lt;/small&gt;</en>
+    <tr>&lt;small&gt;El audio se guarda tal como lo manda YouTube (Opus o AAC). Con un navegador donde haya entrado a YouTube, se usa su cuenta: con Premium el audio es mejor (hasta unos 300 kbps), y se pueden abrir los videos que piden una cuenta. Descargar mucho con una cuenta puede hacer que la limiten. Descargue solo lo que tenga derecho a descargar.&lt;/small&gt;</tr>
+  </text>
+  <text>
+    <en>The browser's cookies could not be read. Close the browser and try again, or choose None (not signed in) in File &gt; Open from YouTube.</en>
+    <tr>No se pudieron leer las cookies del navegador. Ciérrelo y vuelva a intentarlo, o elija Ninguno (sin entrar) en Archivo &gt; Abrir de YouTube.</tr>
+  </text>
+  <text>
+    <en>yt-dlp needs a JavaScript runtime (Deno or Node.js) and its solver of YouTube's challenges, which comes with pip install -U "yt-dlp[default]". See github.com/yt-dlp/yt-dlp/wiki/EJS.</en>
+    <tr>yt-dlp necesita un entorno de JavaScript (Deno o Node.js) y su solucionador de los acertijos de YouTube, que viene con pip install -U "yt-dlp[default]". Véase github.com/yt-dlp/yt-dlp/wiki/EJS.</tr>
+  </text>
+  <text>
+    <en>Downloaded from YouTube ({audio}); reading {name}…</en>
+    <tr>Descargado de YouTube ({audio}); leyendo {name}…</tr>
   </text>
 </interface>

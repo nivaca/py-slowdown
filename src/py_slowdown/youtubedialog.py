@@ -1,7 +1,8 @@
 """El diálogo de Archivo > Abrir de YouTube, y la descarga con su barra de progreso.
 
-YouTubeDialog pide el enlace (lo toma del portapapeles si hay uno de YouTube) y muestra la carpeta donde se guarda
-el audio, que se puede cambiar. run_download descarga el audio en un hilo aparte (youtube.download) con un diálogo de
+YouTubeDialog pide el enlace (lo toma del portapapeles si hay uno de YouTube), muestra la carpeta donde se guarda
+el audio, que se puede cambiar, y deja elegir el navegador con cuya cuenta de YouTube se descarga (sus cookies),
+o ninguno. run_download descarga el audio en un hilo aparte (youtube.download) con un diálogo de
 progreso que la puede cancelar. Sin yt-dlp, missing_downloader explica cómo instalarlo.
 """
 
@@ -13,6 +14,7 @@ from pathlib import Path
 from PySide6.QtCore import QStandardPaths, QTimer
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import (
+    QComboBox,
     QDialog,
     QDialogButtonBox,
     QFileDialog,
@@ -57,7 +59,7 @@ def missing_downloader(parent: QWidget) -> None:
 class YouTubeDialog(QDialog):
     """The link of a video, and the folder where its audio is saved."""
 
-    def __init__(self, parent: QWidget | None, folder: Path, link: str = ""):
+    def __init__(self, parent: QWidget | None, folder: Path, link: str = "", browser: str = ""):
         super().__init__(parent)
         self.setWindowTitle(tr("Open from YouTube"))
         self.folder = folder
@@ -78,9 +80,20 @@ class YouTubeDialog(QDialog):
         row.addWidget(self.where, 1)
         row.addWidget(change)
         form.addRow(tr("Save the audio in:"), row)
+        # Con qué cuenta: la del navegador elegido (sus cookies), o ninguna
+        self.account = QComboBox()
+        self.account.addItem(tr("None (not signed in)"), "")
+        for name, shown in youtube.browsers():
+            self.account.addItem(shown, name)
+        self.account.setCurrentIndex(max(0, self.account.findData(browser)))
+        form.addRow(tr("Sign in as in:"), self.account)
         layout.addLayout(form)
-        layout.addWidget(QLabel(tr("<small>The audio is kept as YouTube sends it (Opus or AAC). Download only what "
-                                   "you may.</small>")))
+        note = QLabel(tr("<small>The audio is kept as YouTube sends it (Opus or AAC). With a browser where you are "
+                         "signed in to YouTube, its account is used: with Premium the audio is better (up to "
+                         "about 300 kbps), and videos that ask for an account can be opened. Downloading a great "
+                         "deal with an account may get it limited. Download only what you may.</small>"))
+        note.setWordWrap(True)
+        layout.addWidget(note)
         self.buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Cancel)
         self.ok = self.buttons.addButton(tr("Download and open"), QDialogButtonBox.ButtonRole.AcceptRole)
         self.buttons.accepted.connect(self.accept)
@@ -88,6 +101,10 @@ class YouTubeDialog(QDialog):
         layout.addWidget(self.buttons)
         self._show_folder()
         self._check()
+
+    def browser(self) -> str:
+        """yt-dlp's name of the browser whose account is used, or '' (none)."""
+        return self.account.currentData() or ""
 
     def video(self) -> str | None:
         """The id of the video the link is of, if it is one."""
@@ -110,16 +127,17 @@ class YouTubeDialog(QDialog):
             self._show_folder()
 
 
-def run_download(parent: QWidget, id_: str, folder: Path) -> Path | None:
-    """Download the audio of video ID with a progress dialog: its path when done; None if cancelled, or after an
-    error (it is shown)."""
+def run_download(parent: QWidget, id_: str, folder: Path, browser: str = "") -> tuple[Path, str] | None:
+    """Download the audio of video ID with a progress dialog, with the account of BROWSER if given: its path and
+    its audio in words ('Opus, 301 kbps') when done; None if cancelled, or after an error (it is shown)."""
     cancel = threading.Event()
-    state: dict = {"share": 0.0, "title": "", "path": None, "error": None, "done": False}
+    state: dict = {"share": 0.0, "title": "", "audio": "", "path": None, "error": None, "done": False}
 
     def work():
         try:
             state["path"] = youtube.download(id_, folder, lambda s: state.__setitem__("share", s),
-                                             lambda t: state.__setitem__("title", t), cancel.is_set)
+                                             lambda t: state.__setitem__("title", t), cancel.is_set, browser or None,
+                                             lambda a: state.__setitem__("audio", a))
         except youtube.Cancelled:
             pass
         except Exception as error:  # noqa: BLE001 (se muestra)
@@ -150,8 +168,17 @@ def run_download(parent: QWidget, id_: str, folder: Path) -> Path | None:
     if not state["done"]:
         cancel.set()  # (se cerró el diálogo sin terminar: Cancelar)
     thread.join()
-    if state["error"] is not None:
-        QMessageBox.warning(parent, tr("Open from YouTube"),
-                            tr("Cannot download {link}:\n{error}", link=youtube.watch_url(id_), error=state["error"]))
+    error = state["error"]
+    if error is not None:
+        said = tr("Cannot download {link}:\n{error}", link=youtube.watch_url(id_), error=error)
+        # Lo que se puede hacer, según lo que falló
+        if getattr(error, "cookies", False):
+            said += "\n\n" + tr("The browser's cookies could not be read. Close the browser and try again, or "
+                                  "choose None (not signed in) in File > Open from YouTube.")
+        if getattr(error, "solver", False):
+            said += "\n\n" + tr("yt-dlp needs a JavaScript runtime (Deno or Node.js) and its solver of YouTube's "
+                                  "challenges, which comes with pip install -U \"yt-dlp[default]\". See "
+                                  "github.com/yt-dlp/yt-dlp/wiki/EJS.")
+        QMessageBox.warning(parent, tr("Open from YouTube"), said)
         return None
-    return state["path"]
+    return (state["path"], state["audio"]) if state["path"] else None

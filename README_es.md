@@ -29,6 +29,13 @@ Lo que hace
   como lo manda YouTube (Opus o AAC), con el título del video por nombre;
   un enlace que ya se descargó se abre enseguida. El enlace de una lista
   abre solo su video. Descargue solo lo que tenga derecho a descargar.
+- Con una cuenta de YouTube (YouTube Premium, por ejemplo): en el mismo
+  diálogo, *Entrar como en* elige un navegador donde haya entrado a
+  YouTube (Firefox, Chrome, Vivaldi…), cuyas cookies lee yt-dlp. Con
+  Premium el audio es mejor, hasta Opus a unos 300 kbps frente a unos 160
+  sin él, y se abren también los videos que piden una cuenta. El programa
+  nunca pide una contraseña. Descargar mucho con una cuenta puede hacer
+  que la limiten.
 - Muestra el audio como forma de onda, con una regla de tiempos. Un clic
   lleva allí la posición; Ctrl+rueda acerca o aleja alrededor del puntero,
   y la rueda corre la vista. Un archivo largo se puede tocar mientras
@@ -239,6 +246,11 @@ dnf install yt-dlp`, `sudo apt install yt-dlp` o `pip install --user
 yt-dlp`. YouTube cambia a menudo y un yt-dlp viejo deja de funcionar, así
 que conviene tenerlo al día (`pip install --user -U yt-dlp`, o `yt-dlp
 -U`). El RPM y el paquete de Debian lo recomiendan.
+Con una cuenta, YouTube le pide a yt-dlp resolver un acertijo en
+JavaScript: hace falta un entorno de JavaScript (Deno, o Node.js, que
+py-slowdown le pasa a yt-dlp si no hay Deno) y el solucionador de yt-dlp,
+que viene con `pip install --user -U "yt-dlp[default]"` (véase la
+[wiki de yt-dlp](https://github.com/yt-dlp/yt-dlp/wiki/EJS)).
 
 Para correrlo desde el código, con [uv](https://docs.astral.sh/uv/):
 

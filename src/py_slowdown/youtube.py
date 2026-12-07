@@ -7,14 +7,21 @@ está en la carpeta, downloaded lo encuentra y no se descarga otra vez.
 
 yt-dlp no es una dependencia de py-slowdown sino un programa aparte, que el usuario instala y pone al día (YouTube
 cambia a menudo, y un yt-dlp viejo deja de servir); command lo busca.
+
+Con una cuenta (YouTube Premium, por ejemplo), yt-dlp toma las cookies de un navegador donde se haya entrado a
+YouTube (browsers dice cuáles hay): así llegan el audio de 256 kbps o más y los videos que piden la cuenta. Con la
+cuenta, YouTube exige resolver un acertijo en JavaScript, y yt-dlp solo busca Deno por su cuenta; js_runtime le
+da Node.js (o Bun, o QuickJS) si es lo que hay.
 """
 
 from __future__ import annotations
 
+import functools
 import os
 import re
 import shutil
 import subprocess
+import sys
 from collections.abc import Callable
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -27,10 +34,28 @@ ID = re.compile(r"[A-Za-z0-9_-]{11}")
 PARTIAL = (".part", ".ytdl", ".temp", ".slx")
 # Las líneas que yt-dlp escribe para nosotros (--print y --progress-template) empiezan así
 MARK = "@@"
+# Los navegadores de cuyas cookies sabe leer yt-dlp: su nombre para yt-dlp, el que se muestra y, en Linux, las
+# carpetas de su perfil (relativas a la carpeta personal) donde yt-dlp las busca
+BROWSERS = (
+    ("firefox", "Firefox", (".config/mozilla/firefox", ".mozilla/firefox", "snap/firefox/common/.mozilla/firefox")),
+    ("chrome", "Google Chrome", (".config/google-chrome",)),
+    ("chromium", "Chromium", (".config/chromium", "snap/chromium/common/chromium")),
+    ("brave", "Brave", (".config/BraveSoftware/Brave-Browser",)),
+    ("vivaldi", "Vivaldi", (".config/vivaldi",)),
+    ("edge", "Microsoft Edge", (".config/microsoft-edge",)),
+    ("opera", "Opera", (".config/opera",)),
+)
+# La primera versión de yt-dlp con --js-runtimes
+JS_RUNTIMES_SINCE = "2025.11.12"
 
 
 class YouTubeError(Exception):
-    """yt-dlp could not download the audio (its message says why)."""
+    """yt-dlp could not download the audio (its message says why). COOKIES: the browser's cookies could not be
+    read; SOLVER: YouTube's JavaScript challenge was not solved (no runtime, or no solver)."""
+
+    def __init__(self, message: str, cookies: bool = False, solver: bool = False):
+        super().__init__(message)
+        self.cookies, self.solver = cookies, solver
 
 
 class Cancelled(Exception):
@@ -83,6 +108,45 @@ def command() -> list[str] | None:
     return None
 
 
+def browsers() -> list[tuple[str, str]]:
+    """(yt-dlp's name, name shown) of the browsers whose cookies can be used here. On Linux, those with a profile;
+    elsewhere all that yt-dlp knows on that system (it says so if one is missing)."""
+    if sys.platform.startswith("linux"):
+        home = Path.home()
+        return [(name, shown) for name, shown, dirs in BROWSERS if any((home / d).is_dir() for d in dirs)]
+    found = [(name, shown) for name, shown, _ in BROWSERS]
+    if sys.platform == "darwin":
+        found.append(("safari", "Safari"))
+    return found
+
+
+@functools.cache
+def version(run: tuple[str, ...]) -> str:
+    """The version of yt-dlp run by RUN (as 2026.12.06), or '' if it does not say."""
+    try:
+        done = subprocess.run([*run, "--version"], capture_output=True, text=True, timeout=30,
+                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    return done.stdout.strip()
+
+
+def js_runtime(run: list[str]) -> list[str]:
+    """yt-dlp's option for a JavaScript runtime installed here (Deno, Node.js, Bun or QuickJS, in its order), if
+    this yt-dlp has it; else nothing."""
+    # (un yt-dlp anterior no conoce la opción y no correría con ella)
+    if not version(tuple(run)) >= JS_RUNTIMES_SINCE:
+        return []
+    home = Path.home()
+    for name, program, also in (("deno", "deno", home / ".deno" / "bin" / "deno"), ("node", "node", None),
+                                ("bun", "bun", home / ".bun" / "bin" / "bun"), ("quickjs", "qjs", None)):
+        # Fuera del PATH (el del menú del escritorio, sobre todo), en la carpeta donde se instala solo
+        found = shutil.which(program) or (str(also) if also and also.is_file() else None)
+        if found:
+            return ["--js-runtimes", f"{name}:{found}"]
+    return []
+
+
 def downloaded(folder: Path, id_: str) -> Path | None:
     """The audio of video ID already downloaded in FOLDER, if any."""
     if not folder.is_dir():
@@ -94,10 +158,12 @@ def downloaded(folder: Path, id_: str) -> Path | None:
     return None
 
 
-def arguments(id_: str, folder: Path) -> list[str]:
-    """yt-dlp's arguments to save the audio of video ID in FOLDER, and to tell us, one line each, its title, how
-    much it has downloaded and where the file ended up."""
-    return [
+def arguments(id_: str, folder: Path, browser: str | None = None, runtime: list[str] | None = None) -> list[str]:
+    """yt-dlp's arguments to save the audio of video ID in FOLDER (with the cookies of BROWSER, and the
+    JavaScript RUNTIME option), and to tell us, one line each, its title, its audio, how much it has downloaded
+    and where the file ended up."""
+    account = ["--cookies-from-browser", browser] if browser else []
+    return [*account, *(runtime or []),
         "--no-playlist", "--no-mtime", "--newline", "--no-colors", "--ignore-config", "--no-simulate",
         # (el mejor audio, tal cual; si no lo hay aparte, el video entero, que también se lee)
         "-f", "bestaudio/best",
@@ -108,6 +174,7 @@ def arguments(id_: str, folder: Path) -> list[str]:
         "--progress-template", f"download:{MARK}P %(progress.downloaded_bytes)s %(progress.total_bytes)s "
                                "%(progress.total_bytes_estimate)s",
         "--print", f"before_dl:{MARK}T %(title)s",
+        "--print", f"before_dl:{MARK}A %(acodec)s %(abr)s",
         "--print", f"after_move:{MARK}F %(filepath)s",
         "--", watch_url(id_),
     ]
@@ -132,12 +199,27 @@ def share(line: str) -> float | None:
     return None
 
 
+def audio_of(line: str) -> str:
+    """The audio that a line of ours says (codec and kbit/s), in words: 'Opus, 301 kbps'."""
+    words = line.split()
+    codec = words[0] if words else "none"
+    # (mp4a.40.2 es AAC)
+    name = {"opus": "Opus", "vorbis": "Vorbis"}.get(codec, "AAC" if codec.startswith("mp4a") else codec)
+    try:
+        rate = round(float(words[1]))
+    except (IndexError, ValueError):
+        return name if codec != "none" else ""
+    return f"{name}, {rate} kbps"
+
+
 def download(id_: str, folder: Path, progress: Callable[[float], None] | None = None,
              titled: Callable[[str], None] | None = None,
-             cancelled: Callable[[], bool] | None = None) -> Path:
-    """Download the audio of video ID into FOLDER with yt-dlp and return its path. PROGRESS gets the share done
-    now and then, TITLED the video's title; when CANCELLED() turns true, yt-dlp is stopped, what it left is
-    removed and Cancelled is raised. YouTubeError if yt-dlp is missing or fails."""
+             cancelled: Callable[[], bool] | None = None, browser: str | None = None,
+             heard: Callable[[str], None] | None = None) -> Path:
+    """Download the audio of video ID into FOLDER with yt-dlp and return its path, with the cookies of BROWSER if
+    given (for an account). PROGRESS gets the share done now and then, TITLED the video's title, HEARD its audio
+    ('Opus, 301 kbps'); when CANCELLED() turns true, yt-dlp is stopped, what it left is removed and Cancelled is
+    raised. YouTubeError if yt-dlp is missing or fails."""
     run = command()
     if run is None:
         raise YouTubeError("yt-dlp is not installed")
@@ -145,11 +227,12 @@ def download(id_: str, folder: Path, progress: Callable[[float], None] | None = 
     # Sin ventana de consola en Windows; en los demás, nada
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
-    process = subprocess.Popen(run + arguments(id_, folder), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    process = subprocess.Popen(run + arguments(id_, folder, browser, js_runtime(run)), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace", env=env,
                                creationflags=flags)
     path = None
     errors: list[str] = []
+    warnings: list[str] = []
     # Un hilo vigila CANCELLED: la lectura de abajo espera líneas, y yt-dlp puede tardar en dar la siguiente.
     stop = _watch(process, cancelled) if cancelled else None
     try:
@@ -162,10 +245,16 @@ def download(id_: str, folder: Path, progress: Callable[[float], None] | None = 
                     progress(done)
             elif line.startswith(MARK + "T ") and titled:
                 titled(line[len(MARK) + 2:])
+            elif line.startswith(MARK + "A ") and heard:
+                said = audio_of(line[len(MARK) + 2:])
+                if said:
+                    heard(said)
             elif line.startswith(MARK + "F "):
                 path = Path(line[len(MARK) + 2:])
             elif line.startswith("ERROR:"):
                 errors.append(line.removeprefix("ERROR:").strip())
+            elif line.startswith("WARNING:"):
+                warnings.append(line)
         status = process.wait()
     finally:
         if stop is not None:
@@ -178,7 +267,12 @@ def download(id_: str, folder: Path, progress: Callable[[float], None] | None = 
         raise Cancelled
     if status != 0 or path is None or not path.is_file():
         _remove_partial(folder, id_)
-        raise YouTubeError(errors[-1] if errors else f"yt-dlp ended with status {status}")
+        message = errors[-1] if errors else f"yt-dlp ended with status {status}"
+        said = " ".join(errors + warnings).lower()
+        # Lo que suele fallar con una cuenta: las cookies del navegador (la base de datos que no se encuentra,
+        # el llavero que no las descifra), o el acertijo de JavaScript sin resolver (y entonces solo hay imágenes).
+        raise YouTubeError(message, cookies=bool(browser) and "cookie" in said,
+                           solver="challenge" in said or "only images" in said)
     return path
 
 

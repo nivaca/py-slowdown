@@ -445,6 +445,25 @@ sin él, el programa dice cómo instalarlo. YouTube cambia a menudo, y un
 yt-dlp viejo deja de funcionar: conviene tenerlo al día. Descargue solo lo
 que tenga derecho a descargar.
 
+\index{YouTube!cuenta}\index{YouTube Premium}%
+Con una cuenta de YouTube, YouTube Premium por ejemplo, \menu{Entrar como
+en}, en el mismo diálogo, elige un navegador donde haya entrado a YouTube:
+Firefox, Chrome, Vivaldi u otro de los instalados. yt-dlp lee entonces las
+cookies de ese navegador y descarga con esa cuenta; el programa nunca pide
+una contraseña. Con Premium el audio es mejor (hasta Opus a unos
+300\,kbps, donde sin él lo mejor ronda los 160), y se pueden abrir los
+videos que piden una cuenta, de miembros o para adultos. La elección se
+recuerda, también para \key{Ctrl+V} y para un enlace soltado;
+\menu{Ninguno (sin entrar)} vuelve a descargar sin cuenta. Después de una
+descarga, la barra de estado dice qué audio llegó, como \emph{Opus, 301
+kbps}. Descargar mucho con una cuenta puede hacer que YouTube la limite.
+
+Con una cuenta, YouTube le pide a yt-dlp resolver un acertijo en
+JavaScript. Para eso yt-dlp necesita un entorno de JavaScript, Deno o
+Node.js (si no hay Deno, el programa le da Node.js), y su solucionador,
+que viene con \texttt{pip install -{}-user -U "yt-dlp[default]"}. Sin
+ellos, YouTube solo ofrece imágenes, y el programa lo dice.
+
 \section{Reproducción}
 
 \shot{controls_es}{1}{Los mandos}
@@ -1252,7 +1271,10 @@ teclado} las cambia.
 \item[No se descarga un video de YouTube] puede que yt-dlp esté viejo:
   póngalo al día (\texttt{pip install -{}-user -U yt-dlp}, o
   \texttt{yt-dlp -U}). Su mensaje se muestra; un video privado, o que no
-  está disponible en el país, no se puede descargar.
+  está disponible en el país, no se puede descargar. Con una cuenta, puede
+  que no se lean las cookies del navegador (ciérrelo y vuelva a
+  intentarlo), o que falte un entorno de JavaScript
+  (sección~\ref{sec:youtube}).
 \item[Un ajuste quedó mal] borre la configuración
   (sección~\ref{sec:archivos}).
 \item[macOS o Windows no abren el programa] no está firmado por Apple ni

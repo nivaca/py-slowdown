@@ -1096,10 +1096,28 @@ what the real one prints, so that they need no network: the download, its
 progress, an error of YouTube, a download stopped halfway, and the window
 opening the link from the dialog, from the clipboard and from a drop.
 
+I have a YouTube Premium account, and the next question was whether the
+program could use it. It cannot sign in by itself: yt-dlp no longer takes
+a user and a password for YouTube, and I did not want my Google password
+to pass through it anyway. What yt-dlp can do is read the cookies of a
+browser where one is signed in, so the dialog got *Sign in as in*, with
+the browsers that have a profile here (Firefox, Chrome, Vivaldi…) and
+None, remembered for the next time. The first try with Firefox gave only
+images: with an account YouTube asks for a challenge in JavaScript to be
+solved, and yt-dlp, by default, looks only for Deno, which I did not
+have. Node.js was there, so the program passes it to yt-dlp
+(`--js-runtimes`) when there is no Deno, if the yt-dlp is new enough to
+know that option. Then the formats changed: on the official track of
+"Giant Steps", without the account the best audio is Opus at 158 kbps;
+with it, AAC at 258 kbps and Opus at 301 kbps, and `bestaudio` takes the
+latter. The status bar says which audio came, so the difference can be
+seen. When the cookies cannot be read, or the challenge is not solved,
+the message says what to do.
+
 Testing
 -------
 
-The program has 361 tests (`tests/`), which `tools/test.py` runs at once,
+The program has 371 tests (`tests/`), which `tools/test.py` runs at once,
 each file in a process of its own, in a few seconds; the `%check` of the
 RPM runs them the same way, with Fedora's Python, on the installed package. They read the five
 main kinds of files (WAV, FLAC, MP3, AAC and Opus), made by the tests
@@ -1125,7 +1143,7 @@ files of 1.2.0, opening it), the first beat and its grid, the keyboard
 shortcuts and the waveform kept for the next time; and the window's
 details: the menus and the keys of the knobs, the detents of the speed, the
 loops on the waveform, the clock, the panel Sound, the compact mode, the
-start screen, the zoom to the selection, and selecting by dragging; and the notes found in tones, chords and noise, and the reference tone, which must not click; py-tuner's own tests of the pitch detector (strings of known frequency, with noise, a weak or missing fundamental, inharmonicity), and a melody tracked note by note, within a fifth of a cent, the splitting into notes, and the pitch tracked in the window, kept in the `.slx` and opened again; the links of YouTube recognized, and the downloading with a fake yt-dlp (its progress, its errors, a download stopped), from the dialog, the clipboard and a drop. The player is
+start screen, the zoom to the selection, and selecting by dragging; and the notes found in tones, chords and noise, and the reference tone, which must not click; py-tuner's own tests of the pitch detector (strings of known frequency, with noise, a weak or missing fundamental, inharmonicity), and a melody tracked note by note, within a fifth of a cent, the splitting into notes, and the pitch tracked in the window, kept in the `.slx` and opened again; the links of YouTube recognized, and the downloading with a fake yt-dlp (its progress, its errors, a download stopped), from the dialog, the clipboard and a drop, with a browser's account and without it. The player is
 tested with a sound card that the tests drive themselves, and the window
 offscreen: opening a file, the controls, a pause that goes back, the volume above 100%, the clicks of the count-in, the speed, the pitch in semitones and cents, the bookmarks, the
 point where it was left, a file that is not audio, the window without
@@ -1144,4 +1162,4 @@ Rubber Band compiled for the AppImage; the AppImage was built and started
 with a file, the Debian package was built and its contents checked, the
 RPM was built (its tests need two Fedora packages not installed here), and
 the installer installed the program in a temporary home and removed it.
-The program has 97 text files and about 29,250 lines (18,800 of them in Python).
+The program has 97 text files and about 29,600 lines (19,050 of them in Python).

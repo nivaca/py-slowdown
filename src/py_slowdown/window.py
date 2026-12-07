@@ -1618,10 +1618,11 @@ class Window(QMainWindow):
         if youtube.command() is None:
             youtubedialog.missing_downloader(self)
             return
-        dialog = youtubedialog.YouTubeDialog(self, self._youtube_folder())
+        dialog = youtubedialog.YouTubeDialog(self, self._youtube_folder(), browser=self._youtube_browser())
         if not dialog.exec() or dialog.video() is None:
             return
         self.settings.setValue("youtube/folder", str(dialog.folder))
+        self.settings.setValue("youtube/browser", dialog.browser())
         self.open_youtube(dialog.video())
 
     def paste_link(self) -> None:
@@ -1635,6 +1636,11 @@ class Window(QMainWindow):
     def _youtube_folder(self) -> Path:
         return Path(self.settings.value("youtube/folder", str(youtubedialog.default_folder())))
 
+    def _youtube_browser(self) -> str:
+        # El navegador cuya cuenta se usa: el elegido la última vez, si sigue instalado
+        chosen = self.settings.value("youtube/browser", "")
+        return chosen if chosen in [name for name, _ in youtube.browsers()] else ""
+
     def open_youtube(self, video: str) -> bool:
         """Open the audio of the YouTube video VIDEO (its id): the one already downloaded into the folder of
         downloads, if it is there; else it is downloaded first, with yt-dlp."""
@@ -1644,9 +1650,16 @@ class Window(QMainWindow):
             if youtube.command() is None:
                 youtubedialog.missing_downloader(self)
                 return False
-            path = youtubedialog.run_download(self, video, folder)
-            if path is None:
+            done = youtubedialog.run_download(self, video, folder, self._youtube_browser())
+            if done is None:
                 return False  # (cancelado, o falló: ya se dijo)
+            path, audio = done
+            if not self.open_file(path):
+                return False
+            if audio:
+                self.statusBar().showMessage(tr("Downloaded from YouTube ({audio}); reading {name}…", audio=audio,
+                                                name=path.name))
+            return True
         return self.open_file(path)
 
     def open_file(self, path: str | Path) -> bool:

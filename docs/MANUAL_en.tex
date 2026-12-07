@@ -433,6 +433,25 @@ without it, the program says how to install it. YouTube changes often, and
 an old yt-dlp stops working: it should be kept up to date. Download only
 what you are allowed to.
 
+\index{YouTube!account}\index{YouTube Premium}%
+With a YouTube account, YouTube Premium for instance, \menu{Sign in as in}
+in the same dialog chooses a browser where you are signed in to YouTube:
+Firefox, Chrome, Vivaldi, or another of those installed. yt-dlp then reads
+that browser's cookies and downloads as that account; the program never
+asks for a password. With Premium the audio is better (up to Opus at about
+300\,kbps, where without it the best is about 160), and videos that ask for
+an account, for members or for adults, can be opened. The choice is
+remembered, also for \key{Ctrl+V} and for a link dropped; \menu{None (not
+signed in)} goes back to downloading without an account. After a
+download, the status bar says which audio came, as \emph{Opus, 301 kbps}.
+Downloading a great deal with an account may get it limited by YouTube.
+
+With an account, YouTube asks yt-dlp to solve a challenge in JavaScript.
+For that yt-dlp needs a JavaScript runtime, Deno or Node.js (if there is
+no Deno, the program gives it Node.js), and its solver, which comes with
+\texttt{pip install -{}-user -U "yt-dlp[default]"}. Without them, YouTube
+offers only images, and the program says so.
+
 \section{Playing}
 
 \shot{controls_en}{1}{The controls}
@@ -1221,7 +1240,9 @@ shortcuts} changes them.
 \item[A YouTube video is not downloaded] yt-dlp may be old: update it
   (\texttt{pip install -{}-user -U yt-dlp}, or \texttt{yt-dlp -U}). Its
   message is shown; a video that is private, or not available in the
-  country, cannot be downloaded.
+  country, cannot be downloaded. With an account, the browser's cookies
+  may not be readable (close the browser and try again), or a JavaScript
+  runtime may be missing (section~\ref{sec:youtube}).
 \item[A setting is wrong] delete the settings
   (section~\ref{sec:files-kept}).
 \item[macOS or Windows will not open the program] it is not signed by

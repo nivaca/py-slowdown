@@ -48,7 +48,10 @@ File > Open from YouTube runs the program
 contributors), when it is installed: py-slowdown neither carries it nor
 copies any of its code, it only calls it as a separate program, with its
 command-line options, and reads what it prints. The RPM and the Debian
-package recommend it (yt-dlp 2026.12 was the one used in testing).
+package recommend it (yt-dlp 2026.12 was the one used in testing). With a
+YouTube account, yt-dlp may run a JavaScript runtime installed apart
+([Deno](https://deno.com), MIT, or [Node.js](https://nodejs.org), MIT),
+which py-slowdown names to it; nothing of them is carried either.
 
 The AppImage and the Debian package carry their own Python
 ([python-appimage](https://github.com/niess/python-appimage), Python under
