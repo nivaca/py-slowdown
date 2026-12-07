@@ -90,7 +90,7 @@ Cada versión trae un instalador para cualquier Linux (`.run`), un RPM para Fedo
 
 ### La extensión de Firefox
 
-Desde la 2.3.0, cada versión trae también la extensión de Firefox «Abrir en py-slowdown» (`firefox/`), firmada por Mozilla sin listarla en addons.mozilla.org (`tools/bundle-firefox.py` y `tools/amo.py`, tomados de py-pdftools): un clic derecho sobre el enlace de un video de YouTube, o su botón, le da el enlace a py-slowdown, que lo descarga. Firefox se lo pasa por mensajería nativa al puente, que el RPM y el .deb instalan en `/usr/lib/mozilla/native-messaging-hosts/` para todos, y `py-slowdown firefox-bridge install` en `~/.mozilla/native-messaging-hosts/` para un usuario. Sirve en el Firefox de Linux, Windows y macOS, no en uno instalado como Snap o Flatpak; en Android se instala, pero solo explica que necesita un computador con py-slowdown.
+Desde la 2.3.0, cada versión trae también la extensión de Firefox «Abrir en py-slowdown» (`firefox/`), firmada por Mozilla sin listarla en addons.mozilla.org (`tools/bundle-firefox.py` y `tools/amo.py`, tomados de py-pdftools): un clic derecho sobre el enlace de un video de YouTube o sobre su página (Mayús+clic derecho en YouTube Music), o su botón, le da el enlace a py-slowdown, que lo descarga. Firefox se lo pasa por mensajería nativa al puente, que el RPM y el .deb instalan en `/usr/lib/mozilla/native-messaging-hosts/` para todos, y `py-slowdown firefox-bridge install` en `~/.mozilla/native-messaging-hosts/` para un usuario. Sirve en el Firefox de Linux, Windows y macOS, no en uno instalado como Snap o Flatpak; en Android se instala, pero solo explica que necesita un computador con py-slowdown.
 
 ### Los instaladores
 

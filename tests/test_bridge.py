@@ -121,6 +121,8 @@ def test_the_extension_matches_the_program():
     assert f'const HOST = "{bridge.NAME}";' in script
     # Los enlaces del menú: los de youtube.com (también music. y m.) y los cortos de youtu.be
     assert '"*://*.youtube.com/*"' in script and '"*://youtu.be/*"' in script
+    # (y en la página de un video, fuera de sus enlaces: la canción que suena en YouTube Music)
+    assert 'id: "open-page"' in script and "documentUrlPatterns: PAGES" in script and '"watch*"' in script
     english, spanish = (json.loads((FIREFOX / "_locales" / lang / "messages.json").read_text())
                         for lang in ("en", "es"))
     assert set(english) == set(spanish)

@@ -40,7 +40,7 @@ Lo que hace
   descarga, con un botón a esta configuración.
 - Desde Firefox, con la extensión «Abrir en py-slowdown»: un clic derecho
   sobre el enlace de un video de YouTube (también youtu.be y YouTube
-  Music) da *Abrir en py-slowdown*, y su botón abre el video que muestra la
+  Music), o sobre la página de un video, da *Abrir en py-slowdown*, y su botón abre el video que muestra la
   pestaña. La ventana ya abierta lo descarga y lo abre, o lo hace una nueva
   (véase [Abrir desde Firefox](#abrir-desde-firefox)).
 - Muestra el audio como forma de onda, con una regla de tiempos. Un clic
@@ -263,8 +263,11 @@ que viene con `pip install --user -U "yt-dlp[default]"` (véase la
 
 La extensión «Abrir en py-slowdown» le añade a Firefox un elemento para
 los enlaces a videos de YouTube (youtube.com, youtu.be, music.youtube.com),
-*Abrir en py-slowdown*, y un botón que abre el video que muestra la
-pestaña. El enlace va a la ventana ya abierta, que descarga el audio y lo
+*Abrir en py-slowdown*, también en la página de un video fuera de sus
+enlaces (la canción que suena en YouTube Music), y un botón que abre el
+video que muestra la pestaña. YouTube Music muestra un menú propio sobre
+sus canciones: Mayús+clic derecho muestra el de Firefox, con el elemento.
+El enlace va a la ventana ya abierta, que descarga el audio y lo
 abre, como con Ctrl+V; si no hay ninguna, se abre una nueva. La extensión,
 `py-slowdown-firefox-VERSIÓN.xpi`, viene con cada versión desde la 2.3.0:
 ábrala en Firefox para instalarla. Necesita el puente, el pequeño programa

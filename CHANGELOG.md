@@ -10,8 +10,11 @@ YouTube links from Firefox.
 
 - A Firefox extension, "Open in py-slowdown" (`firefox/`), for Firefox on
   the computer: a right click on the link of a YouTube video (youtube.com,
-  youtu.be, music.youtube.com) gives *Open in py-slowdown*, and its button
+  youtu.be, music.youtube.com), or on the page of a video (the song
+  playing in YouTube Music), gives *Open in py-slowdown*, and its button
   opens the video shown in the tab. In Spanish, *Abrir en py-slowdown*.
+  On YouTube Music's songs, which have a menu of their own, Shift+right
+  click shows Firefox's.
   On Firefox for Android it installs, but its button only says that it
   works on a computer with py-slowdown.
 - The bridge, the program Firefox gives the links to (native messaging),

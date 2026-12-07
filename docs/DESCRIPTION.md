@@ -1145,6 +1145,14 @@ where it fitted. The extension, "Open in py-slowdown" (`firefox/`), adds
 an item to the menu of the links to YouTube videos, on youtube.com,
 youtu.be and music.youtube.com, and a button for the video shown in the
 tab; its texts are in English and in Spanish, by the language of Firefox.
+My first try with it was in YouTube Music, and there it showed nothing:
+the songs there have a menu of their own, which takes the right click
+from Firefox, and the page of the song playing has no link to it. So the
+same item is also on the page of a video, outside its links, for the
+video of the page; Firefox chooses where each item goes by the address
+(of the link, or of the page), so the extension needs no permission to
+read the pages, and Shift+right click brings Firefox's menu where the
+site shows its own.
 An extension cannot start a program by itself: Firefox gives the link,
 by native messaging, to a small program, the bridge (`bridge.py`), named
 in a manifest that the RPM and the Debian package install for every user,

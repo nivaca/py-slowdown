@@ -39,8 +39,9 @@ What it does
   get it limited. The Open from YouTube dialog says in one line where and
   how it downloads, with a button to these settings.
 - From Firefox, with the extension "Open in py-slowdown": a right click on
-  a link to a YouTube video (also youtu.be and YouTube Music) gives *Open
-  in py-slowdown*, and its button opens the video shown in the tab. The
+  a link to a YouTube video (also youtu.be and YouTube Music), or on the
+  page of a video, gives *Open in py-slowdown*, and its button opens the
+  video shown in the tab. The
   window already open downloads it and opens it, or a new one does (see
   [Opening from Firefox](#opening-from-firefox)).
 - Shows the audio as a waveform, with a time ruler. A click moves the
@@ -252,9 +253,12 @@ with `pip install --user -U "yt-dlp[default]"` (see the
 
 The extension "Open in py-slowdown" adds to Firefox an item for the links
 to YouTube videos (youtube.com, youtu.be, music.youtube.com), *Open in
-py-slowdown*, and a button that opens the video shown in the tab. The link
-goes to the window already open, which downloads the audio and opens it,
-as with Ctrl+V; if none is open, a new one starts. The extension,
+py-slowdown*, also on the page of a video outside its links (the song
+playing in YouTube Music), and a button that opens the video shown in the
+tab. YouTube Music shows a menu of its own on its songs: Shift+right click
+shows Firefox's, with the item. The link goes to the window already open,
+which downloads the audio and opens it, as with Ctrl+V; if none is open, a
+new one starts. The extension,
 `py-slowdown-firefox-VERSION.xpi`, comes with each release from 2.3.0 on:
 open it in Firefox to install it. It needs the bridge, the small program
 Firefox gives the links to: the RPM and the .deb install it for everyone;
