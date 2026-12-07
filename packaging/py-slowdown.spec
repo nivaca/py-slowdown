@@ -41,6 +41,8 @@ Requires:       rubberband-libs >= 3
 Requires:       /usr/bin/ffmpeg
 Requires:       /usr/bin/ffprobe
 Requires:       hicolor-icon-theme
+# File > Open from YouTube runs it, if it is there (a program apart, kept up to date by the user)
+Recommends:     yt-dlp
 
 %description
 py-slowdown plays a recording slower or faster without changing its pitch,

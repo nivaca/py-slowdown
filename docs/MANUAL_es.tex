@@ -356,7 +356,8 @@ una terminal, \texttt{py-slowdown} abre la ventana, y
 \texttt{py-slowdown -{}-help} muestra la ayuda, y \texttt{-{}-version} la
 versión. Un archivo de audio también se puede soltar sobre la ventana, o
 abrir con \menu{Archivo\then Abrir} (\key{Ctrl+O}) o \menu{Archivo\then
-Abrir reciente}.
+Abrir reciente}; y el audio de un video de YouTube, a partir de su enlace
+(sección~\ref{sec:youtube}).
 
 \section{La ventana}
 
@@ -414,6 +415,35 @@ Al cerrar un archivo (o al abrir otro, o al salir), el programa guarda el
 punto donde iba, y la vez siguiente que se abre el archivo sigue desde
 allí. Un archivo que se dejó en su final vuelve a empezar desde el
 principio.
+
+\subsection{De YouTube}
+\label{sec:youtube}
+
+\index{YouTube}\index{yt-dlp}%
+\menu{Archivo\then Abrir de YouTube} (\key{Ctrl+Shift+O}) pide el enlace
+de un video de YouTube o de YouTube Music; si hay uno copiado, ya está
+puesto. El audio se descarga y se abre como cualquier otro archivo, con su
+propio \texttt{.slx}. El enlace de una lista (\texttt{\ldots\&list=\ldots})
+abre solo el video que muestra. Hay dos maneras más rápidas, sin el
+diálogo: \key{Ctrl+V} con el enlace copiado (\menu{Archivo\then Pegar un
+enlace de YouTube}), y el enlace arrastrado desde el navegador y soltado
+sobre la ventana.
+
+El audio se guarda tal como lo manda YouTube, en Opus o AAC, sin
+convertirlo, en \texttt{\textasciitilde/Música/py-slowdown} (la carpeta
+\texttt{py-slowdown} dentro de la de música del sistema), o en la carpeta
+elegida con \menu{Cambiar\ldots} en el diálogo, que se recuerda. Cada
+archivo lleva el título del video y su identificador, como
+\texttt{Liberia [1ORFirKSpXs].webm}: un enlace ya descargado se abre de
+allí, enseguida, sin descargarlo otra vez. Una descarga se puede detener
+con \menu{Cancelar}.
+
+La descarga la hace \href{https://github.com/yt-dlp/yt-dlp}{yt-dlp}, un
+programa que hay que instalar aparte (\texttt{sudo dnf install yt-dlp},
+\texttt{sudo apt install yt-dlp} o \texttt{pip install -{}-user yt-dlp});
+sin él, el programa dice cómo instalarlo. YouTube cambia a menudo, y un
+yt-dlp viejo deja de funcionar: conviene tenerlo al día. Descargue solo lo
+que tenga derecho a descargar.
 
 \section{Reproducción}
 
@@ -1146,6 +1176,10 @@ dice, y nada más cambia.
   \texttt{peaks} de esa misma carpeta de caché (unos 4\,MB por hora y
   media): con ellas toda la forma de onda está apenas se vuelve a abrir un
   archivo. Se pueden borrar cuando se quiera.
+\item[El audio abierto de YouTube] en
+  \texttt{\textasciitilde/Música/py-slowdown}, o en la carpeta elegida
+  (sección~\ref{sec:youtube}). Son archivos como cualquier otro, que se
+  guardan o se borran a gusto.
 \end{description}
 
 \noindent Desinstalar el programa nunca los quita.
@@ -1186,6 +1220,8 @@ arrastrar & seleccionar\\
 \key{R} & encender o apagar el tono de referencia\\
 \key{[}, \key{]} & el tono un semitono más bajo, más alto\\
 \key{Ctrl+O} & abrir un archivo\\
+\key{Ctrl+Shift+O} & abrir de YouTube\\
+\key{Ctrl+V} & abrir el enlace de YouTube copiado\\
 \key{Ctrl+E} & exportar el audio\\
 \key{Ctrl+W} & cerrar el archivo (el programa sigue abierto)\\
 \key{Ctrl+S} & guardar el \texttt{.slx}\\
@@ -1213,6 +1249,10 @@ teclado} las cambia.
 \item[Los marcadores de un archivo desaparecieron] el archivo se movió o se
   renombró; sus marcadores siguen en \texttt{bookmarks.json}, con su ruta
   anterior, y allí se pueden pasar a la nueva, con el programa cerrado.
+\item[No se descarga un video de YouTube] puede que yt-dlp esté viejo:
+  póngalo al día (\texttt{pip install -{}-user -U yt-dlp}, o
+  \texttt{yt-dlp -U}). Su mensaje se muestra; un video privado, o que no
+  está disponible en el país, no se puede descargar.
 \item[Un ajuste quedó mal] borre la configuración
   (sección~\ref{sec:archivos}).
 \item[macOS o Windows no abren el programa] no está firmado por Apple ni

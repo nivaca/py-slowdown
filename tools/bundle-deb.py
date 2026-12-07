@@ -150,7 +150,7 @@ def control(tree: Path, folder: Path):
     folder.mkdir()
     (folder / "control").write_text(
         f"Package: {APP}\nVersion: {VERSION}-{REVISION}\nArchitecture: amd64\nMaintainer: {MAINTAINER}\n"
-        f"Installed-Size: {size // 1024 + 1}\nDepends: {DEPENDS}\nSection: sound\n"
+        f"Installed-Size: {size // 1024 + 1}\nDepends: {DEPENDS}\nRecommends: yt-dlp\nSection: sound\n"
         f"Priority: optional\nHomepage: https://github.com/nivaca/py-slowdown\nDescription: {DESCRIPTION}\n")
     lines = []
     for path in sorted(p for p in tree.rglob("*") if p.is_file() and not p.is_symlink()):

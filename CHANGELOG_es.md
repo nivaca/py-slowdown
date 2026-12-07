@@ -4,6 +4,23 @@ Los cambios notables de py-slowdown. Las versiones publicadas, con la
 AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
+## Sin publicar
+
+El audio de un video de YouTube, a partir de su enlace.
+
+- Archivo > Abrir de YouTube (Ctrl+Shift+O): el enlace de un video de
+  YouTube o de YouTube Music (tomado del portapapeles, si hay uno
+  copiado); su audio se descarga con
+  [yt-dlp](https://github.com/yt-dlp/yt-dlp) y se abre. Ctrl+V con un
+  enlace copiado, o un enlace soltado desde el navegador sobre la ventana,
+  hace lo mismo sin el diálogo. El enlace de una lista abre solo su video.
+- El audio se guarda tal como lo manda YouTube (Opus o AAC), con el título
+  y el identificador del video por nombre, en `~/Música/py-slowdown` o en
+  la carpeta elegida en el diálogo; un video ya descargado se abre de allí
+  enseguida.
+- yt-dlp es un programa aparte, que no viene incluido: sin él, el programa
+  dice cómo instalarlo. El RPM y el paquete de Debian lo recomiendan.
+
 ## 2.1.2 — 2026-12-01
 
 - En español, «línea de comandos» en lugar de «línea de órdenes», en la

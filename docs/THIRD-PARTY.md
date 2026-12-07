@@ -43,6 +43,13 @@ sounddevice and PySide6. Fedora has no PyAV, so there the files are read by
 the `ffmpeg` and `ffprobe` programs ([FFmpeg](https://ffmpeg.org),
 LGPL-2.1-or-later in Fedora's ffmpeg-free).
 
+File > Open from YouTube runs the program
+[yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense, public domain; its
+contributors), when it is installed: py-slowdown neither carries it nor
+copies any of its code, it only calls it as a separate program, with its
+command-line options, and reads what it prints. The RPM and the Debian
+package recommend it (yt-dlp 2026.12 was the one used in testing).
+
 The AppImage and the Debian package carry their own Python
 ([python-appimage](https://github.com/niess/python-appimage), Python under
 PSF-2.0), and a Rubber Band and a PortAudio compiled by

@@ -1593,4 +1593,66 @@
     <en>Larger</en>
     <tr>Más grande</tr>
   </text>
+  <text>
+    <en>Open from &amp;YouTube…</en>
+    <tr>Abrir de &amp;YouTube…</tr>
+  </text>
+  <text>
+    <en>&amp;Paste a YouTube link</en>
+    <tr>&amp;Pegar un enlace de YouTube</tr>
+  </text>
+  <text>
+    <en>The clipboard holds no YouTube link</en>
+    <tr>El portapapeles no tiene un enlace de YouTube</tr>
+  </text>
+  <text>
+    <en>Open from YouTube</en>
+    <tr>Abrir de YouTube</tr>
+  </text>
+  <text>
+    <en>&lt;p&gt;To open the audio of a YouTube video, py-slowdown uses the program &lt;b&gt;yt-dlp&lt;/b&gt;, which is not installed.&lt;/p&gt;&lt;p&gt;On Fedora: &lt;code&gt;sudo dnf install yt-dlp&lt;/code&gt;&lt;br&gt;On Debian or Ubuntu: &lt;code&gt;sudo apt install yt-dlp&lt;/code&gt;&lt;br&gt;Anywhere: &lt;code&gt;pip install --user yt-dlp&lt;/code&gt;&lt;/p&gt;&lt;p&gt;YouTube changes often, and an old yt-dlp stops working: keep it up to date. More at &lt;a href='https://github.com/yt-dlp/yt-dlp'&gt;github.com/yt-dlp/yt-dlp&lt;/a&gt;.&lt;/p&gt;</en>
+    <tr>&lt;p&gt;Para abrir el audio de un video de YouTube, py-slowdown usa el programa &lt;b&gt;yt-dlp&lt;/b&gt;, que no está instalado.&lt;/p&gt;&lt;p&gt;En Fedora: &lt;code&gt;sudo dnf install yt-dlp&lt;/code&gt;&lt;br&gt;En Debian o Ubuntu: &lt;code&gt;sudo apt install yt-dlp&lt;/code&gt;&lt;br&gt;En cualquier sistema: &lt;code&gt;pip install --user yt-dlp&lt;/code&gt;&lt;/p&gt;&lt;p&gt;YouTube cambia a menudo, y un yt-dlp viejo deja de funcionar: manténgalo al día. Más en &lt;a href='https://github.com/yt-dlp/yt-dlp'&gt;github.com/yt-dlp/yt-dlp&lt;/a&gt;.&lt;/p&gt;</tr>
+  </text>
+  <text>
+    <en>The link of a video on YouTube or YouTube Music (of a list, only its video):</en>
+    <tr>El enlace de un video de YouTube o de YouTube Music (de una lista, solo su video):</tr>
+  </text>
+  <text>
+    <en>Change…</en>
+    <tr>Cambiar…</tr>
+  </text>
+  <text>
+    <en>Save the audio in:</en>
+    <tr>Guardar el audio en:</tr>
+  </text>
+  <text>
+    <en>Save the audio in</en>
+    <tr>Guardar el audio en</tr>
+  </text>
+  <text>
+    <en>&lt;small&gt;The audio is kept as YouTube sends it (Opus or AAC). Download only what you may.&lt;/small&gt;</en>
+    <tr>&lt;small&gt;El audio se guarda tal como lo manda YouTube (Opus o AAC). Descargue solo lo que tenga derecho a descargar.&lt;/small&gt;</tr>
+  </text>
+  <text>
+    <en>Download and open</en>
+    <tr>Descargar y abrir</tr>
+  </text>
+  <text>
+    <en>Downloading from YouTube…</en>
+    <tr>Descargando de YouTube…</tr>
+  </text>
+  <text>
+    <en>Downloading {title}…</en>
+    <tr>Descargando {title}…</tr>
+  </text>
+  <text>
+    <en>Cannot download {link}:
+{error}</en>
+    <tr>No se puede descargar {link}:
+{error}</tr>
+  </text>
+  <text>
+    <en>Open the YouTube link copied</en>
+    <tr>Abrir el enlace de YouTube copiado</tr>
+  </text>
 </interface>

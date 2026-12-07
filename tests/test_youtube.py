@@ -1,0 +1,230 @@
+"""Abrir de YouTube: los enlaces que se reconocen, yt-dlp (uno falso, sin red) y lo que hace la ventana."""
+
+import sys
+import textwrap
+import threading
+import time
+
+import pytest
+from PySide6.QtCore import QMimeData, QSettings, QUrl
+from PySide6.QtGui import QGuiApplication
+from PySide6.QtWidgets import QApplication
+
+from py_slowdown import youtube, youtubedialog
+from py_slowdown.bookmarks import Store
+from py_slowdown.engine import Player
+from py_slowdown.window import Window
+
+ID = "1ORFirKSpXs"
+
+# Un yt-dlp falso: escribe las líneas que el verdadero escribe con nuestros --print y --progress-template, y
+# copia FAKE_SOURCE a la carpeta (-P) como «Liberia [ID].wav». FAKE_MODE=fail falla como un video que no está;
+# FAKE_MODE=slow deja un .part y no termina nunca (hasta que lo detienen).
+FAKE = textwrap.dedent('''
+    import os, shutil, sys, time
+    args = sys.argv[1:]
+    folder = args[args.index("-P") + 1]
+    url = args[-1]
+    video = url.split("v=")[1]
+    mode = os.environ.get("FAKE_MODE", "ok")
+    with open(os.path.join(folder, "calls.txt"), "a") as log:
+        log.write(" ".join(args) + "\\n")
+    if mode == "fail":
+        print("ERROR: [youtube] " + video + ": Video unavailable", flush=True)
+        sys.exit(1)
+    print("@@T Liberia", flush=True)
+    if mode == "slow":
+        open(os.path.join(folder, f"Liberia [{video}].webm.part"), "w").write("half")
+        while True:
+            print("@@P 10 100 NA", flush=True)
+            time.sleep(0.05)
+    for done in (25, 50, 100):
+        print(f"@@P {done} 100 NA", flush=True)
+    target = os.path.join(folder, f"Liberia [{video}].wav")
+    shutil.copy(os.environ["FAKE_SOURCE"], target)
+    print("[download] 100% of 1.0MiB", flush=True)
+    print("@@F " + target, flush=True)
+''')
+
+
+@pytest.fixture
+def fake(tmp_path, monkeypatch, wav):
+    script = tmp_path / "fake-yt-dlp.py"
+    script.write_text(FAKE)
+    monkeypatch.setattr(youtube, "command", lambda: [sys.executable, str(script)])
+    monkeypatch.setenv("FAKE_SOURCE", str(wav))
+    return script
+
+
+@pytest.mark.parametrize("link, found", [
+    ("https://www.youtube.com/watch?v=1ORFirKSpXs&list=RD1ORFirKSpXs", ID),
+    ("https://music.youtube.com/watch?v=1ORFirKSpXs&si=abc", ID),
+    ("youtube.com/watch?v=1ORFirKSpXs", ID),
+    ("  https://youtu.be/1ORFirKSpXs?t=42 ", ID),
+    ("https://m.youtube.com/watch?feature=share&v=1ORFirKSpXs", ID),
+    ("https://www.youtube.com/shorts/1ORFirKSpXs", ID),
+    ("https://www.youtube-nocookie.com/embed/1ORFirKSpXs", ID),
+    ("https://www.youtube.com/playlist?list=RD1ORFirKSpXs", None),
+    ("https://www.youtube.com/watch?v=short", None),
+    ("https://notyoutube.com/watch?v=1ORFirKSpXs", None),
+    ("https://vimeo.com/1ORFirKSpXs", None),
+    ("ftp://youtube.com/watch?v=1ORFirKSpXs", None),
+    ("/home/me/Liberia.mp3", None),
+    ("", None),
+    ("two words", None),
+])
+def test_video_id(link, found):
+    assert youtube.video_id(link) == found
+
+
+def test_arguments_ask_for_the_video_alone():
+    args = youtube.arguments(ID, youtube.Path("/music"))
+    assert args[-1] == "https://www.youtube.com/watch?v=1ORFirKSpXs"
+    assert "--no-playlist" in args and "--ignore-config" in args
+    assert args[args.index("-f") + 1] == "bestaudio/best"
+    assert args[args.index("-P") + 1] == "/music"
+
+
+def test_share():
+    assert youtube.share("50 200 NA") == 0.25
+    assert youtube.share("50 NA 100") == 0.5  # (sin total: el calculado)
+    assert youtube.share("300 200 NA") == 1.0
+    assert youtube.share("50 NA NA") is None
+    assert youtube.share("NA 100 NA") is None
+
+
+def test_command_found_in_local_bin(tmp_path, monkeypatch):
+    monkeypatch.setattr(youtube.shutil, "which", lambda name: None)
+    monkeypatch.setattr(youtube.Path, "home", lambda: tmp_path)
+    assert youtube.command() is None
+    local = tmp_path / ".local" / "bin" / "yt-dlp"
+    local.parent.mkdir(parents=True)
+    local.write_text("#!/bin/sh\n")
+    local.chmod(0o755)
+    assert youtube.command() == [str(local)]
+
+
+def test_downloaded(tmp_path):
+    assert youtube.downloaded(tmp_path / "none", ID) is None
+    (tmp_path / f"Liberia [{ID}].webm.part").write_text("")
+    (tmp_path / f"Liberia [{ID}].slx").write_text("")
+    (tmp_path / "Liberia [otherid0000].webm").write_text("")
+    assert youtube.downloaded(tmp_path, ID) is None
+    (tmp_path / f"Liberia [{ID}].webm").write_text("")
+    assert youtube.downloaded(tmp_path, ID) == tmp_path / f"Liberia [{ID}].webm"
+
+
+def test_download(fake, tmp_path):
+    folder = tmp_path / "Music" / "py-slowdown"
+    shares, titles = [], []
+    path = youtube.download(ID, folder, shares.append, titles.append)
+    assert path == folder / f"Liberia [{ID}].wav" and path.is_file()
+    assert shares == [0.25, 0.5, 1.0] and titles == ["Liberia"]
+    # (la lista del enlace no llega a yt-dlp)
+    assert "list=" not in (folder / "calls.txt").read_text()
+
+
+def test_download_fails(fake, tmp_path, monkeypatch):
+    monkeypatch.setenv("FAKE_MODE", "fail")
+    with pytest.raises(youtube.YouTubeError, match="Video unavailable"):
+        youtube.download(ID, tmp_path)
+
+
+def test_download_stopped(fake, tmp_path, monkeypatch):
+    monkeypatch.setenv("FAKE_MODE", "slow")
+    stop = threading.Event()
+    threading.Timer(0.5, stop.set).start()
+    start = time.monotonic()
+    with pytest.raises(youtube.Cancelled):
+        youtube.download(ID, tmp_path, cancelled=stop.is_set)
+    assert time.monotonic() - start < 5
+    # (lo que quedó a medias, borrado)
+    assert not list(tmp_path.glob("*.part"))
+
+
+def test_without_yt_dlp(monkeypatch, tmp_path):
+    monkeypatch.setattr(youtube, "command", lambda: None)
+    with pytest.raises(youtube.YouTubeError):
+        youtube.download(ID, tmp_path)
+
+
+# --- la ventana
+
+@pytest.fixture
+def app():
+    return QApplication.instance() or QApplication([])
+
+
+@pytest.fixture
+def window(app, output, tmp_path, monkeypatch):
+    monkeypatch.setattr("py_slowdown.window.Output", type(output))
+    settings = QSettings(str(tmp_path / "settings.ini"), QSettings.Format.IniFormat)
+    settings.setValue("youtube/folder", str(tmp_path / "downloads"))
+    w = Window(player=Player(output), store=Store(tmp_path / "bookmarks.json"), settings=settings)
+    w.show()
+    yield w
+    w.close()
+
+
+def test_open_from_youtube(window, app, fake, tmp_path, monkeypatch):
+    """File > Open from YouTube downloads the audio of the link in the clipboard into the folder chosen, and
+    opens it; the same link again opens what is there, without downloading it again."""
+    QGuiApplication.clipboard().setText(f"https://www.youtube.com/watch?v={ID}&list=RD{ID}")
+    chosen = tmp_path / "chosen"
+
+    def exec_(dialog):
+        assert dialog.link.text().endswith(f"list=RD{ID}") and dialog.ok.isEnabled()
+        assert dialog.folder == tmp_path / "downloads"
+        dialog.folder = chosen
+        return True
+
+    monkeypatch.setattr(youtubedialog.YouTubeDialog, "exec", exec_)
+    window.a_open_youtube.trigger()
+    assert window.audio is not None and window.audio.path == chosen / f"Liberia [{ID}].wav"
+    assert window.settings.value("youtube/folder") == str(chosen)
+    assert len((chosen / "calls.txt").read_text().splitlines()) == 1
+    window.close_file()
+    assert window.open_youtube(ID)
+    assert len((chosen / "calls.txt").read_text().splitlines()) == 1  # (ya estaba: no se descarga otra vez)
+
+
+def test_paste_a_link(window, app, fake, tmp_path):
+    """Ctrl+V with a YouTube link in the clipboard opens its audio; with anything else it only says so."""
+    QGuiApplication.clipboard().setText("not a link")
+    window.a_paste_link.trigger()
+    assert window.audio is None
+    QGuiApplication.clipboard().setText(f"https://youtu.be/{ID}")
+    window.a_paste_link.trigger()
+    assert window.audio.path == tmp_path / "downloads" / f"Liberia [{ID}].wav"
+
+
+def test_drop_a_link(window, app, fake, tmp_path):
+    """A YouTube link dropped from the browser is downloaded and opened."""
+    data = QMimeData()
+    data.setUrls([QUrl(f"https://music.youtube.com/watch?v={ID}")])
+
+    class Drop:
+        def mimeData(self):
+            return data
+
+    window.dropEvent(Drop())
+    app.processEvents()
+    assert window.audio.path == tmp_path / "downloads" / f"Liberia [{ID}].wav"
+
+
+def test_download_fails_in_the_window(window, app, fake, monkeypatch):
+    monkeypatch.setenv("FAKE_MODE", "fail")
+    said = []
+    monkeypatch.setattr(youtubedialog.QMessageBox, "warning", lambda *a: said.append(a[2]))
+    assert not window.open_youtube(ID)
+    assert window.audio is None and "Video unavailable" in said[0]
+
+
+def test_without_yt_dlp_the_window_explains(window, app, monkeypatch):
+    monkeypatch.setattr(youtube, "command", lambda: None)
+    said = []
+    monkeypatch.setattr(youtubedialog.QMessageBox, "information", lambda *a: said.append(a[2]))
+    window.a_open_youtube.trigger()
+    assert "dnf install yt-dlp" in said[0]
+    assert not window.open_youtube(ID)
+    assert len(said) == 2

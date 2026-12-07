@@ -9,7 +9,7 @@ again at a speed one can follow. It is an app for music, not for
 transcribing speech. It follows the shape of his other desktop
 programs, such as py-pdftools (a Qt window, an interface in English and
 Spanish, settings kept between sessions). Here I explain how it was made,
-in thirty-four stages.
+in thirty-five stages.
 
 py-slowdown is free software, under the GNU General Public License,
 version 3 or later. The stretching is done by the Rubber Band Library, by
@@ -24,7 +24,8 @@ tuner (GPL 3 or later, https://github.com/nivaca/py-tuner), whose code it
 copies; py-tuner, in its turn, owes some of its ideas to Strobie, by
 Davorin Šego, and to Entropy Piano Tuner, by Haye Hinrichsen and Christoph
 Wick (both GPL 3), and to Tuneo, by Braulio Ríos (MIT with a restriction),
-whose sources were read, not copied.
+whose sources were read, not copied. To open the audio of a YouTube video
+it runs yt-dlp (Unlicense), a separate program, which it does not carry.
 
 Nicolas Vaughan is Associate Professor of Literature at the School of Arts
 and Humanities of the Universidad de los Andes, Bogotá, Colombia.
@@ -1052,10 +1053,53 @@ waiting for its builds, which run the tests again on each Fedora: the tag
 and the release on GitHub come only once they pass. Codeberg was left at
 the same time: the releases are published on GitHub alone.
 
+35. Opening from YouTube
+------------------------
+
+Much of what I practise from is on YouTube, often a live version that
+exists nowhere else, and taking its audio out with another tool before
+opening it here was always the first step. So File > Open from YouTube
+(Ctrl+Shift+O) takes the link of a video, on YouTube or on YouTube Music,
+downloads its audio and opens it. The link is filled in from the
+clipboard when one is copied there; Ctrl+V on the window, or a link
+dragged from the browser and dropped on it, does the same without the
+dialog. A link copied from a list (`…&list=RD…`, as YouTube gives when a
+song is played from a mix) opens only its video: the program reads the
+id of the video from the link itself, in its several forms (`watch?v=`,
+`youtu.be/`, `shorts/`, `music.youtube.com`), and gives the downloader
+only that.
+
+The downloading is done by [yt-dlp](https://github.com/yt-dlp/yt-dlp),
+which I did not make a dependency of the program. YouTube changes its
+pages often, and yt-dlp follows with a new version every few weeks; a
+copy fixed inside a package, or Fedora's, would stop working sooner or
+later, and nothing in py-slowdown could fix it. So the program runs
+whatever yt-dlp is installed (from the system, from pip, or the single
+file it offers, in the `PATH` or in `~/.local/bin`, which the menu of the
+desktop does not always have in its `PATH`), and, if there is none, says
+how to install it; the RPM and the Debian package only recommend it. It
+is run with `--ignore-config`, so that a configuration file of yt-dlp
+cannot change the name or the format of the file, and with `--print` and
+`--progress-template`, which make it write the title, the progress and
+the final path in lines of my own, easy to read; a dialog shows the
+progress and can stop the download, which also deletes the parts left.
+
+The audio is kept as YouTube sends it, Opus or AAC, without converting
+it: the program reads both, and a conversion would only lose quality and
+take time. It goes to `~/Music/py-slowdown` (the Music folder of the
+system), or to the folder chosen in the dialog, which is remembered; the
+name is the title of the video and its id, `Liberia [1ORFirKSpXs].webm`,
+so that a video already downloaded is found by its id and opened at once,
+without downloading it again, and its `.slx` stays beside it as with any
+other recording. The tests use a fake yt-dlp, a small script that prints
+what the real one prints, so that they need no network: the download, its
+progress, an error of YouTube, a download stopped halfway, and the window
+opening the link from the dialog, from the clipboard and from a drop.
+
 Testing
 -------
 
-The program has 330 tests (`tests/`), which `tools/test.py` runs at once,
+The program has 358 tests (`tests/`), which `tools/test.py` runs at once,
 each file in a process of its own, in a few seconds; the `%check` of the
 RPM runs them the same way, with Fedora's Python, on the installed package. They read the five
 main kinds of files (WAV, FLAC, MP3, AAC and Opus), made by the tests
@@ -1081,7 +1125,7 @@ files of 1.2.0, opening it), the first beat and its grid, the keyboard
 shortcuts and the waveform kept for the next time; and the window's
 details: the menus and the keys of the knobs, the detents of the speed, the
 loops on the waveform, the clock, the panel Sound, the compact mode, the
-start screen, the zoom to the selection, and selecting by dragging; and the notes found in tones, chords and noise, and the reference tone, which must not click; py-tuner's own tests of the pitch detector (strings of known frequency, with noise, a weak or missing fundamental, inharmonicity), and a melody tracked note by note, within a fifth of a cent, the splitting into notes, and the pitch tracked in the window, kept in the `.slx` and opened again. The player is
+start screen, the zoom to the selection, and selecting by dragging; and the notes found in tones, chords and noise, and the reference tone, which must not click; py-tuner's own tests of the pitch detector (strings of known frequency, with noise, a weak or missing fundamental, inharmonicity), and a melody tracked note by note, within a fifth of a cent, the splitting into notes, and the pitch tracked in the window, kept in the `.slx` and opened again; the links of YouTube recognized, and the downloading with a fake yt-dlp (its progress, its errors, a download stopped), from the dialog, the clipboard and a drop. The player is
 tested with a sound card that the tests drive themselves, and the window
 offscreen: opening a file, the controls, a pause that goes back, the volume above 100%, the clicks of the count-in, the speed, the pitch in semitones and cents, the bookmarks, the
 point where it was left, a file that is not audio, the window without
@@ -1100,4 +1144,4 @@ Rubber Band compiled for the AppImage; the AppImage was built and started
 with a file, the Debian package was built and its contents checked, the
 RPM was built (its tests need two Fedora packages not installed here), and
 the installer installed the program in a temporary home and removed it.
-The program has 93 text files and about 28,350 lines (18,250 of them in Python).
+The program has 97 text files and about 29,250 lines (18,800 of them in Python).

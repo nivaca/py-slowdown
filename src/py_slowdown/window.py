@@ -49,7 +49,7 @@ from PySide6.QtWidgets import (
 from . import __version__, interface, rubberband
 from .audio import EXTENSIONS, Audio, AudioError, thumbnail
 from .bookmarks import Bookmark, Loop, Store, export_text
-from . import equalizer, export, glyphs, notes, pitch, shortcuts, sidecar, transcribe
+from . import equalizer, export, glyphs, notes, pitch, shortcuts, sidecar, transcribe, youtube, youtubedialog
 from .countin import MAX_OFFSET, CountIn, CountInDialog, TapTempo, grid_offset, number, recording_tempo
 from .exportdialog import ExportDialog, run_export, suggested_name
 from .engine import MAX_BEATS, MAX_BPM, MAX_PITCH, MAX_SPEED, MIN_BPM, MIN_LOOP, MIN_SPEED, Output, Player, max_earlier
@@ -165,6 +165,8 @@ def shortcut_rows() -> list[tuple[str, str]]:
         (tr("Reference tone on / off"), "R"),
         (tr("Reference tone a semitone lower / higher"), "[ / ]"),
         (tr("Open a file"), "Ctrl+O"),
+        (tr("Open from YouTube"), "Ctrl+Shift+O"),
+        (tr("Open the YouTube link copied"), "Ctrl+V"),
         (tr("Close the file (the program stays open)"), "Ctrl+W"),
         (tr("Quit"), "Alt+F4   Ctrl+Q"),
         (tr("Save the .slx"), "Ctrl+S"),
@@ -1300,6 +1302,9 @@ class Window(QMainWindow):
     def _build_actions(self) -> None:
         a = self._action
         self.a_open = a(tr("&Open…"), self.open_dialog, [QKeySequence.StandardKey.Open])
+        self.a_open_youtube = a(tr("Open from &YouTube…"), self.open_youtube_dialog, ["Ctrl+Shift+O"])
+        # (Ctrl+V en la ventana: un enlace de YouTube copiado; en un campo de texto, este pega como siempre)
+        self.a_paste_link = a(tr("&Paste a YouTube link"), self.paste_link, ["Ctrl+V"])
         # (teclas fijas, no las «estándar» de Qt, que cambian con el escritorio: Ctrl+W cierra el archivo y el
         # programa sigue; Alt+F4, o Ctrl+Q, cierra el programa)
         self.a_close = a(tr("&Close"), self.close_file, ["Ctrl+W", "Ctrl+F4"])
@@ -1387,6 +1392,8 @@ class Window(QMainWindow):
         bar = self.menuBar()
         file = bar.addMenu(tr("&File"))
         file.addAction(self.a_open)
+        file.addAction(self.a_open_youtube)
+        file.addAction(self.a_paste_link)
         self.recent_menu = file.addMenu(tr("Open &recent"))
         self.recent_menu.aboutToShow.connect(self._fill_recent)
         file.addAction(self.a_save_slx)
@@ -1604,6 +1611,43 @@ class Window(QMainWindow):
             f"{tr('All files')} (*)")
         if path:
             self.open_file(path)
+
+    def open_youtube_dialog(self) -> None:
+        """File > Open from YouTube: the link of a video (from the clipboard, if it holds one) and the folder
+        where its audio goes; then it is downloaded and opened."""
+        if youtube.command() is None:
+            youtubedialog.missing_downloader(self)
+            return
+        dialog = youtubedialog.YouTubeDialog(self, self._youtube_folder())
+        if not dialog.exec() or dialog.video() is None:
+            return
+        self.settings.setValue("youtube/folder", str(dialog.folder))
+        self.open_youtube(dialog.video())
+
+    def paste_link(self) -> None:
+        """Ctrl+V: open the YouTube video whose link is in the clipboard (into the folder of downloads)."""
+        link = youtubedialog.clipboard_link()
+        if not link:
+            self.statusBar().showMessage(tr("The clipboard holds no YouTube link"), 4000)
+            return
+        self.open_youtube(youtube.video_id(link))
+
+    def _youtube_folder(self) -> Path:
+        return Path(self.settings.value("youtube/folder", str(youtubedialog.default_folder())))
+
+    def open_youtube(self, video: str) -> bool:
+        """Open the audio of the YouTube video VIDEO (its id): the one already downloaded into the folder of
+        downloads, if it is there; else it is downloaded first, with yt-dlp."""
+        folder = self._youtube_folder()
+        path = youtube.downloaded(folder, video)
+        if path is None:
+            if youtube.command() is None:
+                youtubedialog.missing_downloader(self)
+                return False
+            path = youtubedialog.run_download(self, video, folder)
+            if path is None:
+                return False  # (cancelado, o falló: ya se dijo)
+        return self.open_file(path)
 
     def open_file(self, path: str | Path) -> bool:
         """Open the audio or video file at PATH; or, if PATH is a .slx, the recording it is of, as it says; or, if
@@ -3129,14 +3173,23 @@ class Window(QMainWindow):
     # --- eventos de la ventana
 
     def dragEnterEvent(self, event) -> None:
-        if event.mimeData().hasUrls():
+        data = event.mimeData()
+        if data.hasUrls() or youtube.video_id(data.text()):
             event.acceptProposedAction()
 
     def dropEvent(self, event) -> None:
-        for url in event.mimeData().urls():
+        data = event.mimeData()
+        for url in data.urls():
             if url.isLocalFile():
                 self.open_file(url.toLocalFile())
-                break
+                return
+        # Un enlace soltado desde el navegador: si es de un video de YouTube, se descarga y se abre.
+        for text in [u.toString() for u in data.urls()] + [data.text()]:
+            video = youtube.video_id(text)
+            if video:
+                # (después de soltar: el diálogo de progreso no debe abrirse dentro del arrastre)
+                QTimer.singleShot(0, lambda: self.open_youtube(video))
+                return
 
     def closeEvent(self, event) -> None:
         if not self.close_file():

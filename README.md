@@ -21,6 +21,14 @@ What it does
 - Opens audio files and the sound of video files: MP3, M4A/AAC, MP4,
   FLAC, WAV, AIFF, Ogg, Opus, WMA and whatever else FFmpeg reads. Files
   with more than two channels are mixed down to stereo.
+- Opens the audio of a video on YouTube or YouTube Music from its link
+  (File > Open from YouTube, Ctrl+Shift+O; or Ctrl+V with the link copied,
+  or the link dropped from the browser on the window). The audio is
+  downloaded with [yt-dlp](https://github.com/yt-dlp/yt-dlp), which has
+  to be installed apart, into `~/Music/py-slowdown` (or another folder),
+  as YouTube sends it (Opus or AAC), and named after the video's title; a
+  link that was already downloaded opens at once. A link of a list opens
+  only its video. Download only what you may.
 - Shows the audio as a waveform, with a time ruler. A click moves the
   position there; Ctrl+wheel zooms around the pointer, the wheel scrolls.
   A long file can be played while it is still being read.
@@ -144,6 +152,8 @@ Keyboard
 | Reference tone on / off        | R                                |
 | Tone a semitone lower / higher | [ / ]                            |
 | Open a file                    | Ctrl+O                           |
+| Open from YouTube              | Ctrl+Shift+O                     |
+| Open the YouTube link copied   | Ctrl+V                           |
 | Close the file (stay open)     | Ctrl+W                           |
 | Quit                           | Alt+F4, Ctrl+Q                   |
 | Save the .slx                  | Ctrl+S                           |
@@ -212,6 +222,13 @@ entry (`--uninstall` removes it). It needs the Rubber Band Library (version
 rubberband-libs portaudio` on Fedora, `sudo apt install librubberband3
 libportaudio2` on Debian and Ubuntu (`librubberband2` on older releases), `brew install rubberband` on macOS.
 
+To open from YouTube, py-slowdown needs the program
+[yt-dlp](https://github.com/yt-dlp/yt-dlp), on any system: `sudo dnf
+install yt-dlp`, `sudo apt install yt-dlp`, or `pip install --user
+yt-dlp`. YouTube changes often and an old yt-dlp stops working, so it is
+better kept up to date (`pip install --user -U yt-dlp`, or `yt-dlp -U`).
+The RPM and the Debian package recommend it.
+
 To run it from the source, with [uv](https://docs.astral.sh/uv/):
 
     uv run py-slowdown [FILE]
@@ -238,6 +255,9 @@ Where things are kept
   of its name (`song.slx`, in XML), beside it, or in the folder chosen in
   Settings > Settings files of each recording (or not at all). Those of
   version 1.2.0 (`song.xml`) are still read, and replaced.
+- The audio opened from YouTube: in `py-slowdown` in the Music folder
+  (`~/Music/py-slowdown`), or in the folder chosen in File > Open from
+  YouTube, as `Title [id].webm` (or `.m4a`).
 - Bookmarks, loops, positions and how each file was played:
   `bookmarks.json`, by the full path of each audio
   file, in `~/.local/share/py-slowdown/` on Linux (`$XDG_DATA_HOME`),

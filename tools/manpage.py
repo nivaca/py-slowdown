@@ -33,6 +33,8 @@ HEADINGS = {
                 "The bookmarks of each audio file, and the point where it was left ($XDG_DATA_HOME)."),
                ("~/.cache/py-slowdown/",
                 "The decoded samples of the file open, in an unnamed temporary file that goes with it."),
+               ("~/Music/py-slowdown/",
+                "The audio opened from YouTube (File > Open from YouTube), downloaded there by yt-dlp."),
            ]},
     "es": {"name": "NOMBRE", "synopsis": "SINOPSIS", "description": "DESCRIPCIÓN", "options": "OPCIONES",
            "keys": "TECLADO", "files": "ARCHIVOS", "author": "AUTOR",
@@ -44,6 +46,8 @@ HEADINGS = {
                 "Los marcadores de cada archivo de audio y el punto donde se dejó ($XDG_DATA_HOME)."),
                ("~/.cache/py-slowdown/",
                 "Las muestras decodificadas del archivo abierto, en un archivo temporal sin nombre que se va con él."),
+               ("~/Música/py-slowdown/",
+                "El audio abierto de YouTube (Archivo > Abrir de YouTube), descargado allí por yt-dlp."),
            ]},
 }
 
