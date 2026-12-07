@@ -26,8 +26,11 @@ El audio de un video de YouTube, a partir de su enlace.
   Opus a unos 300 kbps, y se abren los videos que piden una cuenta. La
   elección se recuerda. yt-dlp recibe Node.js como entorno de JavaScript
   si no hay Deno, y la barra de estado dice qué audio llegó.
-- Configuración > YouTube: la carpeta de las descargas y el navegador de
-  la cuenta, lo mismo que en el diálogo.
+- Se puede elegir la carpeta de las cookies del navegador (Cookies en, en
+  el diálogo): un perfil, o la carpeta de los perfiles; una carpeta sin
+  ellas no se acepta, y Lugar habitual deja que yt-dlp las busque otra vez.
+- Configuración > YouTube: la carpeta de las descargas, el navegador de la
+  cuenta y la carpeta de sus cookies, lo mismo que en el diálogo.
 
 ## 2.1.2 — 2026-12-01
 

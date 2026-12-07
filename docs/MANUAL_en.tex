@@ -446,6 +446,21 @@ signed in)} goes back to downloading without an account. After a
 download, the status bar says which audio came, as \emph{Opus, 301 kbps}.
 Downloading a great deal with an account may get it limited by YouTube.
 
+\index{cookies}%
+yt-dlp looks for the cookies where the browser usually keeps them
+(\texttt{\textasciitilde/.mozilla/firefox} or
+\texttt{\textasciitilde/.config/mozilla/firefox} for Firefox,
+\texttt{\textasciitilde/.config/google-chrome} for Chrome). If they are
+elsewhere, or the browser has several profiles and the one signed in to
+YouTube is not the one used last, \menu{Cookies in\then Choose\ldots} in
+the dialog points to the right folder: a profile, or the folder that holds
+the profiles, where yt-dlp takes the one used last. A folder without the
+cookies of that browser (\texttt{cookies.sqlite} in Firefox,
+\texttt{Cookies} in Chrome) is refused. \menu{Usual place} goes back to
+letting yt-dlp find them. Each browser keeps its own folder, and
+\menu{Settings\then YouTube} has them too: \menu{Cookies of Firefox} and
+\menu{Cookies of Google Chrome}, and \menu{Cookies in their usual place}.
+
 With an account, YouTube asks yt-dlp to solve a challenge in JavaScript.
 For that yt-dlp needs a JavaScript runtime, Deno or Node.js (if there is
 no Deno, the program gives it Node.js), and its solver, which comes with

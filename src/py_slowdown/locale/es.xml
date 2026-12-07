@@ -1687,4 +1687,44 @@
     <en>Sign in as in</en>
     <tr>Entrar como en</tr>
   </text>
+  <text>
+    <en>The cookies of {browser}</en>
+    <tr>Las cookies de {browser}</tr>
+  </text>
+  <text>
+    <en>There are no cookies of {browser} in {folder}. Choose the folder of a profile, or the one that holds the profiles.</en>
+    <tr>No hay cookies de {browser} en {folder}. Elija la carpeta de un perfil, o la que contiene los perfiles.</tr>
+  </text>
+  <text>
+    <en>Choose…</en>
+    <tr>Elegir…</tr>
+  </text>
+  <text>
+    <en>Usual place</en>
+    <tr>Lugar habitual</tr>
+  </text>
+  <text>
+    <en>Cookies in:</en>
+    <tr>Cookies en:</tr>
+  </text>
+  <text>
+    <en>Where the browser keeps them</en>
+    <tr>Donde el navegador las guarda</tr>
+  </text>
+  <text>
+    <en>Cookies</en>
+    <tr>Cookies</tr>
+  </text>
+  <text>
+    <en>Cookies of {browser} ({folder})…</en>
+    <tr>Cookies de {browser} ({folder})…</tr>
+  </text>
+  <text>
+    <en>where the browser keeps them</en>
+    <tr>donde el navegador las guarda</tr>
+  </text>
+  <text>
+    <en>Cookies in their usual place</en>
+    <tr>Las cookies en su lugar habitual</tr>
+  </text>
 </interface>

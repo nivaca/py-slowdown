@@ -1114,12 +1114,18 @@ with it, AAC at 258 kbps and Opus at 301 kbps, and `bestaudio` takes the
 latter. The status bar says which audio came, so the difference can be
 seen. When the cookies cannot be read, or the challenge is not solved,
 the message says what to do. Both choices, the folder and the browser,
-are also in Settings > YouTube, where one looks for them first.
+are also in Settings > YouTube, where one looks for them first. Later I
+wanted to choose where the cookies are, too: a browser may keep them out
+of the usual place, or have several profiles, and yt-dlp takes the one
+used last. So *Cookies in* points it to a folder, a profile or the folder
+of the profiles (yt-dlp accepts both, after `firefox:` or `chrome:`), kept
+for each browser; a folder without `cookies.sqlite` (Firefox) or
+`Cookies` (Chrome) a few levels down is refused before anything is tried.
 
 Testing
 -------
 
-The program has 372 tests (`tests/`), which `tools/test.py` runs at once,
+The program has 375 tests (`tests/`), which `tools/test.py` runs at once,
 each file in a process of its own, in a few seconds; the `%check` of the
 RPM runs them the same way, with Fedora's Python, on the installed package. They read the five
 main kinds of files (WAV, FLAC, MP3, AAC and Opus), made by the tests
@@ -1164,4 +1170,4 @@ Rubber Band compiled for the AppImage; the AppImage was built and started
 with a file, the Debian package was built and its contents checked, the
 RPM was built (its tests need two Fedora packages not installed here), and
 the installer installed the program in a temporary home and removed it.
-The program has 97 text files and about 29,600 lines (19,050 of them in Python).
+The program has 97 text files and about 29,950 lines (19,300 of them in Python).

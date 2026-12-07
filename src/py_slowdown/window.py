@@ -1622,11 +1622,15 @@ class Window(QMainWindow):
         if youtube.command() is None:
             youtubedialog.missing_downloader(self)
             return
-        dialog = youtubedialog.YouTubeDialog(self, self._youtube_folder(), browser=self._youtube_browser())
+        cookies = {name: self._cookie_folder(name) for name, _ in youtube.browsers()}
+        dialog = youtubedialog.YouTubeDialog(self, self._youtube_folder(), browser=self._youtube_browser(),
+                                             cookies=cookies)
         if not dialog.exec() or dialog.video() is None:
             return
         self.settings.setValue("youtube/folder", str(dialog.folder))
         self.settings.setValue("youtube/browser", dialog.browser())
+        for name, folder in dialog.cookies.items():
+            self.settings.setValue(f"youtube/cookies/{name}", folder)
         self.open_youtube(dialog.video())
 
     def paste_link(self) -> None:
@@ -1657,6 +1661,33 @@ class Window(QMainWindow):
             action.triggered.connect(lambda _=False, n=name: self.settings.setValue("youtube/browser", n))
             group.addAction(action)
             self.a_youtube_browsers[name] = action
+        # Dónde están las cookies de cada navegador: donde él las guarda, o la carpeta elegida
+        menu.addSection(tr("Cookies"))
+        self.a_cookie_folders: dict[str, QAction] = {}
+        for name, shown in youtube.browsers():
+            folder = self._cookie_folder(name)
+            action = menu.addAction(tr("Cookies of {browser} ({folder})…", browser=shown,
+                                       folder=folder or tr("where the browser keeps them")))
+            action.triggered.connect(lambda _=False, n=name: self._choose_cookie_folder(n))
+            self.a_cookie_folders[name] = action
+        self.a_cookies_by_itself = menu.addAction(tr("Cookies in their usual place"))
+        self.a_cookies_by_itself.setEnabled(any(self._cookie_folder(n) for n, _ in youtube.browsers()))
+        self.a_cookies_by_itself.triggered.connect(self._cookies_by_themselves)
+
+    def _cookie_folder(self, browser: str) -> str:
+        # La carpeta de las cookies de BROWSER elegida, o '' (donde él las guarda, y yt-dlp las busca)
+        return self.settings.value(f"youtube/cookies/{browser}", "") or ""
+
+    def _choose_cookie_folder(self, browser: str) -> None:
+        chosen = youtubedialog.choose_cookie_folder(self, browser, self._cookie_folder(browser))
+        if chosen:
+            self.settings.setValue(f"youtube/cookies/{browser}", chosen)
+            self._fill_youtube_menu()
+
+    def _cookies_by_themselves(self) -> None:
+        for name, _ in youtube.browsers():
+            self.settings.setValue(f"youtube/cookies/{name}", "")
+        self._fill_youtube_menu()
 
     def _choose_youtube_folder(self) -> None:
         # (la carpeta puede no existir aún: se empieza por la más cercana que sí)
@@ -1682,7 +1713,9 @@ class Window(QMainWindow):
             if youtube.command() is None:
                 youtubedialog.missing_downloader(self)
                 return False
-            done = youtubedialog.run_download(self, video, folder, self._youtube_browser())
+            browser = self._youtube_browser()
+            source = youtube.cookie_source(browser, self._cookie_folder(browser)) if browser else ""
+            done = youtubedialog.run_download(self, video, folder, source)
             if done is None:
                 return False  # (cancelado, o falló: ya se dijo)
             path, audio = done

@@ -459,6 +459,22 @@ recuerda (está también en \menu{Configuración\then YouTube}), también para \
 descarga, la barra de estado dice qué audio llegó, como \emph{Opus, 301
 kbps}. Descargar mucho con una cuenta puede hacer que YouTube la limite.
 
+\index{cookies}%
+yt-dlp busca las cookies donde el navegador suele guardarlas
+(\texttt{\textasciitilde/.mozilla/firefox} o
+\texttt{\textasciitilde/.config/mozilla/firefox} para Firefox,
+\texttt{\textasciitilde/.config/google-chrome} para Chrome). Si están en
+otra parte, o si el navegador tiene varios perfiles y el que entró a
+YouTube no es el usado por última vez, \menu{Cookies en\then Elegir\ldots},
+en el diálogo, indica la carpeta correcta: un perfil, o la carpeta que
+contiene los perfiles, donde yt-dlp toma el usado por última vez. Una
+carpeta sin las cookies de ese navegador (\texttt{cookies.sqlite} en
+Firefox, \texttt{Cookies} en Chrome) no se acepta. \menu{Lugar habitual}
+vuelve a dejar que yt-dlp las busque. Cada navegador guarda su carpeta, y
+\menu{Configuración\then YouTube} las tiene también: \menu{Cookies de
+Firefox}, \menu{Cookies de Google Chrome} y \menu{Las cookies en su lugar
+habitual}.
+
 Con una cuenta, YouTube le pide a yt-dlp resolver un acertijo en
 JavaScript. Para eso yt-dlp necesita un entorno de JavaScript, Deno o
 Node.js (si no hay Deno, el programa le da Node.js), y su solucionador,

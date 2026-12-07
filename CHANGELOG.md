@@ -26,8 +26,11 @@ The audio of a YouTube video, from its link.
   kbps, and videos that need an account open. The choice is remembered.
   yt-dlp gets Node.js as its JavaScript runtime when there is no Deno, and
   the status bar says which audio came.
-- Settings > YouTube: the folder of the downloads and the browser of the
-  account, the same as in the dialog.
+- The folder of the browser's cookies can be chosen (Cookies in, in the
+  dialog): a profile, or the folder of the profiles; a folder without them
+  is refused, and Usual place lets yt-dlp find them again.
+- Settings > YouTube: the folder of the downloads, the browser of the
+  account and the folder of its cookies, the same as in the dialog.
 
 ## 2.1.2 — 2026-12-01
 

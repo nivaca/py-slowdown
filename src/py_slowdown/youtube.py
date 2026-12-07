@@ -36,6 +36,15 @@ MARK = "@@"
 # Los navegadores cuya cuenta de YouTube se puede usar (sus cookies): su nombre para yt-dlp y el que se muestra.
 # Solo estos dos, aunque yt-dlp sepa leer otros.
 BROWSERS = (("firefox", "Firefox"), ("chrome", "Google Chrome"))
+# El archivo donde cada uno guarda sus cookies, en la carpeta de un perfil
+COOKIE_FILES = {"firefox": "cookies.sqlite", "chrome": "Cookies"}
+# Donde suelen estar sus perfiles (relativas a la carpeta personal): desde allí se empieza a buscar
+USUAL_FOLDERS = {
+    "firefox": (".config/mozilla/firefox", ".mozilla/firefox", "snap/firefox/common/.mozilla/firefox",
+                "Library/Application Support/Firefox/Profiles", "AppData/Roaming/Mozilla/Firefox/Profiles"),
+    "chrome": (".config/google-chrome", "Library/Application Support/Google/Chrome",
+               "AppData/Local/Google/Chrome/User Data"),
+}
 # La primera versión de yt-dlp con --js-runtimes
 JS_RUNTIMES_SINCE = "2025.11.12"
 
@@ -103,6 +112,42 @@ def browsers() -> list[tuple[str, str]]:
     """(yt-dlp's name, name shown) of the browsers whose account can be used: Firefox and Google Chrome, always
     (if one is not installed, yt-dlp says so when it is chosen)."""
     return list(BROWSERS)
+
+
+def usual_folder(browser: str) -> Path:
+    """The folder where BROWSER usually keeps its profiles, if it is here; else the home folder."""
+    home = Path.home()
+    for folder in USUAL_FOLDERS.get(browser, ()):
+        if (home / folder).is_dir():
+            return home / folder
+    return home
+
+
+def has_cookies(browser: str, folder: Path, depth: int = 3) -> bool:
+    """Whether FOLDER holds the cookies of BROWSER: in it, or in a profile under it (DEPTH levels at most)."""
+    name = COOKIE_FILES.get(browser)
+    if not name or not folder.is_dir():
+        return False
+    level = [folder]
+    for _ in range(depth + 1):
+        if any((f / name).is_file() for f in level):
+            return True
+        level = [d for f in level for d in _folders(f)]
+    return False
+
+
+def _folders(folder: Path) -> list[Path]:
+    # Las subcarpetas de FOLDER (las que no se pueden leer, ninguna)
+    try:
+        return [d for d in folder.iterdir() if d.is_dir() and not d.is_symlink()]
+    except OSError:
+        return []
+
+
+def cookie_source(browser: str, folder: str | Path | None = None) -> str:
+    """What --cookies-from-browser gets: BROWSER, or BROWSER:FOLDER when its cookies are in a folder chosen (a
+    profile, or the folder of its profiles, where yt-dlp takes the newest)."""
+    return f"{browser}:{folder}" if folder else browser
 
 
 @functools.cache

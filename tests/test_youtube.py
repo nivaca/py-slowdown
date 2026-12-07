@@ -350,3 +350,75 @@ def test_settings_menu(window, app, tmp_path, monkeypatch):
     # (el diálogo empieza con lo mismo)
     dialog = youtubedialog.YouTubeDialog(window, window._youtube_folder(), browser=window._youtube_browser())
     assert dialog.folder == chosen and dialog.browser() == "chrome"
+
+
+def test_where_the_cookies_are(tmp_path, monkeypatch):
+    monkeypatch.setattr(youtube.Path, "home", lambda: tmp_path)
+    profiles = tmp_path / ".config" / "mozilla" / "firefox"
+    profile = profiles / "abc123.default-release"
+    profile.mkdir(parents=True)
+    assert youtube.usual_folder("firefox") == profiles and youtube.usual_folder("chrome") == tmp_path
+    assert not youtube.has_cookies("firefox", profiles)
+    (profile / "cookies.sqlite").write_text("")
+    # (en el perfil, o en la carpeta de los perfiles; no en la de otro navegador, ni demasiado abajo)
+    assert youtube.has_cookies("firefox", profile) and youtube.has_cookies("firefox", profiles)
+    assert youtube.has_cookies("firefox", tmp_path / ".config")
+    assert not youtube.has_cookies("chrome", profiles)
+    assert not youtube.has_cookies("firefox", tmp_path / "none")
+    assert youtube.cookie_source("firefox") == "firefox"
+    assert youtube.cookie_source("firefox", profile) == f"firefox:{profile}"
+
+
+def chrome_profile(tmp_path):
+    folder = tmp_path / "chrome-data"
+    (folder / "Default").mkdir(parents=True)
+    (folder / "Default" / "Cookies").write_text("")
+    return folder
+
+
+def test_cookie_folder_in_the_dialog(window, app, fake, tmp_path, monkeypatch):
+    """The dialog chooses where the cookies of the browser chosen are (a folder without them is refused), or
+    leaves them where the browser keeps them; the folder reaches yt-dlp, and is kept for each browser."""
+    QGuiApplication.clipboard().setText(f"https://youtu.be/{ID}")
+    folder = chrome_profile(tmp_path)
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    answers = [str(empty), str(folder)]
+    monkeypatch.setattr(youtubedialog.QFileDialog, "getExistingDirectory", lambda *a: answers.pop(0))
+    warned = []
+    monkeypatch.setattr(youtubedialog.QMessageBox, "warning", lambda *a: warned.append(a[2]))
+
+    def exec_(dialog):
+        assert not dialog.cookie_choose.isEnabled()  # (sin cuenta, sin cookies)
+        dialog.account.setCurrentIndex(dialog.account.findData("chrome"))
+        assert dialog.cookie_choose.isEnabled() and not dialog.cookie_auto.isEnabled()
+        dialog.cookie_choose.click()
+        assert warned and dialog.cookies.get("chrome", "") == ""
+        dialog.cookie_choose.click()
+        assert dialog.cookies["chrome"] == str(folder) and str(folder) in dialog.cookie_place.text()
+        assert dialog.cookie_auto.isEnabled()
+        return True
+
+    monkeypatch.setattr(youtubedialog.YouTubeDialog, "exec", exec_)
+    window.a_open_youtube.trigger()
+    assert f"--cookies-from-browser chrome:{folder}" in (tmp_path / "downloads" / "calls.txt").read_text()
+    assert window.settings.value("youtube/cookies/chrome") == str(folder)
+    # (la vez siguiente, el diálogo empieza con ella; «Lugar habitual» la olvida)
+    dialog = youtubedialog.YouTubeDialog(window, tmp_path, browser="chrome",
+                                         cookies={"chrome": window._cookie_folder("chrome")})
+    assert dialog.cookies["chrome"] == str(folder)
+    dialog.cookie_auto.click()
+    assert dialog.cookies["chrome"] == "" and not dialog.cookie_auto.isEnabled()
+
+
+def test_cookie_folders_in_the_settings_menu(window, app, tmp_path, monkeypatch):
+    folder = chrome_profile(tmp_path)
+    monkeypatch.setattr(youtubedialog.QFileDialog, "getExistingDirectory", lambda *a: str(folder))
+    window._fill_youtube_menu()
+    assert not window.a_cookies_by_itself.isEnabled()
+    window.a_cookie_folders["chrome"].trigger()
+    assert window._cookie_folder("chrome") == str(folder) and window._cookie_folder("firefox") == ""
+    assert str(folder) in window.a_cookie_folders["chrome"].text()
+    assert window.a_cookies_by_itself.isEnabled()
+    window.a_cookies_by_itself.trigger()
+    assert window._cookie_folder("chrome") == ""

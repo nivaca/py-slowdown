@@ -45,6 +45,22 @@ def clipboard_link() -> str:
     return text if youtube.video_id(text) else ""
 
 
+def choose_cookie_folder(parent: QWidget, browser: str, current: str = "") -> str | None:
+    """Ask for the folder where BROWSER keeps its cookies (a profile, or the folder of its profiles): the folder,
+    or None if cancelled or if it holds none (that is said)."""
+    shown = dict(youtube.browsers()).get(browser, browser)
+    start = current if current and Path(current).is_dir() else str(youtube.usual_folder(browser))
+    chosen = QFileDialog.getExistingDirectory(parent, tr("The cookies of {browser}", browser=shown), start)
+    if not chosen:
+        return None
+    if not youtube.has_cookies(browser, Path(chosen)):
+        QMessageBox.warning(parent, tr("Open from YouTube"), tr(
+            "There are no cookies of {browser} in {folder}. Choose the folder of a profile, or the one that "
+            "holds the profiles.", browser=shown, folder=chosen))
+        return None
+    return chosen
+
+
 def missing_downloader(parent: QWidget) -> None:
     """Explain that yt-dlp is needed, and how to install it."""
     QMessageBox.information(parent, tr("Open from YouTube"), tr(
@@ -59,10 +75,13 @@ def missing_downloader(parent: QWidget) -> None:
 class YouTubeDialog(QDialog):
     """The link of a video, and the folder where its audio is saved."""
 
-    def __init__(self, parent: QWidget | None, folder: Path, link: str = "", browser: str = ""):
+    def __init__(self, parent: QWidget | None, folder: Path, link: str = "", browser: str = "",
+                 cookies: dict[str, str] | None = None):
         super().__init__(parent)
         self.setWindowTitle(tr("Open from YouTube"))
         self.folder = folder
+        # La carpeta de las cookies de cada navegador ('' si yt-dlp la busca solo)
+        self.cookies = dict(cookies or {})
         layout = QVBoxLayout(self)
         layout.addWidget(QLabel(tr("The link of a video on YouTube or YouTube Music (of a list, only its "
                                    "video):")))
@@ -87,6 +106,19 @@ class YouTubeDialog(QDialog):
             self.account.addItem(shown, name)
         self.account.setCurrentIndex(max(0, self.account.findData(browser)))
         form.addRow(tr("Sign in as in:"), self.account)
+        # Dónde están las cookies del navegador elegido: donde yt-dlp las busca, o una carpeta elegida
+        row = QHBoxLayout()
+        self.cookie_place = QLabel()
+        self.cookie_place.setWordWrap(True)
+        self.cookie_choose = QPushButton(tr("Choose…"))
+        self.cookie_choose.clicked.connect(self._choose_cookies)
+        self.cookie_auto = QPushButton(tr("Usual place"))
+        self.cookie_auto.clicked.connect(self._cookies_by_itself)
+        row.addWidget(self.cookie_place, 1)
+        row.addWidget(self.cookie_choose)
+        row.addWidget(self.cookie_auto)
+        form.addRow(tr("Cookies in:"), row)
+        self.account.currentIndexChanged.connect(self._show_cookies)
         layout.addLayout(form)
         note = QLabel(tr("<small>The audio is kept as YouTube sends it (Opus or AAC). With a browser where you are "
                          "signed in to YouTube, its account is used: with Premium the audio is better (up to "
@@ -100,11 +132,30 @@ class YouTubeDialog(QDialog):
         self.buttons.rejected.connect(self.reject)
         layout.addWidget(self.buttons)
         self._show_folder()
+        self._show_cookies()
         self._check()
 
     def browser(self) -> str:
         """yt-dlp's name of the browser whose account is used, or '' (none)."""
         return self.account.currentData() or ""
+
+    def _show_cookies(self) -> None:
+        browser = self.browser()
+        folder = self.cookies.get(browser, "")
+        self.cookie_place.setText(folder or tr("Where the browser keeps them") if browser else tr("(none)"))
+        self.cookie_choose.setEnabled(bool(browser))
+        self.cookie_auto.setEnabled(bool(folder))
+
+    def _choose_cookies(self) -> None:
+        browser = self.browser()
+        chosen = choose_cookie_folder(self, browser, self.cookies.get(browser, ""))
+        if chosen:
+            self.cookies[browser] = chosen
+            self._show_cookies()
+
+    def _cookies_by_itself(self) -> None:
+        self.cookies[self.browser()] = ""
+        self._show_cookies()
 
     def video(self) -> str | None:
         """The id of the video the link is of, if it is one."""
