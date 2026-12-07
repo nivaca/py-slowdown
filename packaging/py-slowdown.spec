@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-slowdown
-Version:        2.1.2
+Version:        2.2.0
 Release:        1%{?dist}
 Summary:        Play audio slower or faster without changing its pitch
 
@@ -103,6 +103,10 @@ export HOME="$PWD/check-home"
 %lang(es) %{_mandir}/es/man1/py-slowdown.1*
 
 %changelog
+* Mon Dec 07 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 2.2.0-1
+- Open from YouTube: the audio of a video from its link, with yt-dlp, also with
+  a browser's account (Settings > YouTube)
+
 * Wed Dec 02 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 2.1.2-1
 - Spanish: línea de comandos, not línea de órdenes; Copr first in the release
 

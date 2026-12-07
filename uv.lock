@@ -176,7 +176,7 @@ wheels = [
 
 [[package]]
 name = "py-slowdown"
-version = "2.1.2"
+version = "2.2.0"
 source = { editable = "." }
 dependencies = [
     { name = "av" },
