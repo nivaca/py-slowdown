@@ -4,7 +4,7 @@ Los cambios notables de py-slowdown. Las versiones publicadas, con la
 AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
-## Sin publicar
+## 2.3.0 — 2026-12-07
 
 Los enlaces de YouTube desde Firefox.
 

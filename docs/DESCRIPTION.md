@@ -1234,4 +1234,4 @@ RPM was built (its tests need two Fedora packages not installed here), and
 the installer installed the program in a temporary home and removed it.
 The bridge was run as Firefox runs it, with a link, against a window
 open (which took it) and with none (a new one started and opened it).
-The program has 97 text files and about 29,950 lines (19,300 of them in Python).
+The program has 110 text files and about 31,300 lines (20,400 of them in Python).

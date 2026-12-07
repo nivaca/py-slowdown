@@ -4,7 +4,7 @@ All notable changes to py-slowdown. The releases, with the AppImage, the
 Debian package, the RPM, the wheel and the source, are on
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
-## Unreleased
+## 2.3.0 — 2026-12-07
 
 YouTube links from Firefox.
 

@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-slowdown
-Version:        2.2.0
+Version:        2.3.0
 Release:        1%{?dist}
 Summary:        Play audio slower or faster without changing its pitch
 
@@ -113,6 +113,10 @@ export HOME="$PWD/check-home"
 %lang(es) %{_mandir}/es/man1/py-slowdown.1*
 
 %changelog
+* Mon Dec 07 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 2.3.0-1
+- Firefox extension 'Open in py-slowdown' for YouTube links, with its bridge
+  (native messaging), installed for every user
+
 * Mon Dec 07 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 2.2.0-1
 - Open from YouTube: the audio of a video from its link, with yt-dlp, also with
   a browser's account (Settings > YouTube)
