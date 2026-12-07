@@ -1099,7 +1099,7 @@ opening the link from the dialog, from the clipboard and from a drop.
 Testing
 -------
 
-The program has 358 tests (`tests/`), which `tools/test.py` runs at once,
+The program has 361 tests (`tests/`), which `tools/test.py` runs at once,
 each file in a process of its own, in a few seconds; the `%check` of the
 RPM runs them the same way, with Fedora's Python, on the installed package. They read the five
 main kinds of files (WAV, FLAC, MP3, AAC and Opus), made by the tests

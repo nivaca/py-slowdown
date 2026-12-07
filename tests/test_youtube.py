@@ -58,6 +58,11 @@ def fake(tmp_path, monkeypatch, wav):
 
 @pytest.mark.parametrize("link, found", [
     ("https://www.youtube.com/watch?v=1ORFirKSpXs&list=RD1ORFirKSpXs", ID),
+    # (lo que YouTube añade después, de la radio o de la búsqueda, no cuenta)
+    ("https://www.youtube.com/watch?v=1ORFirKSpXs&list=RD1ORFirKSpXs&start_radio=1"
+     "&pp=ygUQY29sdHJhbmUgbGliZXJpYaAHAQ%3D%3D", ID),
+    ("https://www.youtube.com/watch?list=RD1ORFirKSpXs&start_radio=1&v=1ORFirKSpXs&pp=ygUQ%3D%3D", ID),
+    ("https://music.youtube.com/watch?v=1ORFirKSpXs&list=RD1ORFirKSpXs&si=Xy_1-2&feature=share", ID),
     ("https://music.youtube.com/watch?v=1ORFirKSpXs&si=abc", ID),
     ("youtube.com/watch?v=1ORFirKSpXs", ID),
     ("  https://youtu.be/1ORFirKSpXs?t=42 ", ID),
@@ -193,9 +198,14 @@ def test_paste_a_link(window, app, fake, tmp_path):
     QGuiApplication.clipboard().setText("not a link")
     window.a_paste_link.trigger()
     assert window.audio is None
-    QGuiApplication.clipboard().setText(f"https://youtu.be/{ID}")
+    QGuiApplication.clipboard().setText(f"https://www.youtube.com/watch?v={ID}&list=RD{ID}&start_radio=1"
+                                        "&pp=ygUQY29sdHJhbmUgbGliZXJpYaAHAQ%3D%3D")
     window.a_paste_link.trigger()
     assert window.audio.path == tmp_path / "downloads" / f"Liberia [{ID}].wav"
+    # (yt-dlp recibe solo la dirección del video: nada de la lista, la radio o la búsqueda)
+    call = (tmp_path / "downloads" / "calls.txt").read_text()
+    assert call.rstrip().endswith(f"-- https://www.youtube.com/watch?v={ID}")
+    assert "list=" not in call and "start_radio" not in call and "pp=" not in call
 
 
 def test_drop_a_link(window, app, fake, tmp_path):
