@@ -1545,6 +1545,10 @@ class Window(QMainWindow):
             action.triggered.connect(lambda _=False, k=key: self.set_control_size(k))
             group.addAction(action)
             self.a_control_sizes[key] = action
+        # Lo de Abrir de YouTube (lo mismo que en su diálogo): se rehace al abrirse, con lo que haya cambiado allí
+        self.youtube_menu = settings.addMenu(tr("&YouTube"))
+        self.youtube_menu.aboutToShow.connect(self._fill_youtube_menu)
+        self._fill_youtube_menu()
         languages = settings.addMenu(tr("&Language"))
         group = QActionGroup(self)
         chosen = self.settings.value("interface", "")
@@ -1635,6 +1639,34 @@ class Window(QMainWindow):
 
     def _youtube_folder(self) -> Path:
         return Path(self.settings.value("youtube/folder", str(youtubedialog.default_folder())))
+
+    def _fill_youtube_menu(self) -> None:
+        """Settings > YouTube: the folder of the downloads, and the browser whose account is used (or none)."""
+        menu = self.youtube_menu
+        menu.clear()
+        folder = menu.addAction(tr("&Folder of the downloads ({folder})…", folder=str(self._youtube_folder())))
+        folder.triggered.connect(self._choose_youtube_folder)
+        menu.addSection(tr("Sign in as in"))
+        group = QActionGroup(menu)
+        chosen = self._youtube_browser()
+        self.a_youtube_browsers: dict[str, QAction] = {}
+        for name, shown in [("", tr("None (not signed in)"))] + youtube.browsers():
+            action = menu.addAction(shown)
+            action.setCheckable(True)
+            action.setChecked(name == chosen)
+            action.triggered.connect(lambda _=False, n=name: self.settings.setValue("youtube/browser", n))
+            group.addAction(action)
+            self.a_youtube_browsers[name] = action
+
+    def _choose_youtube_folder(self) -> None:
+        # (la carpeta puede no existir aún: se empieza por la más cercana que sí)
+        start = self._youtube_folder()
+        while not start.is_dir() and start.parent != start:
+            start = start.parent
+        folder = QFileDialog.getExistingDirectory(self, tr("Save the audio in"), str(start))
+        if folder:
+            self.settings.setValue("youtube/folder", folder)
+            self._fill_youtube_menu()
 
     def _youtube_browser(self) -> str:
         # El navegador cuya cuenta se usa: el elegido la última vez, si sigue instalado

@@ -1112,12 +1112,13 @@ know that option. Then the formats changed: on the official track of
 with it, AAC at 258 kbps and Opus at 301 kbps, and `bestaudio` takes the
 latter. The status bar says which audio came, so the difference can be
 seen. When the cookies cannot be read, or the challenge is not solved,
-the message says what to do.
+the message says what to do. Both choices, the folder and the browser,
+are also in Settings > YouTube, where one looks for them first.
 
 Testing
 -------
 
-The program has 371 tests (`tests/`), which `tools/test.py` runs at once,
+The program has 372 tests (`tests/`), which `tools/test.py` runs at once,
 each file in a process of its own, in a few seconds; the `%check` of the
 RPM runs them the same way, with Fedora's Python, on the installed package. They read the five
 main kinds of files (WAV, FLAC, MP3, AAC and Opus), made by the tests

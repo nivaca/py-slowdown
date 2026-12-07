@@ -1675,4 +1675,16 @@
     <en>Downloaded from YouTube ({audio}); reading {name}…</en>
     <tr>Descargado de YouTube ({audio}); leyendo {name}…</tr>
   </text>
+  <text>
+    <en>&amp;YouTube</en>
+    <tr>&amp;YouTube</tr>
+  </text>
+  <text>
+    <en>&amp;Folder of the downloads ({folder})…</en>
+    <tr>&amp;Carpeta de las descargas ({folder})…</tr>
+  </text>
+  <text>
+    <en>Sign in as in</en>
+    <tr>Entrar como en</tr>
+  </text>
 </interface>

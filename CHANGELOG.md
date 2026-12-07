@@ -25,6 +25,8 @@ The audio of a YouTube video, from its link.
   kbps, and videos that need an account open. The choice is remembered.
   yt-dlp gets Node.js as its JavaScript runtime when there is no Deno, and
   the status bar says which audio came.
+- Settings > YouTube: the folder of the downloads and the browser of the
+  account, the same as in the dialog.
 
 ## 2.1.2 — 2026-12-01
 

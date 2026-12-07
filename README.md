@@ -35,7 +35,8 @@ What it does
   Premium the audio is better, up to Opus at about 300 kbps against about
   160 without it, and videos that ask for an account open too. The
   program never asks for a password. Downloading a great deal with an
-  account may get it limited.
+  account may get it limited. Both the folder and the browser are also
+  in Settings > YouTube.
 - Shows the audio as a waveform, with a time ruler. A click moves the
   position there; Ctrl+wheel zooms around the pointer, the wheel scrolls.
   A long file can be played while it is still being read.

@@ -333,3 +333,26 @@ def test_without_yt_dlp_the_window_explains(window, app, monkeypatch):
     assert "dnf install yt-dlp" in said[0]
     assert not window.open_youtube(ID)
     assert len(said) == 2
+
+
+def test_settings_menu(window, app, tmp_path, monkeypatch):
+    """Settings > YouTube: the folder of the downloads and the browser of the account, the same as the dialog's,
+    each kept for the next time."""
+    monkeypatch.setattr(youtube, "browsers", lambda: [("firefox", "Firefox"), ("vivaldi", "Vivaldi")])
+    window._fill_youtube_menu()
+    texts = [a.text() for a in window.youtube_menu.actions()]
+    assert str(tmp_path / "downloads") in texts[0]
+    assert window.a_youtube_browsers[""].isChecked()
+    window.a_youtube_browsers["vivaldi"].trigger()
+    assert window.settings.value("youtube/browser") == "vivaldi" and window._youtube_browser() == "vivaldi"
+    chosen = tmp_path / "elsewhere"
+    chosen.mkdir()
+    monkeypatch.setattr("py_slowdown.window.QFileDialog.getExistingDirectory", lambda *a: str(chosen))
+    window.youtube_menu.actions()[0].trigger()
+    assert window._youtube_folder() == chosen
+    window._fill_youtube_menu()
+    assert str(chosen) in window.youtube_menu.actions()[0].text()
+    assert window.a_youtube_browsers["vivaldi"].isChecked()
+    # (el diálogo empieza con lo mismo)
+    dialog = youtubedialog.YouTubeDialog(window, window._youtube_folder(), browser=window._youtube_browser())
+    assert dialog.folder == chosen and dialog.browser() == "vivaldi"

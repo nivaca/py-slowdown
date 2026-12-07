@@ -35,7 +35,8 @@ Lo que hace
   Premium el audio es mejor, hasta Opus a unos 300 kbps frente a unos 160
   sin él, y se abren también los videos que piden una cuenta. El programa
   nunca pide una contraseña. Descargar mucho con una cuenta puede hacer
-  que la limiten.
+  que la limiten. La carpeta y el navegador están también en
+  Configuración > YouTube.
 - Muestra el audio como forma de onda, con una regla de tiempos. Un clic
   lleva allí la posición; Ctrl+rueda acerca o aleja alrededor del puntero,
   y la rueda corre la vista. Un archivo largo se puede tocar mientras
