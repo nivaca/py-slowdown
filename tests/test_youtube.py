@@ -97,15 +97,8 @@ def test_arguments_with_an_account():
     assert "--cookies-from-browser" not in youtube.arguments(ID, youtube.Path("/music"))
 
 
-def test_browsers_with_a_profile(tmp_path, monkeypatch):
-    monkeypatch.setattr(youtube.sys, "platform", "linux")
-    monkeypatch.setattr(youtube.Path, "home", lambda: tmp_path)
-    assert youtube.browsers() == []
-    (tmp_path / ".config" / "mozilla" / "firefox").mkdir(parents=True)
-    (tmp_path / ".config" / "vivaldi").mkdir(parents=True)
-    assert youtube.browsers() == [("firefox", "Firefox"), ("vivaldi", "Vivaldi")]
-    monkeypatch.setattr(youtube.sys, "platform", "darwin")
-    assert ("safari", "Safari") in youtube.browsers() and len(youtube.browsers()) == len(youtube.BROWSERS) + 1
+def test_only_firefox_and_chrome():
+    assert youtube.browsers() == [("firefox", "Firefox"), ("chrome", "Google Chrome")]
 
 
 def test_js_runtime(tmp_path, monkeypatch):
@@ -338,13 +331,14 @@ def test_without_yt_dlp_the_window_explains(window, app, monkeypatch):
 def test_settings_menu(window, app, tmp_path, monkeypatch):
     """Settings > YouTube: the folder of the downloads and the browser of the account, the same as the dialog's,
     each kept for the next time."""
-    monkeypatch.setattr(youtube, "browsers", lambda: [("firefox", "Firefox"), ("vivaldi", "Vivaldi")])
     window._fill_youtube_menu()
+    assert [a.text() for a in window.a_youtube_browsers.values()] == ["None (not signed in)", "Firefox",
+                                                                      "Google Chrome"]
     texts = [a.text() for a in window.youtube_menu.actions()]
     assert str(tmp_path / "downloads") in texts[0]
     assert window.a_youtube_browsers[""].isChecked()
-    window.a_youtube_browsers["vivaldi"].trigger()
-    assert window.settings.value("youtube/browser") == "vivaldi" and window._youtube_browser() == "vivaldi"
+    window.a_youtube_browsers["chrome"].trigger()
+    assert window.settings.value("youtube/browser") == "chrome" and window._youtube_browser() == "chrome"
     chosen = tmp_path / "elsewhere"
     chosen.mkdir()
     monkeypatch.setattr("py_slowdown.window.QFileDialog.getExistingDirectory", lambda *a: str(chosen))
@@ -352,7 +346,7 @@ def test_settings_menu(window, app, tmp_path, monkeypatch):
     assert window._youtube_folder() == chosen
     window._fill_youtube_menu()
     assert str(chosen) in window.youtube_menu.actions()[0].text()
-    assert window.a_youtube_browsers["vivaldi"].isChecked()
+    assert window.a_youtube_browsers["chrome"].isChecked()
     # (el diálogo empieza con lo mismo)
     dialog = youtubedialog.YouTubeDialog(window, window._youtube_folder(), browser=window._youtube_browser())
-    assert dialog.folder == chosen and dialog.browser() == "vivaldi"
+    assert dialog.folder == chosen and dialog.browser() == "chrome"

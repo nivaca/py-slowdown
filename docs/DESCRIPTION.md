@@ -1101,7 +1101,8 @@ program could use it. It cannot sign in by itself: yt-dlp no longer takes
 a user and a password for YouTube, and I did not want my Google password
 to pass through it anyway. What yt-dlp can do is read the cookies of a
 browser where one is signed in, so the dialog got *Sign in as in*, with
-the browsers that have a profile here (Firefox, Chrome, Vivaldi…) and
+two browsers, Firefox and Google Chrome (yt-dlp knows more, but I
+wanted only these), and
 None, remembered for the next time. The first try with Firefox gave only
 images: with an account YouTube asks for a challenge in JavaScript to be
 solved, and yt-dlp, by default, looks only for Deno, which I did not

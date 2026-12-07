@@ -31,7 +31,7 @@ What it does
   only its video. Download only what you may.
 - With a YouTube account (YouTube Premium, for instance): in the same
   dialog, *Sign in as in* chooses a browser where you are signed in to
-  YouTube (Firefox, Chrome, Vivaldi…), whose cookies yt-dlp reads. With
+  YouTube, Firefox or Google Chrome, whose cookies yt-dlp reads. With
   Premium the audio is better, up to Opus at about 300 kbps against about
   160 without it, and videos that ask for an account open too. The
   program never asks for a password. Downloading a great deal with an

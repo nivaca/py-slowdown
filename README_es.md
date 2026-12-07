@@ -31,7 +31,7 @@ Lo que hace
   abre solo su video. Descargue solo lo que tenga derecho a descargar.
 - Con una cuenta de YouTube (YouTube Premium, por ejemplo): en el mismo
   diálogo, *Entrar como en* elige un navegador donde haya entrado a
-  YouTube (Firefox, Chrome, Vivaldi…), cuyas cookies lee yt-dlp. Con
+  YouTube, Firefox o Google Chrome, cuyas cookies lee yt-dlp. Con
   Premium el audio es mejor, hasta Opus a unos 300 kbps frente a unos 160
   sin él, y se abren también los videos que piden una cuenta. El programa
   nunca pide una contraseña. Descargar mucho con una cuenta puede hacer

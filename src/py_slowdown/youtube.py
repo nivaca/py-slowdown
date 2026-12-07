@@ -21,7 +21,6 @@ import os
 import re
 import shutil
 import subprocess
-import sys
 from collections.abc import Callable
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -34,17 +33,9 @@ ID = re.compile(r"[A-Za-z0-9_-]{11}")
 PARTIAL = (".part", ".ytdl", ".temp", ".slx")
 # Las líneas que yt-dlp escribe para nosotros (--print y --progress-template) empiezan así
 MARK = "@@"
-# Los navegadores de cuyas cookies sabe leer yt-dlp: su nombre para yt-dlp, el que se muestra y, en Linux, las
-# carpetas de su perfil (relativas a la carpeta personal) donde yt-dlp las busca
-BROWSERS = (
-    ("firefox", "Firefox", (".config/mozilla/firefox", ".mozilla/firefox", "snap/firefox/common/.mozilla/firefox")),
-    ("chrome", "Google Chrome", (".config/google-chrome",)),
-    ("chromium", "Chromium", (".config/chromium", "snap/chromium/common/chromium")),
-    ("brave", "Brave", (".config/BraveSoftware/Brave-Browser",)),
-    ("vivaldi", "Vivaldi", (".config/vivaldi",)),
-    ("edge", "Microsoft Edge", (".config/microsoft-edge",)),
-    ("opera", "Opera", (".config/opera",)),
-)
+# Los navegadores cuya cuenta de YouTube se puede usar (sus cookies): su nombre para yt-dlp y el que se muestra.
+# Solo estos dos, aunque yt-dlp sepa leer otros.
+BROWSERS = (("firefox", "Firefox"), ("chrome", "Google Chrome"))
 # La primera versión de yt-dlp con --js-runtimes
 JS_RUNTIMES_SINCE = "2025.11.12"
 
@@ -109,15 +100,9 @@ def command() -> list[str] | None:
 
 
 def browsers() -> list[tuple[str, str]]:
-    """(yt-dlp's name, name shown) of the browsers whose cookies can be used here. On Linux, those with a profile;
-    elsewhere all that yt-dlp knows on that system (it says so if one is missing)."""
-    if sys.platform.startswith("linux"):
-        home = Path.home()
-        return [(name, shown) for name, shown, dirs in BROWSERS if any((home / d).is_dir() for d in dirs)]
-    found = [(name, shown) for name, shown, _ in BROWSERS]
-    if sys.platform == "darwin":
-        found.append(("safari", "Safari"))
-    return found
+    """(yt-dlp's name, name shown) of the browsers whose account can be used: Firefox and Google Chrome, always
+    (if one is not installed, yt-dlp says so when it is chosen)."""
+    return list(BROWSERS)
 
 
 @functools.cache

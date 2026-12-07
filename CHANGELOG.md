@@ -20,7 +20,8 @@ The audio of a YouTube video, from its link.
 - yt-dlp is a separate program, not included: without it, the program
   says how to install it. The RPM and the Debian package recommend it.
 - With an account (YouTube Premium, say): *Sign in as in* in the dialog
-  chooses a browser signed in to YouTube, whose cookies yt-dlp reads; no
+  chooses a browser signed in to YouTube (Firefox or Google Chrome), whose
+  cookies yt-dlp reads; no
   password is asked. With Premium the audio is up to Opus at about 300
   kbps, and videos that need an account open. The choice is remembered.
   yt-dlp gets Node.js as its JavaScript runtime when there is no Deno, and
