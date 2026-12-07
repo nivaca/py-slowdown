@@ -9,7 +9,7 @@ Todo se firma con la clave del proyecto (SIGNING_KEY de packaging/build-rpm.sh),
 con la clave pública que se publica, antes de publicar nada.
 
     uv run python tools/release.py [--notes TEXT | --notes-file FILE] [--no-rpm | --no-copr] [--pypi]
-                                   [--no-build] [--no-appimage] [--no-tests] [--redo]
+                                   [--no-build] [--no-appimage] [--no-firefox] [--no-tests] [--redo]
                                    [--dry-run] [--yes]
 
 Los instaladores de Windows y macOS no se publican: quien necesite uno lo hace en su sistema con
@@ -26,7 +26,10 @@ En orden, cada paso solo si hace falta:
    (git archive de HEAD), las bibliotecas de la AppImage
    (tools/build-libs.py), la AppImage (tools/bundle-appimage.py),
    y el paquete de Debian y el instalador para Linux (.run) que salen de ella
-   (tools/bundle-deb.py, tools/bundle-run.py)
+   (tools/bundle-deb.py, tools/bundle-run.py), y, salvo con --no-firefox, la
+   extensión de Firefox «Abrir en py-slowdown» (tools/bundle-firefox.py), que
+   Mozilla firma (tools/amo.py: se manda a addons.mozilla.org sin listar, con
+   las claves de la API del llavero, y se baja firmada),
    en build/release/, salvo con --no-build (entonces se usan los que haya en
    build/release/); salvo con --no-rpm, también el RPM firmado en build/rpm/
    (packaging/build-rpm.sh --sign, que comprueba su firma; gpg pide la
@@ -56,8 +59,8 @@ En orden, cada paso solo si hace falta:
    un archivo: con --redo, los que ya están se saltan, no se reemplazan.
 
 Hecha la publicación, aquí solo quedan, en dist/, el RPM (que packaging/build-rpm.sh copia allí y deja
-también en build/rpm/), el paquete fuente (.tar.gz) y el ZIP del código, cada uno en lugar de los de
-versiones anteriores; lo demás (la rueda, la AppImage, SHA256SUMS y todas las firmas) ya lo tienen GitHub
+también en build/rpm/), el paquete fuente (.tar.gz), el ZIP del código y la extensión de Firefox firmada
+(.xpi), cada uno en lugar de los de versiones anteriores; lo demás (la rueda, la AppImage, SHA256SUMS y todas las firmas) ya lo tienen GitHub
 y Zenodo. Al final se borran build/release/ y build/zenodo/, y la firma del código de Rubber Band (build/libs/
 conserva el código mismo, para la compilación siguiente), porque GitHub y Zenodo ya tienen lo que
 contenían.
@@ -98,6 +101,11 @@ SDIST = f"{OUT}/py_slowdown-{VERSION}.tar.gz"
 ZIP = f"{OUT}/py-slowdown-{VERSION}.zip"
 # Los paquetes que se guardan en dist/ (además del RPM), la última versión de cada clase: (archivo, patrón de los viejos)
 KEPT = ((SDIST, "py_slowdown-*.tar.gz"), (ZIP, "py-slowdown-*.zip"))
+# La extensión de Firefox: sin firmar en build/firefox/, firmada por Mozilla la que se publica
+XPI_UNSIGNED = f"build/firefox/py-slowdown-firefox-{VERSION}.xpi"
+XPI = f"{OUT}/py-slowdown-firefox-{VERSION}.xpi"
+# La extensión firmada también se guarda en dist/, la última: solo si la versión la hizo (no con --no-firefox)
+KEPT_IF_MADE = ((XPI, "py-slowdown-firefox-*.xpi"),)
 APPIMAGE = f"{OUT}/py-slowdown-{VERSION}-x86_64.AppImage"
 DEB = f"{OUT}/py-slowdown_{VERSION}-1_amd64.deb"  # (hecho de la AppImage, va con ella)
 # La herramienta del repositorio APT de estos programas: el proyecto apt, junto a este (github.com/nivaca/apt)
@@ -223,6 +231,12 @@ class Release:
             if not self.args.dry_run:
                 sys.exit(f"release.py: {message}")
             print(f"release.py: (dry run) {message}", file=sys.stderr)
+        # (sin las claves de addons.mozilla.org se para aquí, antes de hacer nada)
+        if not self.args.no_firefox and not self.args.no_build:
+            keys = subprocess.run([sys.executable, str(ROOT / "tools" / "amo.py"), "check-keys"], capture_output=True,
+                                  text=True)
+            if keys.returncode != 0:
+                sys.exit(f"release.py: {keys.stderr.strip().removeprefix('tools/amo.py: ')} (or --no-firefox)")
 
     def repos(self) -> dict[str, str]:
         """{forge: owner/name}, from the push addresses of the remotes."""
@@ -260,6 +274,11 @@ class Release:
                       "--output", OUT)
             self.plan("Make the installer for Linux", "uv", "run", "python", "tools/bundle-run.py", "--appimage",
                       APPIMAGE, "--output", OUT)
+        if XPI in self.files:
+            self.plan("Pack the Firefox extension", "uv", "run", "python", "tools/bundle-firefox.py", "--output",
+                      XPI_UNSIGNED)
+            self.plan("Have Mozilla sign it (unlisted on addons.mozilla.org)", "uv", "run", "python", "tools/amo.py",
+                      "sign", XPI_UNSIGNED, "--output", XPI)
         if self.args.rpm:
             self.plan("Make the signed RPM", "packaging/build-rpm.sh", "--sign")
 
@@ -357,6 +376,8 @@ class Release:
         self.forges = ["github"]  # (GitHub only)
         a.rpm = not a.no_rpm  # (the signed RPM, always, unless --no-rpm)
         self.files = [WHEEL, SDIST, ZIP] + ([] if a.no_appimage else [APPIMAGE, DEB, RUN, RUBBERBAND_SOURCE])
+        if not a.no_firefox:
+            self.files += [XPI]
         if a.rpm:
             self.files += [rpm()]
         self.files += [PUBLIC_KEY]
@@ -382,20 +403,21 @@ class Release:
         self.run_plan()
 
     def clean_up(self):
-        """Once all is published: dist/ keeps the RPM (copied by build-rpm.sh), the source package and the ZIP, the
-        newest of each; the rest of build/release/ is deleted, as it is on GitHub and on Zenodo."""
-        self.plan("Keep the source package and the ZIP in dist/, in place of older ones", sys.executable,
+        """Once all is published: dist/ keeps the RPM (copied by build-rpm.sh), the source package, the ZIP and the
+        .xpi, the newest of each; the rest of build/release/ is deleted, as it is on GitHub and on Zenodo."""
+        self.plan("Keep the source package, the ZIP and the .xpi in dist/, in place of older ones", sys.executable,
                   "tools/release.py", "--keep-in-dist")
         # (el código de Rubber Band se queda en build/libs/, donde tools/build-libs.py lo busca; su firma, no)
+        # (también la extensión sin firmar de build/firefox/: la firmada queda en dist/, y nada se guarda dos veces)
         self.plan("Delete what was published from build/ (only the RPM stays there)", "rm", "-rf", OUT, "build/zenodo",
-                  f"{RUBBERBAND_SOURCE}.asc")
+                  "build/firefox", f"{RUBBERBAND_SOURCE}.asc")
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="tools/release.py",
                                      description=f"Publish {TAG} on GitHub, with the wheel, the source "
-                                                 "package, the ZIP, the AppImage, the Debian package and the RPM "
-                                                 "(also on Copr), all signed.")
+                                                 "package, the ZIP, the AppImage, the Debian package, the Firefox "
+                                                 "extension and the RPM (also on Copr), all signed.")
     notes = parser.add_mutually_exclusive_group()
     notes.add_argument("--notes", metavar="TEXT", help="the notes of a new release")
     notes.add_argument("--notes-file", metavar="FILE", help="the notes of a new release, from FILE")
@@ -410,6 +432,9 @@ def main(argv=None):
     parser.add_argument("--no-build", action="store_true",
                         help="use the files in build/release/ (and build/rpm/) as they are")
     parser.add_argument("--no-appimage", action="store_true", help="without the AppImage (nor the Debian package)")
+    parser.add_argument("--no-firefox", action="store_true",
+                        help="without the Firefox extension (which needs the API keys of "
+                             "addons.mozilla.org in the keyring: see tools/amo.py)")
     parser.add_argument("--no-tests", action="store_true", help="don't run the tests first")
     parser.add_argument("--redo", action="store_true",
                         help=f"move {TAG} to HEAD if it is on another commit (here and on the remotes), and "
@@ -423,8 +448,8 @@ def main(argv=None):
                         help="(the upload to Zenodo is made always now, unless --no-zenodo: kept "
                              "for older scripts)")
     parser.add_argument("--keep-in-dist", action="store_true",
-                        help="only copy the source package and the ZIP of build/release/ to dist/, in place of "
-                             "older ones (the release does it at the end)")
+                        help="only copy the source package, the ZIP and the .xpi of build/release/ to dist/, in "
+                             "place of older ones (the release does it at the end)")
     parser.add_argument("-n", "--dry-run", action="store_true", help="only show the commands")
     parser.add_argument("-y", "--yes", action="store_true", help="don't ask before running them")
     args = parser.parse_args(argv)
@@ -436,13 +461,16 @@ def main(argv=None):
 
 
 def keep_in_dist(root: Path = ROOT) -> int:
-    """Copies the source package and the ZIP of build/release/ to dist/, deleting their older versions there. Copias,
-    no movimientos: la publicación los borra de build/release/ después, con todo lo demás."""
+    """Copies the source package, the ZIP and (if made) the signed Firefox extension of build/release/ to dist/,
+    deleting their older versions there. Copias, no movimientos: la publicación los borra de build/release/ después,
+    con todo lo demás."""
     dist = root / "dist"
     dist.mkdir(exist_ok=True)
-    for made, pattern in KEPT:
+    for made, pattern in KEPT + KEPT_IF_MADE:
         source = root / made
         if not source.is_file():
+            if (made, pattern) in KEPT_IF_MADE:  # (una versión sin la extensión: --no-firefox)
+                continue
             print(f"release.py: there is no {made}", file=sys.stderr)
             return 1
         for old in dist.glob(pattern):

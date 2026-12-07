@@ -38,6 +38,11 @@ Lo que hace
   una contraseña. Descargar mucho con una cuenta puede hacer que la
   limiten. El diálogo Abrir de YouTube dice en una línea dónde y cómo
   descarga, con un botón a esta configuración.
+- Desde Firefox, con la extensión «Abrir en py-slowdown»: un clic derecho
+  sobre el enlace de un video de YouTube (también youtu.be y YouTube
+  Music) da *Abrir en py-slowdown*, y su botón abre el video que muestra la
+  pestaña. La ventana ya abierta lo descarga y lo abre, o lo hace una nueva
+  (véase [Abrir desde Firefox](#abrir-desde-firefox)).
 - Muestra el audio como forma de onda, con una regla de tiempos. Un clic
   lleva allí la posición; Ctrl+rueda acerca o aleja alrededor del puntero,
   y la rueda corre la vista. Un archivo largo se puede tocar mientras
@@ -254,6 +259,29 @@ py-slowdown le pasa a yt-dlp si no hay Deno) y el solucionador de yt-dlp,
 que viene con `pip install --user -U "yt-dlp[default]"` (véase la
 [wiki de yt-dlp](https://github.com/yt-dlp/yt-dlp/wiki/EJS)).
 
+### Abrir desde Firefox
+
+La extensión «Abrir en py-slowdown» le añade a Firefox un elemento para
+los enlaces a videos de YouTube (youtube.com, youtu.be, music.youtube.com),
+*Abrir en py-slowdown*, y un botón que abre el video que muestra la
+pestaña. El enlace va a la ventana ya abierta, que descarga el audio y lo
+abre, como con Ctrl+V; si no hay ninguna, se abre una nueva. La extensión,
+`py-slowdown-firefox-VERSIÓN.xpi`, viene con cada versión desde la 2.3.0:
+ábrala en Firefox para instalarla. Necesita el puente, el pequeño programa
+al que Firefox le da los enlaces: el RPM y el .deb lo instalan para todos;
+con la AppImage, pip o el código fuente, ejecute una vez
+
+    $ py-slowdown firefox-bridge install
+
+(`py-slowdown.AppImage firefox-bridge install` con la AppImage, y
+`firefox-bridge status` para ver si Firefox lo halla). El puente solo
+acepta el enlace de un video de YouTube, del que no guarda más que el
+video. Un Firefox instalado como Snap o Flatpak no puede arrancar programas
+fuera de su caja, así que el puente solo sirve con el Firefox de los
+paquetes de la distribución o el de Mozilla. La extensión se instala
+también en Firefox para Android, pero allí no hay py-slowdown al que darle
+los videos: su botón solo lo dice.
+
 Para correrlo desde el código, con [uv](https://docs.astral.sh/uv/):
 
     uv run py-slowdown [ARCHIVO]
@@ -282,8 +310,8 @@ Dónde se guarda todo
   ninguna). Los de la versión 1.2.0 (`canción.xml`) se leen todavía, y se
   reemplazan.
 - El audio abierto de YouTube: en `py-slowdown`, dentro de la carpeta de
-  música (`~/Música/py-slowdown`), o en la elegida en Archivo > Abrir de
-  YouTube, como `Título [id].webm` (o `.m4a`).
+  música (`~/Música/py-slowdown`), o en la elegida en Configuración >
+  YouTube…, como `Título [id].webm` (o `.m4a`).
 - Marcadores, bucles, posiciones y cómo se tocó cada archivo:
   `bookmarks.json`, por la ruta completa de cada
   archivo de audio, en `~/.local/share/py-slowdown/` en Linux

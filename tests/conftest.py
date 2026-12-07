@@ -116,6 +116,8 @@ def own_folders(tmp_path, monkeypatch):
         folder = tmp_path / name.lower()
         folder.mkdir()
         monkeypatch.setenv(name, str(folder))
+    # (el socket de la ventana que corre: uno de la prueba, nunca el del usuario)
+    monkeypatch.setenv("PY_SLOWDOWN_SOCKET", str(tmp_path / "socket"))
 
 
 @pytest.fixture

@@ -1,0 +1,26 @@
+{
+  "name": {
+    "message": "Abrir en py-slowdown"
+  },
+  "description": {
+    "message": "Abre en py-slowdown, el programa instalado en este equipo que toca la música más lenta o más rápida, los videos de YouTube de Firefox: un enlace a un video (YouTube, youtu.be o YouTube Music) desde su menú, o el video que muestra la pestaña con el botón. py-slowdown baja el audio y lo abre."
+  },
+  "openLink": {
+    "message": "Abrir en py-slowdown"
+  },
+  "openPage": {
+    "message": "Abrir este video en py-slowdown"
+  },
+  "failed": {
+    "message": "py-slowdown no pudo abrirlo"
+  },
+  "noBridge": {
+    "message": "No se halló py-slowdown. Instale py-slowdown (el RPM o el .deb hacen lo demás), o ejecute: py-slowdown firefox-bridge install"
+  },
+  "androidText": {
+    "message": "py-slowdown es un programa para computadores: en este teléfono o tableta no hay ninguno al que darle los videos, y Firefox para Android no muestra en los enlaces los menús de las extensiones."
+  },
+  "androidDesktop": {
+    "message": "Instale esta extensión en el Firefox de un computador con py-slowdown (Linux, Windows o macOS): allí, un clic derecho sobre un enlace de YouTube muestra «Abrir en py-slowdown»."
+  }
+}

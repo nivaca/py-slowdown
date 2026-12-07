@@ -78,6 +78,14 @@ install -Dpm 0644 packaging/io.github.nivaca.py-slowdown.metainfo.xml \
     %{buildroot}%{_metainfodir}/io.github.nivaca.py-slowdown.metainfo.xml
 install -Dpm 0644 packaging/man/py-slowdown.1 %{buildroot}%{_mandir}/man1/py-slowdown.1
 install -Dpm 0644 packaging/man/es/py-slowdown.1 %{buildroot}%{_mandir}/es/man1/py-slowdown.1
+# The host Firefox runs for the extension 'Open in py-slowdown' (bridge.py), for every user: /usr/lib,
+# not lib64, as the package is noarch (Firefox reads both)
+install -d %{buildroot}%{_libexecdir}/py-slowdown %{buildroot}%{_prefix}/lib/mozilla/native-messaging-hosts
+printf '#!/bin/sh\nexec %{python3} -sP -m py_slowdown.bridge "$@"\n' \
+    > %{buildroot}%{_libexecdir}/py-slowdown/firefox-host
+chmod 0755 %{buildroot}%{_libexecdir}/py-slowdown/firefox-host
+sed 's|@HOST@|%{_libexecdir}/py-slowdown/firefox-host|' packaging/firefox/py_slowdown.json.in \
+    > %{buildroot}%{_prefix}/lib/mozilla/native-messaging-hosts/py_slowdown.json
 
 %check
 desktop-file-validate %{buildroot}%{_datadir}/applications/py-slowdown.desktop
@@ -99,6 +107,8 @@ export HOME="$PWD/check-home"
 %{_datadir}/icons/hicolor/*/apps/py-slowdown.*
 %{_datadir}/mime/packages/py-slowdown.xml
 %{_metainfodir}/io.github.nivaca.py-slowdown.metainfo.xml
+%{_libexecdir}/py-slowdown/
+%{_prefix}/lib/mozilla/native-messaging-hosts/py_slowdown.json
 %{_mandir}/man1/py-slowdown.1*
 %lang(es) %{_mandir}/es/man1/py-slowdown.1*
 

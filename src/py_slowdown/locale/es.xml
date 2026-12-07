@@ -496,8 +496,8 @@
     <tr>ARCHIVO</tr>
   </text>
   <text>
-    <en>an audio or video file to open, its .slx, or a file of Transcribe! (.xsc)</en>
-    <tr>un archivo de audio o de video para abrir, su .slx, o un archivo de Transcribe! (.xsc)</tr>
+    <en>an audio or video file to open, its .slx, a file of Transcribe! (.xsc), or the link of a YouTube video</en>
+    <tr>un archivo de audio o de video para abrir, su .slx, un archivo de Transcribe! (.xsc) o el enlace de un video de YouTube</tr>
   </text>
   <text>
     <en>show this help and quit</en>
@@ -1722,5 +1722,57 @@
   <text>
     <en>The browser's cookies could not be read. Close the browser and try again, or choose None (not signed in) in Settings &gt; YouTube.</en>
     <tr>No se pudieron leer las cookies del navegador. Ciérrelo y vuelva a intentarlo, o elija Ninguno (sin entrar) en Configuración &gt; YouTube.</tr>
+  </text>
+  <text>
+    <en>The message is too long</en>
+    <tr>El mensaje es demasiado largo</tr>
+  </text>
+  <text>
+    <en>The message is not JSON</en>
+    <tr>El mensaje no es JSON</tr>
+  </text>
+  <text>
+    <en>The message asks for nothing this program does</en>
+    <tr>El mensaje no pide nada que este programa haga</tr>
+  </text>
+  <text>
+    <en>This is not the link of a YouTube video</en>
+    <tr>Este no es el enlace de un video de YouTube</tr>
+  </text>
+  <text>
+    <en>The bridge with Firefox's extension 'Open in py-slowdown': the program Firefox gives the YouTube links to. The RPM and the .deb install it for everyone; with the AppImage, pip or the source, install it for yourself.</en>
+    <tr>El puente con la extensión de Firefox «Abrir en py-slowdown»: el programa al que Firefox le da los enlaces de YouTube. El RPM y el .deb lo instalan para todos; con la AppImage, pip o el código fuente, instálelo para usted.</tr>
+  </text>
+  <text>
+    <en>COMMAND</en>
+    <tr>ORDEN</tr>
+  </text>
+  <text>
+    <en>let Firefox's extension give YouTube links to this py-slowdown (for this user)</en>
+    <tr>permite que la extensión de Firefox le dé enlaces de YouTube a este py-slowdown (para este usuario)</tr>
+  </text>
+  <text>
+    <en>take that away again</en>
+    <tr>quita eso de nuevo</tr>
+  </text>
+  <text>
+    <en>where Firefox finds the bridge, if it does</en>
+    <tr>dice dónde halla Firefox el puente, si lo halla</tr>
+  </text>
+  <text>
+    <en>Firefox's extension can now give YouTube links to py-slowdown (the manifest: {path})</en>
+    <tr>La extensión de Firefox ya puede darle enlaces de YouTube a py-slowdown (el manifiesto: {path})</tr>
+  </text>
+  <text>
+    <en>Removed {path}</en>
+    <tr>Se quitó {path}</tr>
+  </text>
+  <text>
+    <en>Nothing to remove for this user</en>
+    <tr>Nada que quitar para este usuario</tr>
+  </text>
+  <text>
+    <en>Firefox finds no bridge: run '{prog} install'</en>
+    <tr>Firefox no halla ningún puente: ejecute «{prog} install»</tr>
   </text>
 </interface>

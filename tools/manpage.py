@@ -24,7 +24,7 @@ MAN = ROOT / "packaging" / "man"
 # The headings of the page, in each language
 HEADINGS = {
     "en": {"name": "NAME", "synopsis": "SYNOPSIS", "description": "DESCRIPTION", "options": "OPTIONS",
-           "keys": "KEYBOARD", "files": "FILES", "author": "AUTHOR",
+           "keys": "KEYBOARD", "files": "FILES", "author": "AUTHOR", "firefox": "FIREFOX",
            "summary": "play audio slower or faster without changing its pitch",
            "files_text": [
                ("~/.config/py-slowdown/py-slowdown.conf",
@@ -35,9 +35,12 @@ HEADINGS = {
                 "The decoded samples of the file open, in an unnamed temporary file that goes with it."),
                ("~/Music/py-slowdown/",
                 "The audio opened from YouTube (File > Open from YouTube), downloaded there by yt-dlp."),
+               ("~/.mozilla/native-messaging-hosts/py_slowdown.json",
+                "Where Firefox finds the bridge (py-slowdown firefox-bridge install); the RPM and the .deb put it "
+                "in /usr/lib/mozilla/native-messaging-hosts/ for every user."),
            ]},
     "es": {"name": "NOMBRE", "synopsis": "SINOPSIS", "description": "DESCRIPCIÓN", "options": "OPCIONES",
-           "keys": "TECLADO", "files": "ARCHIVOS", "author": "AUTOR",
+           "keys": "TECLADO", "files": "ARCHIVOS", "author": "AUTOR", "firefox": "FIREFOX",
            "summary": "reproducir audio más lento o más rápido sin cambiar su altura",
            "files_text": [
                ("~/.config/py-slowdown/py-slowdown.conf",
@@ -48,6 +51,9 @@ HEADINGS = {
                 "Las muestras decodificadas del archivo abierto, en un archivo temporal sin nombre que se va con él."),
                ("~/Música/py-slowdown/",
                 "El audio abierto de YouTube (Archivo > Abrir de YouTube), descargado allí por yt-dlp."),
+               ("~/.mozilla/native-messaging-hosts/py_slowdown.json",
+                "Donde Firefox halla el puente (py-slowdown firefox-bridge install); el RPM y el .deb lo ponen "
+                "en /usr/lib/mozilla/native-messaging-hosts/ para todos los usuarios."),
            ]},
 }
 
@@ -73,10 +79,17 @@ def page(lang: str) -> str:
     lines = [f'.TH PY-SLOWDOWN 1 "" "py-slowdown {__version__}" "py-slowdown"',
              f".SH {h['name']}", f"py\\-slowdown \\- {h['summary']}",
              f".SH {h['synopsis']}", ".B py\\-slowdown", f"[\\-\\-version] [{roff(interface.tr('FILE'))}]",
+             ".br", ".B py\\-slowdown firefox\\-bridge", "{install|uninstall|status}",
              f".SH {h['description']}", roff(parser.description), f".SH {h['options']}"]
     for action in parser._actions:
         name = ", ".join(action.option_strings) or action.metavar
         lines += [".TP", f".B {roff(name)}", roff(action.help)]
+    # El puente con la extensión de Firefox (bridge.py): su descripción y sus órdenes, como las da --help
+    from py_slowdown import bridge
+
+    lines += [f".SH {h['firefox']}", roff(bridge.build_parser().description)]
+    for action in bridge.build_parser()._subparsers._group_actions[0]._choices_actions:
+        lines += [".TP", f".B firefox\\-bridge {roff(action.dest)}", roff(action.help)]
     lines.append(f".SH {h['keys']}")
     for what, keys in shortcut_rows():
         lines += [".TP", f".B {roff(' '.join(keys.split()))}", roff(what)]

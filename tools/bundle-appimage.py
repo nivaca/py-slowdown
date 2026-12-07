@@ -82,6 +82,12 @@ export PYTHONDONTWRITEBYTECODE=1
 #  another Python's settings
 export PYTHONNOUSERSITE=1
 unset PYTHONPATH PYTHONHOME PYTHONSTARTUP VIRTUAL_ENV
+#  Firefox's extension 'Open in py-slowdown' runs the bridge this way
+#  (the launcher that 'py-slowdown firefox-bridge install' writes)
+if [ "$1" = "--firefox-host" ]; then
+    shift
+    exec "$PYTHON" -m py_slowdown.bridge "$@"
+fi
 exec "$PYTHON" -m py_slowdown "$@"
 """
 

@@ -352,7 +352,9 @@ clave (\texttt{sudo rpm -{}-import RPM-GPG-KEY-py-slowdown}).
 \index{arranque}\index{linea de ordenes@línea de comandos}%
 El programa está en el menú de aplicaciones, como \menu{py-slowdown}. Desde
 una terminal, \texttt{py-slowdown} abre la ventana, y
-\texttt{py-slowdown ARCHIVO} la abre con ese archivo;
+\texttt{py-slowdown ARCHIVO} la abre con ese archivo, y
+\texttt{py-slowdown ENLACE} con el audio de ese video de YouTube (si ya hay
+una ventana abierta, ella recibe el enlace, y no se abre otra);
 \texttt{py-slowdown -{}-help} muestra la ayuda, y \texttt{-{}-version} la
 versión. Un archivo de audio también se puede soltar sobre la ventana, o
 abrir con \menu{Archivo\then Abrir} (\key{Ctrl+O}) o \menu{Archivo\then
@@ -485,6 +487,40 @@ JavaScript. Para eso yt-dlp necesita un entorno de JavaScript, Deno o
 Node.js (si no hay Deno, el programa le da Node.js), y su solucionador,
 que viene con \texttt{pip install -{}-user -U "yt-dlp[default]"}. Sin
 ellos, YouTube solo ofrece imágenes, y el programa lo dice.
+
+\subsection{Desde Firefox}
+\label{sec:firefox}
+
+\index{Firefox}\index{Abrir en py-slowdown}%
+La extensión \menu{Abrir en py-slowdown} le añade al Firefox del
+computador un elemento para los enlaces a videos de YouTube (youtube.com,
+youtu.be, music.youtube.com): un clic derecho sobre uno de ellos,
+\menu{Abrir en py-slowdown}, le da el enlace a la ventana ya abierta, que
+descarga el audio y lo abre, como con \key{Ctrl+V}; si no hay ninguna
+abierta, se abre una nueva. El botón de la extensión, en la barra de
+herramientas, hace lo mismo con el video que muestra la pestaña. En un
+Firefox en inglés, el elemento dice \menu{Open in py-slowdown}.
+
+La extensión, \texttt{py-slowdown-firefox-VERSIÓN.xpi}, firmada por
+Mozilla, viene con cada versión desde la 2.3.0: abierta en Firefox, queda
+instalada. Necesita el puente, el pequeño programa al que Firefox le da los
+enlaces. El RPM y el paquete de Debian lo instalan para todos; con la
+AppImage, pip o el código fuente, se instala para un usuario con
+\begin{verbatim}
+py-slowdown firefox-bridge install
+\end{verbatim}
+(con la AppImage, \texttt{py-slowdown.AppImage firefox-bridge install}).
+\texttt{py-slowdown firefox-bridge status} dice dónde lo halla Firefox, y
+\texttt{uninstall} lo quita. El puente solo acepta el enlace de un video de
+YouTube, y al programa no le da más que el video: nada más de lo que viene
+del navegador llega a él. Un Firefox instalado como Snap o Flatpak no puede
+arrancar programas fuera de su caja, así que el puente solo sirve con el
+Firefox de los paquetes de la distribución o el de Mozilla.
+
+La extensión se instala también en Firefox para Android, pero allí no hay
+py-slowdown al que darle los videos, y Firefox para Android no muestra en
+los enlaces los elementos de las extensiones: su botón, en el menú de
+extensiones, solo lo dice.
 
 \section{Reproducción}
 
@@ -1223,6 +1259,11 @@ dice, y nada más cambia.
   \texttt{\textasciitilde/Música/py-slowdown}, o en la carpeta elegida
   (sección~\ref{sec:youtube}). Son archivos como cualquier otro, que se
   guardan o se borran a gusto.
+\item[El puente con Firefox] para un usuario, el lanzador
+  \texttt{\textasciitilde/.local/share/py-slowdown/firefox-host} y su
+  manifiesto \texttt{\textasciitilde/.mozilla/native-messaging-hosts/py\_slowdown.json}
+  (sección~\ref{sec:firefox}); \texttt{py-slowdown firefox-bridge
+  uninstall} los quita.
 \end{description}
 
 \noindent Desinstalar el programa nunca los quita.
@@ -1299,6 +1340,9 @@ teclado} las cambia.
   que no se lean las cookies del navegador (ciérrelo y vuelva a
   intentarlo), o que falte un entorno de JavaScript
   (sección~\ref{sec:youtube}).
+\item[Firefox dice que no se halló py-slowdown] el puente no está
+  instalado, o Firefox es un Snap o un Flatpak: véase la
+  sección~\ref{sec:firefox}.
 \item[Un ajuste quedó mal] borre la configuración
   (sección~\ref{sec:archivos}).
 \item[macOS o Windows no abren el programa] no está firmado por Apple ni

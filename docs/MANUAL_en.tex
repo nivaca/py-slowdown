@@ -347,7 +347,10 @@ They are checked with the public key published with the release:
 \index{starting}\index{command line}%
 The program is in the menu of applications, as \menu{py-slowdown}. From a
 terminal, \texttt{py-slowdown} opens the window, and
-\texttt{py-slowdown FILE} opens it with that file;
+\texttt{py-slowdown FILE} opens it with that file, and
+\texttt{py-slowdown LINK} with the audio of that YouTube video (if a
+window is open already, that window takes the link, and no other is
+opened);
 \texttt{py-slowdown -{}-help} prints the help, and \texttt{-{}-version} the version.
 An audio file can also be dropped on the window, or opened with
 \menu{File\then Open} (\key{Ctrl+O}) or \menu{File\then Open recent}; and
@@ -475,6 +478,40 @@ For that yt-dlp needs a JavaScript runtime, Deno or Node.js (if there is
 no Deno, the program gives it Node.js), and its solver, which comes with
 \texttt{pip install -{}-user -U "yt-dlp[default]"}. Without them, YouTube
 offers only images, and the program says so.
+
+\subsection{From Firefox}
+\label{sec:firefox}
+
+\index{Firefox}\index{Open in py-slowdown}%
+The extension \menu{Open in py-slowdown} adds to Firefox, on the
+computer, an item for the links to YouTube videos (youtube.com, youtu.be,
+music.youtube.com): a right click on one of them, \menu{Open in
+py-slowdown}, gives the link to the window already open, which downloads
+the audio and opens it, as with \key{Ctrl+V}; if no window is open, a new
+one starts. The extension's button, in the toolbar, does the same with the
+video shown in the tab. In a Firefox in Spanish, the item says
+\menu{Abrir en py-slowdown}.
+
+The extension, \texttt{py-slowdown-firefox-VERSION.xpi}, signed by
+Mozilla, comes with each release from 2.3.0 on: opened in Firefox, it is
+installed. It needs the bridge, the small program Firefox gives the links
+to. The RPM and the Debian package install it for everyone; with the
+AppImage, pip or the source, it is installed for one user with
+\begin{verbatim}
+py-slowdown firefox-bridge install
+\end{verbatim}
+(with the AppImage, \texttt{py-slowdown.AppImage firefox-bridge install}).
+\texttt{py-slowdown firefox-bridge status} says where Firefox finds it, and
+\texttt{uninstall} removes it. The bridge takes only the link of a YouTube
+video, and gives the program only the video: nothing else of what comes
+from the browser reaches it. Firefox installed as a Snap or a Flatpak
+cannot start programs outside its box, so the bridge works only with the
+Firefox of the distribution's packages or of Mozilla.
+
+The extension installs on Firefox for Android too, but there is no
+py-slowdown there to give the videos to, and Firefox for Android has no
+items of extensions for links: its button, in the menu of extensions, only
+says so.
 
 \section{Playing}
 
@@ -1194,6 +1231,11 @@ changes.
   \texttt{\textasciitilde/Music/py-slowdown}, or in the folder chosen
   (section~\ref{sec:youtube}). These are ordinary files, to be kept or
   deleted as any other.
+\item[The bridge with Firefox] for one user, the launcher
+  \texttt{\textasciitilde/.local/share/py-slowdown/firefox-host} and its
+  manifest \texttt{\textasciitilde/.mozilla/native-messaging-hosts/py\_slowdown.json}
+  (section~\ref{sec:firefox}); \texttt{py-slowdown firefox-bridge
+  uninstall} removes them.
 \end{description}
 
 \noindent Uninstalling the program never removes them.
@@ -1269,6 +1311,9 @@ shortcuts} changes them.
   country, cannot be downloaded. With an account, the browser's cookies
   may not be readable (close the browser and try again), or a JavaScript
   runtime may be missing (section~\ref{sec:youtube}).
+\item[Firefox says that py-slowdown was not found] the bridge is not
+  installed, or Firefox is a Snap or a Flatpak: see
+  section~\ref{sec:firefox}.
 \item[A setting is wrong] delete the settings
   (section~\ref{sec:files-kept}).
 \item[macOS or Windows will not open the program] it is not signed by

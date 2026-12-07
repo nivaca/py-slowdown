@@ -1672,6 +1672,19 @@ class Window(QMainWindow):
         chosen = self.settings.value("youtube/browser", "")
         return chosen if chosen in [name for name, _ in youtube.browsers()] else ""
 
+    def take_youtube(self, video: str) -> None:
+        """A video sent from outside (Firefox's extension, through the bridge): the window comes to the front and
+        downloads it, once no dialog is open (a download running, a question)."""
+        if self.isMinimized():
+            self.showNormal()
+        self.raise_()
+        self.activateWindow()
+        # (con un diálogo abierto, el enlace espera a que se cierre)
+        if QApplication.activeModalWidget() is not None:
+            QTimer.singleShot(500, lambda: self.take_youtube(video))
+            return
+        QTimer.singleShot(0, lambda: self.open_youtube(video))
+
     def open_youtube(self, video: str) -> bool:
         """Open the audio of the YouTube video VIDEO (its id): the one already downloaded into the folder of
         downloads, if it is there; else it is downloaded first, with yt-dlp."""

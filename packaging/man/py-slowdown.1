@@ -4,18 +4,32 @@ py\-slowdown \- play audio slower or faster without changing its pitch
 .SH SYNOPSIS
 .B py\-slowdown
 [\-\-version] [FILE]
+.br
+.B py\-slowdown firefox\-bridge
+{install|uninstall|status}
 .SH DESCRIPTION
 Play audio slower or faster without changing its pitch, with a waveform and bookmarks.
 .SH OPTIONS
 .TP
 .B FILE
-an audio or video file to open, its .slx, or a file of Transcribe! (.xsc)
+an audio or video file to open, its .slx, a file of Transcribe! (.xsc), or the link of a YouTube video
 .TP
 .B \-h, \-\-help
 show this help and quit
 .TP
 .B \-\-version
 show the version and quit
+.SH FIREFOX
+The bridge with Firefox's extension 'Open in py\-slowdown': the program Firefox gives the YouTube links to. The RPM and the .deb install it for everyone; with the AppImage, pip or the source, install it for yourself.
+.TP
+.B firefox\-bridge install
+let Firefox's extension give YouTube links to this py\-slowdown (for this user)
+.TP
+.B firefox\-bridge uninstall
+take that away again
+.TP
+.B firefox\-bridge status
+where Firefox finds the bridge, if it does
 .SH KEYBOARD
 .TP
 .B Space
@@ -141,5 +155,8 @@ The decoded samples of the file open, in an unnamed temporary file that goes wit
 .TP
 .I ~/Music/py\-slowdown/
 The audio opened from YouTube (File > Open from YouTube), downloaded there by yt\-dlp.
+.TP
+.I ~/.mozilla/native\-messaging\-hosts/py_slowdown.json
+Where Firefox finds the bridge (py\-slowdown firefox\-bridge install); the RPM and the .deb put it in /usr/lib/mozilla/native\-messaging\-hosts/ for every user.
 .SH AUTHOR
 Nicolas Vaughan <nicolasvaughan@proton.me>

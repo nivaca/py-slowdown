@@ -4,6 +4,31 @@ Los cambios notables de py-slowdown. Las versiones publicadas, con la
 AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
+## Sin publicar
+
+Los enlaces de YouTube desde Firefox.
+
+- Una extensión de Firefox, «Abrir en py-slowdown» (`firefox/`), para el
+  Firefox del computador: un clic derecho sobre el enlace de un video de
+  YouTube (youtube.com, youtu.be, music.youtube.com) da *Abrir en
+  py-slowdown*, y su botón abre el video que muestra la pestaña. En inglés,
+  *Open in py-slowdown*. En Firefox para Android se instala, pero su botón
+  solo dice que funciona en un computador con py-slowdown.
+- El puente, el programa al que Firefox le da los enlaces (mensajería
+  nativa), solo acepta el enlace de un video de YouTube y no le da a
+  py-slowdown más que el video. El RPM y el .deb lo instalan para todos;
+  `py-slowdown firefox-bridge install` lo instala para un usuario (con la
+  AppImage, pip o el código fuente), `uninstall` lo quita, `status` dice
+  dónde lo halla Firefox.
+- `py-slowdown ENLACE` abre un video de YouTube desde la línea de
+  comandos. Si ya hay una ventana abierta, el enlace va a ella (por un
+  socket local) y no se abre otra; los archivos siguen abriéndose cada uno
+  en su ventana.
+- La versión publicada trae la extensión firmada por Mozilla
+  (`py-slowdown-firefox-VERSIÓN.xpi`, sin listar en addons.mozilla.org).
+- Los README nombran la carpeta de las descargas donde ahora se elige, en
+  Configuración > YouTube….
+
 ## 2.2.0 — 2026-12-07
 
 El audio de un video de YouTube, a partir de su enlace.

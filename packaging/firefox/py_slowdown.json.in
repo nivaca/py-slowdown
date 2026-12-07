@@ -1,0 +1,9 @@
+{
+  "name": "py_slowdown",
+  "description": "py-slowdown: open YouTube links from Firefox",
+  "path": "@HOST@",
+  "type": "stdio",
+  "allowed_extensions": [
+    "py-slowdown-bridge@nivaca.github.io"
+  ]
+}

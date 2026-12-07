@@ -1,7 +1,7 @@
 # Releasing py-slowdown
 
-1. Set the new version in `pyproject.toml` and `src/py_slowdown/__init__.py`,
-   add it to the releases of
+1. Set the new version in `pyproject.toml`, `src/py_slowdown/__init__.py` and
+   `firefox/manifest.json` (the extension has the program's version), add it to the releases of
    `packaging/io.github.nivaca.py-slowdown.metainfo.xml`, remake the manual
    pages (`uv run python tools/manpage.py`), then bump the spec, with a
    changelog entry:
@@ -20,8 +20,10 @@
    ```
 
    This runs the tests; makes the wheel, the source package, the ZIP of the
-   source, the AppImage, the Debian package and the signed RPM (always;
-   `--no-rpm` leaves it out); signs every file (`FILE.asc`), with
+   source, the AppImage, the Debian package, the Firefox extension signed by
+   Mozilla (`tools/amo.py`: sent to addons.mozilla.org as an unlisted version,
+   with the API keys kept in the keyring; `--no-firefox` leaves it out) and
+   the signed RPM (always; `--no-rpm` leaves it out); signs every file (`FILE.asc`), with
    `SHA256SUMS` and its signature, and checks each signature with only the
    public key that is published (`tools/sign_release.py`); sends the signed
    source RPM to Copr (project nivaca/py-slowdown) and waits for its builds,
@@ -31,8 +33,9 @@
    `--dry-run` only shows the commands. It also makes the installer for
    Linux (`.run`, from the AppImage).
    Everything but the RPM is made in `build/release/`, not in `dist/`, and
-   deleted at the end, once published: only the RPM is kept here, in
-   `build/rpm/` and its copy in `dist/`.
+   deleted at the end, once published: the RPM (in `build/rpm/` and its
+   copy in `dist/`), the source package, the ZIP and the signed Firefox
+   extension (`.xpi`) are kept in `dist/`, the newest of each.
 
 3. The installers for Windows and macOS are not published, since
    December 2026: not with each release, nor afterwards. Whoever needs one
@@ -150,3 +153,23 @@ deposit:actions) is kept once in the desktop keyring:
 To try the whole thing first, use `tools/zenodo.py upload --sandbox`, with a
 token of sandbox.zenodo.org in the keyring as `service zenodo-sandbox` (or in
 `$ZENODO_SANDBOX_TOKEN`); `--dry-run` only shows what would be sent.
+
+## The keys of addons.mozilla.org
+
+Firefox installs only extensions signed by Mozilla. `tools/amo.py` sends the
+`.xpi` to addons.mozilla.org through its API, as an unlisted version (not in
+the catalogue: it is published with each release), waits for the signature
+and downloads the signed file. The API keys are made at
+https://addons.mozilla.org/developers/addon/api/key/ and kept in the desktop
+keyring (KWallet on KDE), never in a file; they are the same keys as
+py-pdftools':
+
+```bash
+secret-tool store --label="addons.mozilla.org API issuer" service addons.mozilla.org key jwt-issuer
+secret-tool store --label="addons.mozilla.org API secret" service addons.mozilla.org key jwt-secret
+uv run python tools/amo.py check-keys
+```
+
+`$AMO_JWT_ISSUER` and `$AMO_JWT_SECRET` are taken first, if set. A version
+that addons.mozilla.org already has (a release run again) is not sent again:
+its signed file is downloaded.

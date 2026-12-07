@@ -363,6 +363,9 @@ class SimpleParser:
 
     def parse_args(self, argv):
         self.seen.append(argv)
+        from types import SimpleNamespace
+
+        return SimpleNamespace(file=argv[-1] if argv else None)
 
 
 def test_selection_and_repeat(window, app, wav):

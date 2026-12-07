@@ -4,18 +4,32 @@ py\-slowdown \- reproducir audio más lento o más rápido sin cambiar su altura
 .SH SINOPSIS
 .B py\-slowdown
 [\-\-version] [ARCHIVO]
+.br
+.B py\-slowdown firefox\-bridge
+{install|uninstall|status}
 .SH DESCRIPCIÓN
 Reproduce audio más lento o más rápido sin cambiar su altura, con su forma de onda y marcadores.
 .SH OPCIONES
 .TP
 .B ARCHIVO
-un archivo de audio o de video para abrir, su .slx, o un archivo de Transcribe! (.xsc)
+un archivo de audio o de video para abrir, su .slx, un archivo de Transcribe! (.xsc) o el enlace de un video de YouTube
 .TP
 .B \-h, \-\-help
 muestra esta ayuda y termina
 .TP
 .B \-\-version
 muestra la versión y termina
+.SH FIREFOX
+El puente con la extensión de Firefox «Abrir en py\-slowdown»: el programa al que Firefox le da los enlaces de YouTube. El RPM y el .deb lo instalan para todos; con la AppImage, pip o el código fuente, instálelo para usted.
+.TP
+.B firefox\-bridge install
+permite que la extensión de Firefox le dé enlaces de YouTube a este py\-slowdown (para este usuario)
+.TP
+.B firefox\-bridge uninstall
+quita eso de nuevo
+.TP
+.B firefox\-bridge status
+dice dónde halla Firefox el puente, si lo halla
 .SH TECLADO
 .TP
 .B Espacio
@@ -141,5 +155,8 @@ Las muestras decodificadas del archivo abierto, en un archivo temporal sin nombr
 .TP
 .I ~/Música/py\-slowdown/
 El audio abierto de YouTube (Archivo > Abrir de YouTube), descargado allí por yt\-dlp.
+.TP
+.I ~/.mozilla/native\-messaging\-hosts/py_slowdown.json
+Donde Firefox halla el puente (py\-slowdown firefox\-bridge install); el RPM y el .deb lo ponen en /usr/lib/mozilla/native\-messaging\-hosts/ para todos los usuarios.
 .SH AUTOR
 Nicolas Vaughan <nicolasvaughan@proton.me>

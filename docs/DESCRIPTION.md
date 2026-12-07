@@ -9,7 +9,7 @@ again at a speed one can follow. It is an app for music, not for
 transcribing speech. It follows the shape of his other desktop
 programs, such as py-pdftools (a Qt window, an interface in English and
 Spanish, settings kept between sessions). Here I explain how it was made,
-in thirty-five stages.
+in thirty-six stages.
 
 py-slowdown is free software, under the GNU General Public License,
 version 3 or later. The stretching is done by the Rubber Band Library, by
@@ -1134,10 +1134,52 @@ Open from YouTube now asks only for the link, and says in one line where
 and as whom it downloads, with a button Settings… that opens the same
 window. Nothing was lost; every setting is now in one place.
 
+36. A Firefox extension
+-----------------------
+
+The links I open come almost all from Firefox, and copying each one to
+paste it in the window was one step too many. py-pdftools, another
+program of mine, already had a Firefox extension that gives it the PDFs
+of the browser, and I followed the same scheme here, taking its code
+where it fitted. The extension, "Open in py-slowdown" (`firefox/`), adds
+an item to the menu of the links to YouTube videos, on youtube.com,
+youtu.be and music.youtube.com, and a button for the video shown in the
+tab; its texts are in English and in Spanish, by the language of Firefox.
+An extension cannot start a program by itself: Firefox gives the link,
+by native messaging, to a small program, the bridge (`bridge.py`), named
+in a manifest that the RPM and the Debian package install for every user,
+and that `py-slowdown firefox-bridge install` writes for one user with
+the AppImage, pip or the source. The bridge accepts only the link of a
+YouTube video, reads the video from it as Ctrl+V does, and starts
+py-slowdown with a link made again from that id alone, so that nothing
+else of what comes from the browser reaches the command line.
+
+That meant that `py-slowdown LINK` had to work, which until then I had
+kept out of the command line. And a second window for each link would
+have been wrong: the window already open should take it. py-slowdown had
+no way to do that, so it got the local socket of py-pdftools: the first
+window listens, and a second start with a link gives it the video and
+ends; files still open each in a window of their own, as before. If a
+dialog is open in the window, a download running or a question, the link
+waits until it is closed.
+
+Firefox for Android installs the same extension, and the scheme fails
+there twice: it has no native messaging to a program of the phone, and
+no items of extensions in the menu of links. I chose not to make a
+different extension for it; on Android, the extension opens a page, at
+its installation and from its button, which says that it works on a
+computer with py-slowdown. Mozilla signs the extension without listing
+it on addons.mozilla.org, and the release attaches the signed `.xpi`
+(`tools/bundle-firefox.py`, `tools/amo.py`, both taken from py-pdftools).
+The tests check the messages of the bridge, the links it refuses, the
+manifest installed and removed, the extension against the program (its
+id, its version, its texts in both languages), and the socket, with a
+second start in a process of its own.
+
 Testing
 -------
 
-The program has 373 tests (`tests/`), which `tools/test.py` runs at once,
+The program has 386 tests (`tests/`), which `tools/test.py` runs at once,
 each file in a process of its own, in a few seconds; the `%check` of the
 RPM runs them the same way, with Fedora's Python, on the installed package. They read the five
 main kinds of files (WAV, FLAC, MP3, AAC and Opus), made by the tests
@@ -1163,7 +1205,7 @@ files of 1.2.0, opening it), the first beat and its grid, the keyboard
 shortcuts and the waveform kept for the next time; and the window's
 details: the menus and the keys of the knobs, the detents of the speed, the
 loops on the waveform, the clock, the panel Sound, the compact mode, the
-start screen, the zoom to the selection, and selecting by dragging; and the notes found in tones, chords and noise, and the reference tone, which must not click; py-tuner's own tests of the pitch detector (strings of known frequency, with noise, a weak or missing fundamental, inharmonicity), and a melody tracked note by note, within a fifth of a cent, the splitting into notes, and the pitch tracked in the window, kept in the `.slx` and opened again; the links of YouTube recognized, and the downloading with a fake yt-dlp (its progress, its errors, a download stopped), from the dialog, the clipboard and a drop, with a browser's account and without it. The player is
+start screen, the zoom to the selection, and selecting by dragging; and the notes found in tones, chords and noise, and the reference tone, which must not click; py-tuner's own tests of the pitch detector (strings of known frequency, with noise, a weak or missing fundamental, inharmonicity), and a melody tracked note by note, within a fifth of a cent, the splitting into notes, and the pitch tracked in the window, kept in the `.slx` and opened again; the links of YouTube recognized, and the downloading with a fake yt-dlp (its progress, its errors, a download stopped), from the dialog, the clipboard and a drop, with a browser's account and without it; the bridge with Firefox, its messages and its manifest, the extension against the program, and a link given to the window already open. The player is
 tested with a sound card that the tests drive themselves, and the window
 offscreen: opening a file, the controls, a pause that goes back, the volume above 100%, the clicks of the count-in, the speed, the pitch in semitones and cents, the bookmarks, the
 point where it was left, a file that is not audio, the window without
@@ -1182,4 +1224,6 @@ Rubber Band compiled for the AppImage; the AppImage was built and started
 with a file, the Debian package was built and its contents checked, the
 RPM was built (its tests need two Fedora packages not installed here), and
 the installer installed the program in a temporary home and removed it.
+The bridge was run as Firefox runs it, with a link, against a window
+open (which took it) and with none (a new one started and opened it).
 The program has 97 text files and about 29,950 lines (19,300 of them in Python).
