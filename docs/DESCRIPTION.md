@@ -9,7 +9,7 @@ again at a speed one can follow. It is an app for music, not for
 transcribing speech. It follows the shape of his other desktop
 programs, such as py-pdftools (a Qt window, an interface in English and
 Spanish, settings kept between sessions). Here I explain how it was made,
-in thirty-six stages.
+in thirty-seven stages.
 
 py-slowdown is free software, under the GNU General Public License,
 version 3 or later. The stretching is done by the Rubber Band Library, by
@@ -1184,10 +1184,42 @@ manifest installed and removed, the extension against the program (its
 id, its version, its texts in both languages), and the socket, with a
 second start in a process of its own.
 
+37. The installer in Python
+---------------------------
+
+My other projects install from their source with a script in Python, and I
+wanted the same here. `install/install.sh` had grown to more than three
+hundred lines of bash, and most of them were not work for the shell: paths,
+a link, a menu entry, the type of the `.slx` files, a property list for
+macOS, the check of Rubber Band and PortAudio. Only the search for a Python
+must stay in the shell, because it comes before there is one. So
+`install.sh` is now short: it looks for a Python 3.14 or later with venv
+and pip, in the same places and the same order as before (or takes the one
+given with `--python`), says how to get one if there is none, and runs
+`install/install.py` with it, passing on every option as it came.
+`install.py` does the rest, `--uninstall` included; the `.run` installer
+has its own script and was not touched.
+
+The new one had to do exactly what the old one did. I ran both, one after
+the other, in a home folder made for the test, with the libraries taken
+from a folder of wheels instead of PyPI and stubs in place of the tools
+that touch the desktop (update-desktop-database, gtk-update-icon-cache,
+update-mime-database), and compared what each left: the same files, modes
+and links, the same files in the environment, the same output. I did it for
+a first installation, an update, a file or a foreign link already in the
+place of the command, `XDG_DATA_HOME` set, the uninstallation, a Python
+given with `--python`, and a PortAudio that cannot be loaded, where both
+stop with the same advice. Two things changed: `--help` is written by
+argparse, and the messages of `install.py` begin with its own name. Since
+`install.py` needs a Python to run, `--help` and `--uninstall` now need one
+too. New tests check the folders it chooses, the link, the menu entry and
+the type of the `.slx` files, the application for macOS, the advice when a
+library is missing, and what the uninstallation leaves.
+
 Testing
 -------
 
-The program has 386 tests (`tests/`), which `tools/test.py` runs at once,
+The program has 394 tests (`tests/`), which `tools/test.py` runs at once,
 each file in a process of its own, in a few seconds; the `%check` of the
 RPM runs them the same way, with Fedora's Python, on the installed package. They read the five
 main kinds of files (WAV, FLAC, MP3, AAC and Opus), made by the tests
@@ -1231,7 +1263,8 @@ seven speeds, with no buffer underrun, also through the PortAudio and the
 Rubber Band compiled for the AppImage; the AppImage was built and started
 with a file, the Debian package was built and its contents checked, the
 RPM was built (its tests need two Fedora packages not installed here), and
-the installer installed the program in a temporary home and removed it.
+the installer installed the program in a temporary home and removed it,
+and was compared there with the one in bash it replaced (stage 37).
 The bridge was run as Firefox runs it, with a link, against a window
 open (which took it) and with none (a new one started and opened it).
-The program has 110 text files and about 31,300 lines (20,400 of them in Python).
+The program has 112 text files and about 31,800 lines (21,000 of them in Python).

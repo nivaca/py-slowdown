@@ -317,7 +317,9 @@ o posterior, \texttt{install/install.sh} instala el programa para un
 usuario, en un entorno propio, con una entrada en el menú de aplicaciones
 (en macOS, una aplicación en \texttt{\textasciitilde/Applications});
 corrido otra vez, lo actualiza, y \texttt{install/install.sh -{}-uninstall}
-lo quita. El programa necesita entonces del sistema la biblioteca Rubber
+lo quita. El guion solo busca ese Python (o toma el que se le dé con
+\texttt{-{}-python}) y ejecuta con él \texttt{install/install.py}, que
+hace lo demás. El programa necesita entonces del sistema la biblioteca Rubber
 Band (versión 3 o posterior) y, en Linux, PortAudio:
 
 \begin{quote}

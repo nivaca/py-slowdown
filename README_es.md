@@ -241,7 +241,9 @@ Un instalador hecho así no lleva ninguna firma mía; es lo que da el código.
 
 Desde el código, con Python 3.14 o posterior, `install/install.sh` lo
 instala para un usuario en Linux o en macOS, en un entorno propio, con su
-entrada en el menú (`--uninstall` lo quita). Necesita del sistema la
+entrada en el menú (`--uninstall` lo quita). El guion solo busca ese
+Python (o toma el que se le dé con `--python`) y ejecuta con él
+`install/install.py`, que hace lo demás. Necesita del sistema la
 biblioteca Rubber Band (versión 3 o posterior) y, en Linux, PortAudio:
 `sudo dnf install rubberband-libs portaudio` en Fedora, `sudo apt install
 librubberband3 libportaudio2` en Debian y Ubuntu (`librubberband2` en las versiones anteriores), `brew install rubberband`

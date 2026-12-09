@@ -312,7 +312,9 @@ or later, \texttt{install/install.sh} installs the program for one user, in
 an environment of its own, with an entry in the menu of applications (on
 macOS, an application in \texttt{\textasciitilde/Applications}); run again,
 it updates it, and \texttt{install/install.sh -{}-uninstall} removes it. The
-program then needs, from the system, the Rubber Band Library (version 3 or
+script only looks for that Python (or takes the one given with
+\texttt{-{}-python}) and runs \texttt{install/install.py} with it, which
+does the rest. The program then needs, from the system, the Rubber Band Library (version 3 or
 later) and, on Linux, PortAudio:
 
 \begin{quote}

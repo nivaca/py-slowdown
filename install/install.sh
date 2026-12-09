@@ -6,15 +6,16 @@
 #     install/install.sh --python PYTHON    with that Python
 #     install/install.sh --uninstall        remove what it installed
 #
-# It makes a virtual environment of its own and installs py-slowdown in it,
-# with PyAV, NumPy, sounddevice and PySide6 from PyPI (so it needs internet the first time):
-#   Linux:  ~/.local/share/py-slowdown/venv, a menu entry and its icons;
-#   macOS:  ~/Library/Application Support/py-slowdown/venv, and
-#           ~/Applications/py-slowdown.app, to start it from the Finder,
-#           Launchpad or Spotlight, and to open audio files with it (Open With).
-# On both, the command py-slowdown is linked in ~/bin, if that folder
-# exists, or else in ~/.local/bin. Nothing needs root, and nothing is put
-# anywhere else; the settings are never touched.
+# This script only finds a Python 3.14 or later, with venv and pip (or takes
+# the one given with --python), and runs install.py with it, which does the
+# rest (see there): a virtual environment of its own in
+# ~/.local/share/py-slowdown/venv (Linux) or ~/Library/Application
+# Support/py-slowdown/venv (macOS), with PyAV, NumPy, sounddevice and
+# PySide6 from PyPI (so it needs internet the first time); the command
+# py-slowdown linked in ~/bin, if that folder exists, or else in
+# ~/.local/bin; a menu entry, its icons and the type of the .slx files
+# (Linux), or ~/Applications/py-slowdown.app (macOS). Nothing needs root;
+# the settings are never touched.
 # It needs, from the system, the Rubber Band Library and (on Linux) PortAudio:
 #   Fedora: sudo dnf install rubberband-libs portaudio
 #   Debian, Ubuntu: sudo apt install librubberband3 libportaudio2 (older: librubberband2)
@@ -25,23 +26,11 @@
 
 set -euo pipefail
 
-NAME=py-slowdown
 HERE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
-ROOT=$(dirname -- "$HERE")
-ICONS="$ROOT/src/py_slowdown/icons/linux/hicolor"
-LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
-
-usage() {
-    sed -n '2,22s/^# \{0,1\}//p' "${BASH_SOURCE[0]}"
-}
 
 die() {
     echo "install.sh: $*" >&2
     exit 1
-}
-
-say() {
-    echo "==> $*"
 }
 
 case "$(uname -s)" in
@@ -49,25 +38,6 @@ case "$(uname -s)" in
     Darwin) SYSTEM=macos ;;
     *) die "this is for Linux and macOS; on Windows, use install\\install.bat" ;;
 esac
-
-if [[ "$SYSTEM" == macos ]]; then
-    DATA="$HOME/Library/Application Support/$NAME"
-    APP="$HOME/Applications/$NAME.app"
-else
-    DATA="${XDG_DATA_HOME:-$HOME/.local/share}/$NAME"
-    APPLICATIONS="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
-    HICOLOR="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor"
-    MIME="${XDG_DATA_HOME:-$HOME/.local/share}/mime"
-fi
-VENV="$DATA/venv"
-if [[ -d "$HOME/bin" ]]; then
-    BIN="$HOME/bin"
-else
-    BIN="$HOME/.local/bin"
-fi
-COMMANDS=("$NAME")  # (the window)
-
-# ----------------------------------------------------------------- Python
 
 # Is $1 a Python 3.14 or later, with venv and pip?
 good_python() {
@@ -101,236 +71,23 @@ no_python() {
     exit 1
 }
 
-missing_libraries() {
-    echo "install.sh: py-slowdown was installed, but it needs the Rubber Band Library (version 3 or" >&2
-    echo "  later) and PortAudio from the system, and one of them was not found. Install them:" >&2
-    if [[ "$SYSTEM" == macos ]]; then
-        echo "  brew install rubberband" >&2
-    else
-        echo "  Fedora: sudo dnf install rubberband-libs portaudio" >&2
-        echo "  Debian, Ubuntu: sudo apt install librubberband3 libportaudio2 (older releases: librubberband2)" >&2
-    fi
-    echo "  and run this again." >&2
-    exit 1
-}
-
-# ----------------------------------------------------------------- installing
-
-link_command() {
-    # $1: py-slowdown
-    local command=$1 link="$BIN/$1"
-    mkdir -p -- "$BIN"
-    if [[ -L "$link" ]]; then
-        if [[ "$(readlink -- "$link")" != "$VENV/bin/$command" ]]; then
-            echo "  (replacing $link, which pointed to $(readlink -- "$link"))"
-        fi
-        ln -sfn -- "$VENV/bin/$command" "$link"
-    elif [[ -e "$link" ]]; then
-        echo "  $link exists and is not a link: it was left as it is." >&2
-        return
-    else
-        ln -s -- "$VENV/bin/$command" "$link"
-    fi
-    echo "  the command: $link"
-    case ":$PATH:" in
-        *":$BIN:"*) ;;
-        *) echo "  ($BIN is not on your PATH: add it, or run $VENV/bin/$command)" ;;
-    esac
-}
-
-menu_linux() {
-    mkdir -p -- "$APPLICATIONS"
-    sed -e "s|^Exec=.*|Exec=\"$VENV/bin/$NAME\" %f|" \
-        "$ROOT/packaging/$NAME.desktop" >"$APPLICATIONS/$NAME.desktop"
-    local folder size
-    for folder in "$ICONS"/*/apps; do
-        size=$(basename -- "$(dirname -- "$folder")")
-        mkdir -p -- "$HICOLOR/$size/apps"
-        cp -- "$folder"/$NAME.* "$HICOLOR/$size/apps/"
-    done
-    command -v update-desktop-database >/dev/null 2>&1 \
-        && update-desktop-database -q "$APPLICATIONS" 2>/dev/null || true
-    command -v gtk-update-icon-cache >/dev/null 2>&1 \
-        && gtk-update-icon-cache -q -t "$HICOLOR" 2>/dev/null || true
-    # (the type of the .slx files, the settings of each recording: they open in py-slowdown)
-    mkdir -p -- "$MIME/packages"
-    cp -- "$ROOT/packaging/$NAME-mime.xml" "$MIME/packages/$NAME.xml"
-    command -v update-mime-database >/dev/null 2>&1 \
-        && update-mime-database "$MIME" >/dev/null 2>&1 || true
-    echo "  the menu entry: $APPLICATIONS/$NAME.desktop"
-}
-
-app_macos() {
-    local version
-    version=$("$VENV/bin/python" -c 'import py_slowdown; print(py_slowdown.__version__)')
-    rm -rf -- "$APP"
-    mkdir -p -- "$APP/Contents/MacOS" "$APP/Contents/Resources"
-    # (a script, not a binary: it starts py-slowdown with the Python of its environment)
-    cat >"$APP/Contents/MacOS/$NAME" <<EOF
-#!/bin/sh
-exec "$VENV/bin/python" -m py_slowdown "\$@"
-EOF
-    chmod +x "$APP/Contents/MacOS/$NAME"  # (no --: the chmod of macOS refuses it)
-    cat >"$APP/Contents/Info.plist" <<EOF
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-    <key>CFBundleName</key><string>$NAME</string>
-    <key>CFBundleDisplayName</key><string>$NAME</string>
-    <key>CFBundleIdentifier</key><string>io.github.nivaca.py-slowdown</string>
-    <key>CFBundleVersion</key><string>$version</string>
-    <key>CFBundleShortVersionString</key><string>$version</string>
-    <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleExecutable</key><string>$NAME</string>
-    <key>CFBundleIconFile</key><string>$NAME</string>
-    <key>LSMinimumSystemVersion</key><string>13.0</string>
-    <key>NSHighResolutionCapable</key><true/>
-    <key>CFBundleDocumentTypes</key>
-    <array>
-        <dict>
-            <key>CFBundleTypeName</key><string>Audio file</string>
-            <key>CFBundleTypeRole</key><string>Viewer</string>
-            <key>LSHandlerRank</key><string>Alternate</string>
-            <key>CFBundleTypeExtensions</key><array><string>mp3</string><string>m4a</string><string>mp4</string><string>flac</string><string>wav</string><string>aiff</string><string>ogg</string><string>opus</string></array>
-        </dict>
-        <dict>
-            <key>CFBundleTypeName</key><string>py-slowdown settings of a recording</string>
-            <key>CFBundleTypeRole</key><string>Editor</string>
-            <key>LSHandlerRank</key><string>Owner</string>
-            <key>LSItemContentTypes</key><array><string>io.github.nivaca.py-slowdown.settings</string></array>
-        </dict>
-    </array>
-    <key>UTExportedTypeDeclarations</key>
-    <array>
-        <dict>
-            <key>UTTypeIdentifier</key><string>io.github.nivaca.py-slowdown.settings</string>
-            <key>UTTypeDescription</key><string>py-slowdown settings of a recording</string>
-            <key>UTTypeConformsTo</key><array><string>public.xml</string></array>
-            <key>UTTypeTagSpecification</key>
-            <dict>
-                <key>public.filename-extension</key><array><string>slx</string></array>
-                <key>public.mime-type</key><array><string>application/x-py-slowdown</string></array>
-            </dict>
-        </dict>
-    </array>
-</dict>
-</plist>
-EOF
-    if command -v iconutil >/dev/null 2>&1; then
-        local set size
-        set=$(mktemp -d)/$NAME.iconset
-        mkdir -p -- "$set"
-        for size in 16 32 128 256 512; do
-            cp -- "$ICONS/${size}x${size}/apps/$NAME.png" "$set/icon_${size}x${size}.png"
-        done
-        cp -- "$ICONS/32x32/apps/$NAME.png" "$set/icon_16x16@2x.png"
-        cp -- "$ICONS/64x64/apps/$NAME.png" "$set/icon_32x32@2x.png"
-        cp -- "$ICONS/256x256/apps/$NAME.png" "$set/icon_128x128@2x.png"
-        cp -- "$ICONS/512x512/apps/$NAME.png" "$set/icon_256x256@2x.png"
-        iconutil -c icns -o "$APP/Contents/Resources/$NAME.icns" "$set" || true
-        rm -rf -- "$(dirname -- "$set")"
-    fi
-    touch -- "$APP"  # (so that the Finder shows the new icon)
-    # (the Finder then offers it to open audio files, in Open With)
-    [[ -x "$LSREGISTER" ]] && "$LSREGISTER" -f "$APP" || true
-    echo "  the application: $APP"
-}
-
-install() {
-    [[ -f "$ROOT/pyproject.toml" && -d "$ROOT/src/py_slowdown" ]] \
-        || die "run it from the folder of py-slowdown's source (cloned, or the zip unpacked)"
-    local python=$1
-    if [[ -z "$python" ]]; then
-        python=$(find_python) || no_python
-    elif ! good_python "$python"; then
-        no_python
-    fi
-    say "Python: $python ($("$python" -c 'import sys; print(sys.version.split()[0])'))"
-    say "Making the environment: $VENV"
-    mkdir -p -- "$DATA"
-    "$python" -m venv --clear "$VENV"
-    say "Installing py-slowdown, PyAV, NumPy, sounddevice and PySide6 in it (this takes a while the first time)"
-    "$VENV/bin/python" -m pip install --quiet --upgrade pip
-    "$VENV/bin/python" -m pip install --quiet "$ROOT"
-    say "Checking that it starts, and finds Rubber Band and PortAudio"
-    "$VENV/bin/$NAME" --version
-    # (PortAudio missing is an error; PortAudio found but without a sound server, as on a machine
-    # with no sound, is not: it plays once there is one)
-    "$VENV/bin/python" -c '
-from py_slowdown import engine, rubberband
-rubberband.library()
-try:
-    engine.sounddevice()
-except OSError:
-    raise
-except Exception:
-    pass
-' || missing_libraries
-    say "Installed:"
-    for command in "${COMMANDS[@]}"; do
-        link_command "$command"
-    done
-    if [[ "$SYSTEM" == macos ]]; then
-        app_macos
-    else
-        menu_linux
-    fi
-    echo
-    echo "Run it with: $NAME [FILE], or from the menu of applications."
-    echo "To update it, run this again after updating the source; to remove it,"
-    echo "$0 --uninstall."
-}
-
-uninstall() {
-    say "Removing py-slowdown"
-    local command
-    for command in "${COMMANDS[@]}"; do
-        if [[ -L "$BIN/$command" && "$(readlink -- "$BIN/$command")" == "$VENV/bin/$command" ]]; then
-            rm -f -- "$BIN/$command" && echo "  $BIN/$command"
-        fi
-    done
-    if [[ -d "$VENV" ]]; then
-        rm -rf -- "$VENV" && echo "  $VENV"
-    fi
-    rmdir -- "$DATA" 2>/dev/null || true  # (on macOS, the settings are there too: kept)
-    if [[ "$SYSTEM" == macos ]]; then
-        if [[ -d "$APP" ]]; then
-            [[ -x "$LSREGISTER" ]] && "$LSREGISTER" -u "$APP" || true
-            rm -rf -- "$APP" && echo "  $APP"
-        fi
-    else
-        # (only the menu entry this made, which runs the program of its environment, and its icons)
-        if [[ -f "$APPLICATIONS/$NAME.desktop" ]] && grep -qF "$VENV/bin/$NAME\"" "$APPLICATIONS/$NAME.desktop"; then
-            rm -f -- "$APPLICATIONS/$NAME.desktop" && echo "  $APPLICATIONS/$NAME.desktop"
-            rm -f -- "$HICOLOR"/*/apps/$NAME.png "$HICOLOR"/*/apps/$NAME.svg && echo "  its icons"
-            if [[ -f "$MIME/packages/$NAME.xml" ]]; then
-                rm -f -- "$MIME/packages/$NAME.xml" && echo "  the type of the .slx files"
-                command -v update-mime-database >/dev/null 2>&1 \
-                    && update-mime-database "$MIME" >/dev/null 2>&1 || true
-            fi
-            command -v update-desktop-database >/dev/null 2>&1 \
-                && update-desktop-database -q "$APPLICATIONS" 2>/dev/null || true
-        fi
-    fi
-    echo "The settings were kept; see the README, \"Settings\"."
-}
-
+# The Python of --python, if given; every option goes on to install.py as it came.
 PYTHON=""
-ACTION=install
-while [[ $# -gt 0 ]]; do
-    case "$1" in
-        --python) [[ $# -ge 2 ]] || die "--python needs a Python"; PYTHON=$2; shift ;;
-        --python=*) PYTHON=${1#--python=} ;;
-        --uninstall) ACTION=uninstall ;;
-        -h | --help) usage; exit 0 ;;
-        *) die "unknown option: $1 (see --help)" ;;
+previous=""
+for arg in "$@"; do
+    if [[ "$previous" == --python ]]; then
+        PYTHON=$arg
+    fi
+    case "$arg" in
+        --python=*) PYTHON=${arg#--python=} ;;
     esac
-    shift
+    previous=$arg
 done
+[[ "$previous" == --python ]] && die "--python needs a Python"
 
-if [[ "$ACTION" == uninstall ]]; then
-    uninstall
-else
-    install "$PYTHON"
+if [[ -z "$PYTHON" ]]; then
+    PYTHON=$(find_python) || no_python
+elif ! good_python "$PYTHON"; then
+    no_python
 fi
+exec "$PYTHON" "$HERE/install.py" "$@"
