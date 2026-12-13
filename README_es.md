@@ -72,8 +72,8 @@ Lo que hace
   también mientras suena; con Reproducción > Conservar los formantes, una voz o un instrumento conserva
   su timbre.
 - Un ecualizador de cinco bandas, con perillas (el botón de los tres
-  deslizadores, u Oír >
-  Ecualizador).
+  deslizadores, u Oír > Ecualizador), ajustes para la música y ajustes
+  propios, que se guardan, se renombran y se quitan en Ajustes guardados.
 - Oye una parte de la mezcla (Oír): un canal, los dos en uno, la mezcla sin
   su centro (donde suelen estar la voz y el solo), solo los graves, o todo
   menos los graves.

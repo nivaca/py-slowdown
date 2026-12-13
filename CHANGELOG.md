@@ -4,6 +4,19 @@ All notable changes to py-slowdown. The releases, with the AppImage, the
 Debian package, the RPM, the wheel and the source, are on
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
+## Unreleased
+
+- Equalizer > Presets > Rename a preset: one of your own presets under a
+  new name, with the old one proposed. If another of your presets has that
+  name already, it asks before replacing it. The program's own presets
+  keep their names.
+- The signing key has nivaca@fastmail.com as its primary identity, and
+  nicolasvaughan@proton.me as a second one, so that older tags still
+  verify; the tag is made with the fastmail address as the tagger's.
+- `tools/zenodo.py` and `tools/amo.py` send their tokens only to the
+  API's own host, over https: an address from another host, in an answer
+  or a redirect, gets no token.
+
 ## 2.3.1 — 2026-12-09
 
 - The release script (`tools/release.py`) makes the tag with

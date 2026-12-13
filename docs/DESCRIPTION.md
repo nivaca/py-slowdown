@@ -9,7 +9,7 @@ again at a speed one can follow. It is an app for music, not for
 transcribing speech. It follows the shape of his other desktop
 programs, such as py-pdftools (a Qt window, an interface in English and
 Spanish, settings kept between sessions). Here I explain how it was made,
-in thirty-seven stages.
+in thirty-eight stages.
 
 py-slowdown is free software, under the GNU General Public License,
 version 3 or later. The stretching is done by the Rubber Band Library, by
@@ -1216,10 +1216,26 @@ too. New tests check the folders it chooses, the link, the menu entry and
 the type of the `.slx` files, the application for macOS, the advice when a
 library is missing, and what the uninstallation leaves.
 
+38. Renaming the presets of the equalizer
+-----------------------------------------
+
+The presets of the equalizer could be saved and removed, but not renamed:
+a preset saved in a hurry as "new" stayed "new", or had to be removed and
+saved again with the knobs set as before. So Presets has now *Rename a
+preset*, beside *Remove a preset*, with only my own presets in it; those
+of the program are translations, and keep their names. The old name is
+proposed, and the preset keeps its gains under the new one. If another of
+my presets already has that name, the program asks before replacing it,
+since saving one over another loses it without a word. Slowdown, the
+version for Android, got the same item at the same time, with the same
+question. A test renames a preset from the menu, answers no and yes to the
+question, and checks that an empty name, the same name or a cancelled
+dialog change nothing.
+
 Testing
 -------
 
-The program has 394 tests (`tests/`), which `tools/test.py` runs at once,
+The program has 396 tests (`tests/`), which `tools/test.py` runs at once,
 each file in a process of its own, in a few seconds; the `%check` of the
 RPM runs them the same way, with Fedora's Python, on the installed package. They read the five
 main kinds of files (WAV, FLAC, MP3, AAC and Opus), made by the tests

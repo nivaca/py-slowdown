@@ -1649,7 +1649,30 @@ def test_the_equalizer_curve_and_presets(window, app, wav, monkeypatch):
     assert dialog.own_presets() == {"My bass": [0, 0, 0, -2, -8]}
     dialog._fill_presets()
     assert "My bass" in [a.text() for a in dialog.presets.menu().actions()]
-    dialog.remove_preset("My bass")
+    # Cambiarle el nombre: por el menú, con el nombre viejo propuesto
+    asked = []
+    monkeypatch.setattr(window_module.QInputDialog, "getText",
+                        lambda *args, **kwargs: asked.append(kwargs.get("text")) or ("  Bass line  ", True))
+    rename = next(a.menu() for a in dialog.presets.menu().actions() if a.text() == "Re&name a preset")
+    next(a for a in rename.actions() if a.text() == "My bass").trigger()
+    assert asked == ["My bass"] and dialog.own_presets() == {"Bass line": [0, 0, 0, -2, -8]}
+    # (otro con el nombre elegido: se pregunta, y con No nada cambia; con Sí, lo reemplaza)
+    monkeypatch.setattr(window_module.QInputDialog, "getText", lambda *args, **kwargs: ("Other", True))
+    dialog.knobs[0].setValue(3)
+    dialog.save_preset()
+    monkeypatch.setattr(window_module.QInputDialog, "getText", lambda *args, **kwargs: ("Bass line", True))
+    for answer, expected in ((window_module.QMessageBox.StandardButton.No, {"Bass line", "Other"}),
+                             (window_module.QMessageBox.StandardButton.Yes, {"Bass line"})):
+        monkeypatch.setattr(window_module.QMessageBox, "question", lambda *args, a=answer, **kwargs: a)
+        dialog.rename_preset("Other")
+        assert set(dialog.own_presets()) == expected
+    assert dialog.own_presets()["Bass line"][0] == 3
+    # (un nombre vacío, el mismo o cancelar: nada)
+    for reply in (("", True), ("Bass line", True), ("New", False)):
+        monkeypatch.setattr(window_module.QInputDialog, "getText", lambda *args, r=reply, **kwargs: r)
+        dialog.rename_preset("Bass line")
+        assert set(dialog.own_presets()) == {"Bass line"}
+    dialog.remove_preset("Bass line")
     assert dialog.own_presets() == {}
     dialog.close()
 

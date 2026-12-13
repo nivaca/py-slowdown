@@ -70,7 +70,8 @@ What it does
   instrument), each with a knob, without changing the speed, also
   while it plays; with Playback > Keep the formants, a voice or an instrument keeps its timbre.
 - A five-band equalizer, with knobs (the button with three faders, or Hear >
-  Equalizer).
+  Equalizer), presets for music, and presets of your own, saved, renamed
+  and removed under Presets.
 - Hears one part of the mix (Hear): one channel, the two in one, the mix
   without its centre (where the voice and the solo usually are), only the
   bass, or everything but the bass.

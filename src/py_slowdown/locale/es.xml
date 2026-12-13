@@ -1775,4 +1775,20 @@
     <en>Firefox finds no bridge: run '{prog} install'</en>
     <tr>Firefox no halla ningún puente: ejecute «{prog} install»</tr>
   </text>
+  <text>
+    <en>Re&amp;name a preset</en>
+    <tr>Cambiar el &amp;nombre de un ajuste</tr>
+  </text>
+  <text>
+    <en>Rename the preset</en>
+    <tr>Cambiar el nombre del ajuste</tr>
+  </text>
+  <text>
+    <en>New name of the preset:</en>
+    <tr>Nombre nuevo del ajuste:</tr>
+  </text>
+  <text>
+    <en>A preset named “{name}” exists already. Replace it?</en>
+    <tr>Ya hay un ajuste llamado “{name}”. ¿Reemplazarlo?</tr>
+  </text>
 </interface>

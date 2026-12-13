@@ -4,6 +4,20 @@ Los cambios notables de py-slowdown. Las versiones publicadas, con la
 AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
+## Sin publicar
+
+- Ecualizador > Ajustes guardados > Cambiar el nombre de un ajuste: uno de
+  los ajustes propios con un nombre nuevo, con el viejo propuesto. Si ya
+  hay otro ajuste propio con ese nombre, pregunta antes de reemplazarlo.
+  Los ajustes del programa conservan sus nombres.
+- La clave de firma tiene nivaca@fastmail.com como identidad principal, y
+  nicolasvaughan@proton.me como segunda, para que las etiquetas anteriores
+  se sigan comprobando; la etiqueta se hace con la dirección de fastmail
+  como la de quien la pone.
+- `tools/zenodo.py` y `tools/amo.py` solo mandan sus tokens al servidor de
+  la API, por https: una dirección de otro servidor, en una respuesta o en
+  una redirección, no recibe el token.
+
 ## 2.3.1 — 2026-12-09
 
 - El guion de publicación (`tools/release.py`) pone la etiqueta con

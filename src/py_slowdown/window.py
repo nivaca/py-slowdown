@@ -955,6 +955,10 @@ class EqualizerPanel(QWidget):
         menu.addSeparator()
         menu.addAction(tr("&Save as preset…"), self.save_preset)
         if own:
+            # (solo los propios: los del programa son traducciones, y no cambian)
+            rename = menu.addMenu(tr("Re&name a preset"))
+            for name in sorted(own):
+                rename.addAction(name, lambda n=name: self.rename_preset(n))
             remove = menu.addMenu(tr("&Remove a preset"))
             for name in sorted(own):
                 remove.addAction(name, lambda n=name: self.remove_preset(n))
@@ -970,6 +974,25 @@ class EqualizerPanel(QWidget):
             own = self.own_presets()
             own[name] = list(self.gains())
             self.window.settings.setValue("eq/presets", json.dumps(own, ensure_ascii=False))
+
+    def rename_preset(self, old: str) -> None:
+        """The user's preset OLD under a new name, asked for; another preset of that name is replaced only if the
+        user says so."""
+        own = self.own_presets()
+        if old not in own:
+            return
+        name, ok = QInputDialog.getText(self, tr("Rename the preset"), tr("New name of the preset:"), text=old)
+        name = name.strip()
+        if not ok or not name or name == old:
+            return
+        # Otro ajuste propio con ese nombre se perdería: se pregunta antes
+        if name in own:
+            answer = QMessageBox.question(self, tr("Rename the preset"),
+                                          tr("A preset named “{name}” exists already. Replace it?", name=name))
+            if answer != QMessageBox.StandardButton.Yes:
+                return
+        own[name] = own.pop(old)
+        self.window.settings.setValue("eq/presets", json.dumps(own, ensure_ascii=False))
 
     def remove_preset(self, name: str) -> None:
         own = self.own_presets()
