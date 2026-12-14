@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-slowdown
-Version:        2.3.1
+Version:        2.4.0
 Release:        1%{?dist}
 Summary:        Play audio slower or faster without changing its pitch
 
@@ -113,6 +113,9 @@ export HOME="$PWD/check-home"
 %lang(es) %{_mandir}/es/man1/py-slowdown.1*
 
 %changelog
+* Mon Dec 14 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 2.4.0-1
+- Equalizer: rename a preset of one's own
+
 * Wed Dec 09 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 2.3.1-1
 - Version 2.3.1: the installer for Linux and macOS in Python
   (install/install.py); the tag made with the address of the signing key

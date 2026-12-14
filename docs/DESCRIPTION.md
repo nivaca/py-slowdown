@@ -1283,4 +1283,4 @@ the installer installed the program in a temporary home and removed it,
 and was compared there with the one in bash it replaced (stage 37).
 The bridge was run as Firefox runs it, with a link, against a window
 open (which took it) and with none (a new one started and opened it).
-The program has 112 text files and about 31,800 lines (21,000 of them in Python).
+The program has 112 text files and about 32,000 lines (21,300 of them in Python).

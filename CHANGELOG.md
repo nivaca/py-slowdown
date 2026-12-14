@@ -4,7 +4,7 @@ All notable changes to py-slowdown. The releases, with the AppImage, the
 Debian package, the RPM, the wheel and the source, are on
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
-## Unreleased
+## 2.4.0 — 2026-12-13
 
 - Equalizer > Presets > Rename a preset: one of your own presets under a
   new name, with the old one proposed. If another of your presets has that
