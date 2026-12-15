@@ -305,8 +305,8 @@ Where things are kept
   Settings > Settings files of each recording (or not at all). Those of
   version 1.2.0 (`song.xml`) are still read, and replaced.
 - The audio opened from YouTube: in `py-slowdown` in the Music folder
-  (`~/Music/py-slowdown`), or in the folder chosen in Settings >
-  YouTube…, as `Title [id].webm` (or `.m4a`).
+  (`~/Music/py-slowdown`; `~/Music` if the system names the home folder
+  as the Music folder), or in the folder chosen in Settings > YouTube…, as `Title [id].webm` (or `.m4a`).
 - Bookmarks, loops, positions and how each file was played:
   `bookmarks.json`, by the full path of each audio
   file, in `~/.local/share/py-slowdown/` on Linux (`$XDG_DATA_HOME`),

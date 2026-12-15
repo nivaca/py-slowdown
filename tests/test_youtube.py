@@ -400,3 +400,19 @@ def test_cookie_folder(window, app, fake, tmp_path, monkeypatch):
     dialog = youtubedialog.YouTubeSettings(window, tmp_path, "chrome", {"chrome": str(folder)})
     dialog.cookie_auto.click()
     assert dialog.cookies["chrome"] == "" and not dialog.cookie_auto.isEnabled()
+
+
+def test_default_folder(tmp_path, monkeypatch):
+    """Downloads go to py-slowdown in the Music folder; a Music folder that is the home folder (as xdg-user-dirs
+    writes when there was none) gives ~/Music/py-slowdown instead."""
+    monkeypatch.setattr(youtubedialog.Path, "home", staticmethod(lambda: tmp_path))
+    music = tmp_path / "Música"
+    where = {"music": str(music)}
+    monkeypatch.setattr(youtubedialog.QStandardPaths, "writableLocation", staticmethod(lambda kind: where["music"]))
+    assert youtubedialog.default_folder() == music / "py-slowdown"
+    # La carpeta personal, con o sin barra final, no es una carpeta de música
+    for home in (str(tmp_path), str(tmp_path) + "/"):
+        where["music"] = home
+        assert youtubedialog.default_folder() == tmp_path / "Music" / "py-slowdown"
+    where["music"] = ""
+    assert youtubedialog.default_folder() == tmp_path / "Music" / "py-slowdown"

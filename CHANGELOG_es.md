@@ -4,6 +4,12 @@ Los cambios notables de py-slowdown. Las versiones publicadas, con la
 AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
+## Sin publicar
+
+- Abrir de YouTube: cuando el sistema da la carpeta personal como la de
+  música (como la escribe xdg-user-dirs si no había carpeta de música),
+  las descargas van a `~/Music/py-slowdown`, no a `~/py-slowdown`.
+
 ## 2.4.0 — 2026-12-13
 
 - Ecualizador > Ajustes guardados > Cambiar el nombre de un ajuste: uno de

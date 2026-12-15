@@ -38,7 +38,11 @@ from .interface import tr
 def default_folder() -> Path:
     """Where downloads go unless another folder is chosen: py-slowdown in the user's Music folder."""
     music = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.MusicLocation)
-    return Path(music or Path.home() / "Music") / "py-slowdown"
+    home = Path.home()
+    # xdg-user-dirs pone la carpeta personal cuando no había carpeta de música: eso no cuenta como una
+    if not music or Path(music).resolve() == home.resolve():
+        return home / "Music" / "py-slowdown"
+    return Path(music) / "py-slowdown"
 
 
 def clipboard_link() -> str:

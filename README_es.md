@@ -315,8 +315,8 @@ Dónde se guarda todo
   ninguna). Los de la versión 1.2.0 (`canción.xml`) se leen todavía, y se
   reemplazan.
 - El audio abierto de YouTube: en `py-slowdown`, dentro de la carpeta de
-  música (`~/Música/py-slowdown`), o en la elegida en Configuración >
-  YouTube…, como `Título [id].webm` (o `.m4a`).
+  música (`~/Música/py-slowdown`; `~/Music` si el sistema da la carpeta
+  personal como la de música), o en la elegida en Configuración > YouTube…, como `Título [id].webm` (o `.m4a`).
 - Marcadores, bucles, posiciones y cómo se tocó cada archivo:
   `bookmarks.json`, por la ruta completa de cada
   archivo de audio, en `~/.local/share/py-slowdown/` en Linux

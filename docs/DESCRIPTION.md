@@ -9,7 +9,7 @@ again at a speed one can follow. It is an app for music, not for
 transcribing speech. It follows the shape of his other desktop
 programs, such as py-pdftools (a Qt window, an interface in English and
 Spanish, settings kept between sessions). Here I explain how it was made,
-in thirty-eight stages.
+in thirty-nine stages.
 
 py-slowdown is free software, under the GNU General Public License,
 version 3 or later. The stretching is done by the Rubber Band Library, by
@@ -1232,10 +1232,23 @@ question. A test renames a preset from the menu, answers no and yes to the
 question, and checks that an empty name, the same name or a cancelled
 dialog change nothing.
 
+39. The folder of the downloads
+-------------------------------
+
+The audio from YouTube goes to `py-slowdown` in the Music folder, which
+the program asks of Qt, and Qt of `~/.config/user-dirs.dirs`. On one of my
+computers that file gave my home folder as the Music folder, as
+xdg-user-dirs writes it when there is no such folder the first time it
+runs, and the downloads ended in `~/py-slowdown`, a folder of their own in
+my home. A home folder is no Music folder, so the program now takes it as
+none, and uses `~/Music/py-slowdown`, as it did already when the system
+named nothing. A test gives the Music folder as a folder of its own, as
+the home folder (with and without a slash at the end) and as nothing.
+
 Testing
 -------
 
-The program has 396 tests (`tests/`), which `tools/test.py` runs at once,
+The program has 397 tests (`tests/`), which `tools/test.py` runs at once,
 each file in a process of its own, in a few seconds; the `%check` of the
 RPM runs them the same way, with Fedora's Python, on the installed package. They read the five
 main kinds of files (WAV, FLAC, MP3, AAC and Opus), made by the tests
