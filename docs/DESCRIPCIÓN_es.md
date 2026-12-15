@@ -1,4 +1,4 @@
-# py-slowdown 2.4.0: descripción
+# py-slowdown 2.4.1: descripción
 
 ## Análisis
 

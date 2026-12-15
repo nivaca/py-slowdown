@@ -4,7 +4,7 @@ All notable changes to py-slowdown. The releases, with the AppImage, the
 Debian package, the RPM, the wheel and the source, are on
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
-## Unreleased
+## 2.4.1 — 2026-12-15
 
 - Open from YouTube: when the system gives the home folder as the Music
   folder (as xdg-user-dirs writes when there was no Music folder), the
