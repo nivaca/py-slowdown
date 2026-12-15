@@ -1,7 +1,8 @@
 # Releasing py-slowdown
 
-1. Set the new version in `pyproject.toml`, `src/py_slowdown/__init__.py` and
-   `firefox/manifest.json` (the extension has the program's version), add it to the releases of
+1. Set the new version in `pyproject.toml` and `src/py_slowdown/__init__.py`
+   (and in `firefox/manifest.json` only if the extension changed since its
+   version was last raised: it keeps its own version, see step 2), add it to the releases of
    `packaging/io.github.nivaca.py-slowdown.metainfo.xml`, remake the manual
    pages (`uv run python tools/manpage.py`), then bump the spec, with a
    changelog entry:
@@ -22,7 +23,10 @@
    This runs the tests; makes the wheel, the source package, the ZIP of the
    source, the AppImage, the Debian package, the Firefox extension signed by
    Mozilla (`tools/amo.py`: sent to addons.mozilla.org as an unlisted version,
-   with the API keys kept in the keyring; `--no-firefox` leaves it out) and
+   with the API keys kept in the keyring; `--no-firefox` leaves it out), only
+   when its version is that of the release: unchanged, it isn't sent again, and
+   the notes say which release has the latest; changed since its version was
+   last raised but without a new one, the release stops before it starts) and
    the signed RPM (always; `--no-rpm` leaves it out); signs every file (`FILE.asc`), with
    `SHA256SUMS` and its signature, and checks each signature with only the
    public key that is published (`tools/sign_release.py`); sends the signed

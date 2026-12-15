@@ -110,7 +110,9 @@ def test_install_and_uninstall(tmp_path, monkeypatch, capsys):
 def test_the_extension_matches_the_program():
     manifest = json.loads((FIREFOX / "manifest.json").read_text())
     assert manifest["browser_specific_settings"]["gecko"]["id"] == bridge.EXTENSION
-    assert manifest["version"] == __version__
+    # Its version is its own, raised only when its code changes (tools/release.py): never newer than the program
+    numbers = lambda v: tuple(int(n) for n in v.split(".")[:3])  # noqa: E731
+    assert numbers(manifest["version"]) <= numbers(__version__)
     # (data_collection_permissions: Firefox 140 on the desktop, 142 on Android, or AMO warns)
     settings = manifest["browser_specific_settings"]
     assert float(settings["gecko"]["strict_min_version"]) >= 140

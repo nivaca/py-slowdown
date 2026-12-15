@@ -4,6 +4,14 @@ Los cambios notables de py-slowdown. Las versiones publicadas, con la
 AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
+## Sin publicar
+
+- El guion de publicación (`tools/release.py`) manda la extensión de
+  Firefox a Mozilla y la adjunta solo cuando cambió su código: tiene su
+  propia versión en `firefox/manifest.json`, que sube solo entonces, y las
+  notas de una versión sin ella dicen en cuál está la última. Un cambio de
+  la extensión sin versión nueva detiene la publicación antes de empezar.
+
 ## 2.4.1 — 2026-12-15
 
 - Abrir de YouTube: cuando el sistema da la carpeta personal como la de

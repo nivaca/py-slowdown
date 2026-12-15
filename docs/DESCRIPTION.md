@@ -9,7 +9,7 @@ again at a speed one can follow. It is an app for music, not for
 transcribing speech. It follows the shape of his other desktop
 programs, such as py-pdftools (a Qt window, an interface in English and
 Spanish, settings kept between sessions). Here I explain how it was made,
-in thirty-nine stages.
+in forty stages.
 
 py-slowdown is free software, under the GNU General Public License,
 version 3 or later. The stretching is done by the Rubber Band Library, by
@@ -1245,10 +1245,25 @@ none, and uses `~/Music/py-slowdown`, as it did already when the system
 named nothing. A test gives the Music folder as a folder of its own, as
 the home folder (with and without a slash at the end) and as nothing.
 
+40. The extension only when it changes
+--------------------------------------
+
+Until 2.4.1 the Firefox extension had the version of the program, so each
+release packed it again, sent it to Mozilla to be signed and attached it,
+even when not a line of it had changed. py-pdftools had stopped doing this
+before, and I took its way here: the extension keeps its own version, raised
+to that of a release only when something in `firefox/` changes, and only
+then is it signed and attached; the notes of a release without it say
+which release has the latest. Since Mozilla takes each version only once, a
+change of the extension without a new version would be lost, so the release
+script stops before it starts and says which files changed. A test makes a
+small repository and checks what the script finds after a change of the
+program, a change of the extension and a new version of it.
+
 Testing
 -------
 
-The program has 397 tests (`tests/`), which `tools/test.py` runs at once,
+The program has 398 tests (`tests/`), which `tools/test.py` runs at once,
 each file in a process of its own, in a few seconds; the `%check` of the
 RPM runs them the same way, with Fedora's Python, on the installed package. They read the five
 main kinds of files (WAV, FLAC, MP3, AAC and Opus), made by the tests
@@ -1296,4 +1311,4 @@ the installer installed the program in a temporary home and removed it,
 and was compared there with the one in bash it replaced (stage 37).
 The bridge was run as Firefox runs it, with a link, against a window
 open (which took it) and with none (a new one started and opened it).
-The program has 112 text files and about 32,000 lines (21,300 of them in Python).
+The program has 113 text files and about 32,600 lines (21,400 of them in Python).

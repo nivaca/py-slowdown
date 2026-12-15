@@ -4,6 +4,14 @@ All notable changes to py-slowdown. The releases, with the AppImage, the
 Debian package, the RPM, the wheel and the source, are on
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
+## Unreleased
+
+- The release script (`tools/release.py`) sends the Firefox extension to
+  Mozilla and attaches it only when its code changed: it keeps its own
+  version in `firefox/manifest.json`, raised only then, and the notes of a
+  release without it say which release has the latest. A change of the
+  extension without a new version stops the release before it starts.
+
 ## 2.4.1 — 2026-12-15
 
 - Open from YouTube: when the system gives the home folder as the Music
