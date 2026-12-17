@@ -6,6 +6,11 @@ AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
 
 ## Sin publicar
 
+- El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
+  (`py-slowdown-VERSIÓN-source.zip`, hecho con `git archive`, con los
+  manuales), con su firma, un `SHA256SUMS` firmado y la clave pública; antes
+  era un `.tar.gz`. `tools/zenodo.py` sigue aceptando un depósito con
+  `.tar.gz`, como los borradores de antes.
 - El guion de publicación (`tools/release.py`) manda la extensión de
   Firefox a Mozilla y la adjunta solo cuando cambió su código: tiene su
   propia versión en `firefox/manifest.json`, que sube solo entonces, y las

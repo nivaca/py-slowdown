@@ -6,6 +6,11 @@ Debian package, the RPM, the wheel and the source, are on
 
 ## Unreleased
 
+- The Zenodo deposit holds the source of the tag as a `.zip`
+  (`py-slowdown-VERSION-source.zip`, made by `git archive`, manuals
+  included), with its signature, a signed `SHA256SUMS` and the public key;
+  before, it was a `.tar.gz`. `tools/zenodo.py` still takes a deposit with a
+  `.tar.gz`, as older drafts have.
 - The release script (`tools/release.py`) sends the Firefox extension to
   Mozilla and attaches it only when its code changed: it keeps its own
   version in `firefox/manifest.json`, raised only then, and the notes of a
