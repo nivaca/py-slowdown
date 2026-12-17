@@ -17,19 +17,11 @@ SOURCE = ROOT / "firefox"
 STAMP = (2026, 1, 1, 0, 0, 0)  # (a fixed date: the same .xpi from the same files)
 
 
-def version() -> str:
-    for line in (ROOT / "pyproject.toml").read_text(encoding="utf-8").splitlines():
-        if line.startswith("version"):
-            return line.split('"')[1]
-    raise SystemExit("no version in pyproject.toml")
-
-
 def build(output: Path | None = None) -> Path:
     manifest = json.loads((SOURCE / "manifest.json").read_text(encoding="utf-8"))
-    # La versión de la extensión es la del programa (una prueba lo comprueba también)
-    if manifest["version"] != version():
-        raise SystemExit(f"firefox/manifest.json has version {manifest['version']}, the program {version()}")
-    target = output or ROOT / "build" / "firefox" / f"py-slowdown-firefox-{version()}.xpi"
+    # La extensión tiene su propia versión, que solo sube cuando cambia firefox/ (tools/release.py la empaca
+    # solo entonces, con la de la entrega); el .xpi lleva la suya
+    target = output or ROOT / "build" / "firefox" / f"py-slowdown-firefox-{manifest['version']}.xpi"
     target.parent.mkdir(parents=True, exist_ok=True)
     # Solo la última: las de versiones anteriores, en la misma carpeta, se borran
     for old in target.parent.glob("py-slowdown-firefox-*.xpi"):
