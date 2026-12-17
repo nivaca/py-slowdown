@@ -1043,11 +1043,11 @@ out of the workflow too, with their configuration. I still run `installers.yml` 
 installers build, install and run on the two systems; what it makes stays
 in the artifacts of the run.
 
-34. «Línea de comandos»
+34. “Línea de comandos”
 -----------------------
 
-In Spanish, the command line is now «línea de comandos» everywhere, in the
-interface and in the documentation, never «línea de órdenes». The release
+In Spanish, the command line is now “línea de comandos” everywhere, in the
+interface and in the documentation, never “línea de órdenes”. The release
 script, at the same time, began sending the source RPM to Copr first, and
 waiting for its builds, which run the tests again on each Fedora: the tag
 and the release on GitHub come only once they pass. Codeberg was left at

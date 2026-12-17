@@ -1741,7 +1741,7 @@
   </text>
   <text>
     <en>The bridge with Firefox's extension 'Open in py-slowdown': the program Firefox gives the YouTube links to. The RPM and the .deb install it for everyone; with the AppImage, pip or the source, install it for yourself.</en>
-    <tr>El puente con la extensión de Firefox «Abrir en py-slowdown»: el programa al que Firefox le da los enlaces de YouTube. El RPM y el .deb lo instalan para todos; con la AppImage, pip o el código fuente, instálelo para usted.</tr>
+    <tr>El puente con la extensión de Firefox “Abrir en py-slowdown”: el programa al que Firefox le da los enlaces de YouTube. El RPM y el .deb lo instalan para todos; con la AppImage, pip o el código fuente, instálelo para usted.</tr>
   </text>
   <text>
     <en>COMMAND</en>
@@ -1773,7 +1773,7 @@
   </text>
   <text>
     <en>Firefox finds no bridge: run '{prog} install'</en>
-    <tr>Firefox no halla ningún puente: ejecute «{prog} install»</tr>
+    <tr>Firefox no halla ningún puente: ejecute “{prog} install”</tr>
   </text>
   <text>
     <en>Re&amp;name a preset</en>

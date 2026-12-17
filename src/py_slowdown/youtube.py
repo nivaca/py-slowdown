@@ -2,7 +2,7 @@
 
 video_id reconoce el enlace (watch?v=, youtu.be/, shorts/, music.youtube.com…) y se queda solo con el video,
 aunque el enlace sea de una lista. download corre yt-dlp, que guarda el audio tal como YouTube lo manda (Opus o
-AAC, sin convertirlo), con el título y la identidad del video en el nombre: «Título [ID].webm». Si ese archivo ya
+AAC, sin convertirlo), con el título y la identidad del video en el nombre: “Título [ID].webm”. Si ese archivo ya
 está en la carpeta, downloaded lo encuentra y no se descarga otra vez.
 
 yt-dlp no es una dependencia de py-slowdown sino un programa aparte, que el usuario instala y pone al día (YouTube
@@ -27,7 +27,7 @@ from urllib.parse import parse_qs, urlsplit
 
 # Los sitios de YouTube cuyos enlaces se reconocen
 HOSTS = ("youtube.com", "youtu.be", "youtube-nocookie.com")
-# Una identidad de video: once letras, cifras, «-» o «_»
+# Una identidad de video: once letras, cifras, “-” o “_”
 ID = re.compile(r"[A-Za-z0-9_-]{11}")
 # Lo que yt-dlp deja a medio descargar, o de paso; nunca se abre
 PARTIAL = (".part", ".ytdl", ".temp", ".slx")
@@ -323,7 +323,7 @@ def _watch(process: subprocess.Popen, cancelled: Callable[[], bool]):
 
 
 def _remove_partial(folder: Path, id_: str) -> None:
-    # Lo que yt-dlp deja de una descarga que no terminó: «Título [ID].webm.part», «….ytdl» y semejantes.
+    # Lo que yt-dlp deja de una descarga que no terminó: “Título [ID].webm.part”, “….ytdl” y semejantes.
     tail = f"[{id_}]"
     for path in folder.glob("*"):
         if tail in path.name and (path.suffix.lower() in PARTIAL[:3] or ".part" in path.suffixes):

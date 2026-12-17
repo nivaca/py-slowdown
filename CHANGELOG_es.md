@@ -4,6 +4,13 @@ Los cambios notables de py-slowdown. Las versiones publicadas, con la
 AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
+## Sin publicar
+
+- Los textos en español citan con comillas inglesas (“ ”) en lugar de
+  angulares (la interfaz en `locale/es.xml`, el mensaje en español de la
+  extensión de Firefox, la página de manual, el instalador de Windows, los
+  README, el registro de cambios y los comentarios).
+
 ## 2.4.2 — 2026-12-17
 
 - La AppImage, el `.run` y el `.deb` abren la ventana en sistemas sin las
@@ -63,7 +70,7 @@ AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
 
 Los enlaces de YouTube desde Firefox.
 
-- Una extensión de Firefox, «Abrir en py-slowdown» (`firefox/`), para el
+- Una extensión de Firefox, “Abrir en py-slowdown” (`firefox/`), para el
   Firefox del computador: un clic derecho sobre el enlace de un video de
   YouTube (youtube.com, youtu.be, music.youtube.com), o sobre la página de
   un video (la canción que suena en YouTube Music), da *Abrir en
@@ -115,7 +122,7 @@ El audio de un video de YouTube, a partir de su enlace.
 
 ## 2.1.2 — 2026-12-01
 
-- En español, «línea de comandos» en lugar de «línea de órdenes», en la
+- En español, “línea de comandos” en lugar de “línea de órdenes”, en la
   interfaz y en la documentación.
 - Las versiones se publican solo en GitHub; el repositorio de Codeberg ya no
   se mantiene al día.
@@ -236,8 +243,8 @@ marcado.
   sus secciones y sus compases con nombre como marcadores, el primer pulso
   y el tempo de sus pulsos, sus bucles, su selección, su velocidad y su
   afinación, que desde entonces guarda su `.slx`.
-- El botón **Marcar** muestra el tempo oído mientras se marca («120 BPM»;
-  «…» tras el primer golpe), y lo deja hasta que se abre otro archivo o se
+- El botón **Marcar** muestra el tempo oído mientras se marca (“120 BPM”;
+  “…” tras el primer golpe), y lo deja hasta que se abre otro archivo o se
   cierra este. Su ancho no cambia, así que la fila no se mueve.
 - `tools/zenodo.py`: la descripción del depósito deja fuera la línea que
   lleva a los README en otras lenguas y la sección Screenshots, cuyas
@@ -362,12 +369,12 @@ un reloj de compases y pulsos, un modo compacto, una pantalla de inicio.
   título lo dice). Configuración > Cambios de esta grabación muestra la
   elección de la grabación, y la deshace.
 - El panel de los mandos está centrado bajo la forma de onda, sus dos filas.
-- El manual en español remitía a la sección de la cuenta previa con un «??».
+- El manual en español remitía a la sección de la cuenta previa con un “??”.
 
 ## 1.3.1 — 2026-11-24
 
 - **Las marcas de las perillas de la altura se ven en los temas oscuros.**
-  Se dibujaban con el color «Mid» del tema, que en muchos temas oscuros
+  Se dibujaban con el color “Mid” del tema, que en muchos temas oscuros
   (NordicDarker de KDE, por ejemplo) es el del fondo; ahora se dibujan con
   el color del texto, algo transparente, como el borde de las perillas.
 
@@ -631,7 +638,7 @@ La primera versión estable.
 - **Instaladores para Windows y macOS**, que llevan su propio Python, Qt,
   FFmpeg y Rubber Band: para Windows 10 y posteriores, un instalador hecho
   con Inno Setup, solo para el usuario (sin permisos de administrador) o
-  para todos, con su entrada en el menú Inicio y py-slowdown en «Abrir con»
+  para todos, con su entrada en el menú Inicio y py-slowdown en “Abrir con”
   para los archivos de audio; para macOS 13 y posteriores, una imagen de
   disco con py-slowdown.app, para Apple Silicon y para Intel. GitHub los
   hace, los prueba y los quita, en sus propias máquinas, y se firman como
@@ -646,8 +653,8 @@ La primera versión estable.
   al moverse la posición solo se copia; la tarjeta tiene además un búfer
   mayor (0,1 s).
 - **Repetir una selección, sin pausa**: Mayús+arrastrar sobre la forma de
-  onda, I y O en la posición, o «Seleccionar de aquí al marcador
-  siguiente»; luego Reproducción > Repetir la selección (L), o su botón. El
+  onda, I y O en la posición, o “Seleccionar de aquí al marcador
+  siguiente”; luego Reproducción > Repetir la selección (L), o su botón. El
   final de la selección se funde en una centésima de segundo con lo que
   precede a su principio, antes del estiramiento, de modo que el pasaje
   suena como un solo flujo a cualquier velocidad.

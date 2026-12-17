@@ -21,6 +21,6 @@
     "message": "py-slowdown es un programa para computadores: en este teléfono o tableta no hay ninguno al que darle los videos, y Firefox para Android no muestra en los enlaces los menús de las extensiones."
   },
   "androidDesktop": {
-    "message": "Instale esta extensión en el Firefox de un computador con py-slowdown (Linux, Windows o macOS): allí, un clic derecho sobre un enlace de YouTube muestra «Abrir en py-slowdown»."
+    "message": "Instale esta extensión en el Firefox de un computador con py-slowdown (Linux, Windows o macOS): allí, un clic derecho sobre un enlace de YouTube muestra “Abrir en py-slowdown”."
   }
 }

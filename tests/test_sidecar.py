@@ -259,7 +259,7 @@ def test_the_window_keeps_it(tmp_path, monkeypatch, output):
     w.open_file(song)
     w.close_file()
     assert not xml.exists() and not (keep / "song.slx").exists()
-    # Archivo > Guardar el .slx (Ctrl+S): ahora, sin cerrar; con «No se guardan», junto a la grabación
+    # Archivo > Guardar el .slx (Ctrl+S): ahora, sin cerrar; con “No se guardan”, junto a la grabación
     w.open_file(song)
     w.audio.wait(10)
     w.set_speed(0.8)

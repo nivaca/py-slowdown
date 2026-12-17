@@ -378,7 +378,7 @@ class Waveform(QWidget):
             self.update()
 
     def _paint_first_beat(self, painter: QPainter, colors, h: int) -> None:
-        # El pulso en que entra la grabación tras la cuenta (sin sonar): una línea de trazos y un «1» en la regla.
+        # El pulso en que entra la grabación tras la cuenta (sin sonar): una línea de trazos y un “1” en la regla.
         if self.first_beat is None:
             return
         x = self.x_of(self.first_beat)

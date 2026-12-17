@@ -11,10 +11,10 @@ la AppImage) y el Rubber Band de tools/build-libs.py:
 
 * Windows: build/installers/py-slowdown-VERSIÓN-windows-x64-setup.exe, hecho con Inno Setup
   (packaging/installer/py-slowdown.iss): para el usuario (sin permisos de administrador) o para todos, con
-  la entrada del menú Inicio, un ícono en el escritorio si se pide, py-slowdown en «Abrir con» de los
+  la entrada del menú Inicio, un ícono en el escritorio si se pide, py-slowdown en “Abrir con” de los
   archivos de audio y el desinstalador en Configuración > Aplicaciones. Necesita ISCC, es decir, Windows.
 * macOS: build/installers/py-slowdown-VERSIÓN-macos-ARQ.dmg (arm64 o x86_64), una imagen de disco con py-slowdown.app,
-  que se arrastra a Aplicaciones; la aplicación abre los archivos de audio («Abrir con» del Finder).
+  que se arrastra a Aplicaciones; la aplicación abre los archivos de audio (“Abrir con” del Finder).
   Necesita macOS (hdiutil, codesign, y clang para el Rubber Band).
 
 Desde diciembre de 2026 estos instaladores no se publican con las versiones: quien necesite uno lo hace con

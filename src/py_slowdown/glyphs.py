@@ -41,7 +41,7 @@ SHAPES = {
                   '<g fill="INK"><rect x="3.5" y="12" width="5" height="3" rx="1"/>'
                   '<rect x="9.5" y="6" width="5" height="3" rx="1"/>'
                   '<rect x="15.5" y="14" width="5" height="3" rx="1"/></g>'),
-    # Una cinta de marcador con un «+»: añadir un marcador.
+    # Una cinta de marcador con un “+”: añadir un marcador.
     "bookmark": f'<g {_LINE}><path d="M6 3h9v18l-4.5-4-4.5 4z"/><path d="M19 6v6M16 9h6"/></g>',
     # Un velocímetro: la aguja, del centro a la escala.
     # Las velocidades: un velocímetro, su arco con cinco marcas, la aguja hacia lo rápido y su eje.

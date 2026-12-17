@@ -1,4 +1,4 @@
-"""El puente con Firefox: el programa al que la extensión «Abrir en py-slowdown» (carpeta firefox/) manda, por la
+"""El puente con Firefox: el programa al que la extensión “Abrir en py-slowdown” (carpeta firefox/) manda, por la
 mensajería nativa de Firefox, el enlace de un video de YouTube. Firefox lo arranca, le escribe un mensaje (cuatro
 bytes de largo y un JSON) y lee la respuesta. Solo acepta un enlace de YouTube, del que saca el video (como Ctrl+V
 en la ventana); nunca una orden ni un archivo. El enlace, rehecho a partir del video, va a py-slowdown: a la ventana

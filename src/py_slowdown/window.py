@@ -346,7 +346,7 @@ class Knob(QDial):
         def point(angle: float, radius: float) -> QPointF:
             return QPointF(center.x() + radius * math.cos(angle), center.y() - radius * math.sin(angle))
 
-        # Las marcas alrededor, más larga la de arriba: del color del texto, algo transparente (el «Mid» del tema
+        # Las marcas alrededor, más larga la de arriba: del color del texto, algo transparente (el “Mid” del tema
         # es, en muchos temas oscuros, casi el del fondo, y no se veían).
         ink = QColor(palette.color(group, QPalette.ColorRole.WindowText))
         ink.setAlpha(150)
@@ -1329,7 +1329,7 @@ class Window(QMainWindow):
         # (Ctrl+V en la ventana: un enlace de YouTube copiado; en un campo de texto, este pega como siempre)
         self.a_paste_link = a(tr("&Paste a YouTube link"), self.paste_link, ["Ctrl+V"])
         self.a_youtube_settings = a(tr("&YouTube…"), self.youtube_settings)
-        # (teclas fijas, no las «estándar» de Qt, que cambian con el escritorio: Ctrl+W cierra el archivo y el
+        # (teclas fijas, no las “estándar” de Qt, que cambian con el escritorio: Ctrl+W cierra el archivo y el
         # programa sigue; Alt+F4, o Ctrl+Q, cierra el programa)
         self.a_close = a(tr("&Close"), self.close_file, ["Ctrl+W", "Ctrl+F4"])
         self.a_save_slx = a(tr("&Save the .slx"), self.save_sidecar, [QKeySequence.StandardKey.Save])

@@ -92,7 +92,7 @@ Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
 english.Comment=Play audio slower or faster without changing its pitch
 spanish.Comment=Reproducir audio más lento o más rápido sin cambiar su altura
 english.TaskOpenWith=Offer py-slowdown in "Open with" for audio files
-spanish.TaskOpenWith=Ofrecer py-slowdown en «Abrir con» para los archivos de audio
+spanish.TaskOpenWith=Ofrecer py-slowdown en “Abrir con” para los archivos de audio
 english.GroupOther=Other tasks:
 spanish.GroupOther=Otras tareas:
 english.AudioFile=Audio file
@@ -117,13 +117,13 @@ Name: "{autoprograms}\py-slowdown"; Filename: "{app}\python\pythonw.exe"; Parame
 Name: "{autodesktop}\py-slowdown"; Filename: "{app}\python\pythonw.exe"; Parameters: "-s -m py_slowdown"; WorkingDir: "{%USERPROFILE}"; IconFilename: "{app}\py-slowdown.ico"; Comment: "{cm:Comment}"; Tasks: desktopicon
 
 [Registry]
-; «Abrir con»: un tipo de archivo propio (sin quitarle a nadie su programa
+; “Abrir con”: un tipo de archivo propio (sin quitarle a nadie su programa
 ; predeterminado), con el nombre y el ícono de py-slowdown
 Root: HKA; Subkey: "Software\Classes\{#ProgId}"; ValueType: string; ValueData: "{cm:AudioFile}"; Flags: uninsdeletekey; Tasks: openwith
 Root: HKA; Subkey: "Software\Classes\{#ProgId}\DefaultIcon"; ValueType: string; ValueData: "{app}\py-slowdown.ico"; Tasks: openwith
 Root: HKA; Subkey: "Software\Classes\{#ProgId}\shell\open"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "py-slowdown"; Tasks: openwith
 Root: HKA; Subkey: "Software\Classes\{#ProgId}\shell\open\command"; ValueType: string; ValueData: """{app}\python\pythonw.exe"" -s -m py_slowdown ""%1"""; Tasks: openwith
-; Los .slx, siempre: su tipo, y py-slowdown en su «Abrir con» (y como su programa,
+; Los .slx, siempre: su tipo, y py-slowdown en su “Abrir con” (y como su programa,
 ; si ninguno lo era ya: [Code])
 Root: HKA; Subkey: "Software\Classes\{#SettingsProgId}"; ValueType: string; ValueData: "{cm:SettingsFile}"; Flags: uninsdeletekey
 Root: HKA; Subkey: "Software\Classes\{#SettingsProgId}\DefaultIcon"; ValueType: string; ValueData: "{app}\py-slowdown.ico"
@@ -140,7 +140,7 @@ Type: filesandordirs; Name: "{app}\python"
 Type: dirifempty; Name: "{app}"
 
 [Code]
-{ Las extensiones de audio, en «Abrir con»: un valor con el tipo propio en
+{ Las extensiones de audio, en “Abrir con”: un valor con el tipo propio en
   OpenWithProgids de cada una, que se quita al desinstalar }
 function Extensions: TArrayOfString;
 var

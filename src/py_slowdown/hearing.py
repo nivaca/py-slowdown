@@ -20,7 +20,7 @@ import numpy as np
 
 CHANNELS = ("both", "left", "right", "mono", "no_centre")
 FILTERS = ("none", "bass", "no_bass")
-CROSSOVER = 250.0  # Hz: debajo, «los graves»
+CROSSOVER = 250.0  # Hz: debajo, “los graves”
 KERNEL_SECONDS = 0.04  # el largo del núcleo: más largo, un corte más neto y más retraso
 
 

@@ -38,7 +38,7 @@ Lo que hace
   una contraseña. Descargar mucho con una cuenta puede hacer que la
   limiten. El diálogo Abrir de YouTube dice en una línea dónde y cómo
   descarga, con un botón a esta configuración.
-- Desde Firefox, con la extensión «Abrir en py-slowdown»: un clic derecho
+- Desde Firefox, con la extensión “Abrir en py-slowdown”: un clic derecho
   sobre el enlace de un video de YouTube (también youtu.be y YouTube
   Music), o sobre la página de un video, da *Abrir en py-slowdown*, y su botón abre el video que muestra la
   pestaña. La ventana ya abierta lo descarga y lo abre, o lo hace una nueva
@@ -55,7 +55,7 @@ Lo que hace
   el mismo Espacio, con Reproducción > Tocar desde la última pausa).
 - Velocidad de 0,25× a 3× (de 25 a 300 %, en una perilla), que se cambia mientras suena, sin que cambie la
   altura. El estiramiento lo hace la [biblioteca Rubber Band](https://breakfastquay.com/rubberband/),
-  con su motor R3 («finer»), el de más calidad, por medio de un enlace
+  con su motor R3 (“finer”), el de más calidad, por medio de un enlace
   pequeño, propio de py-slowdown. A 1× el archivo suena tal
   cual, muestra por muestra, sin pasar por Rubber Band. El botón del velocímetro
   tiene una lista de velocidades propia (50 %, 75 %, 100 %, 125 %…). Se
@@ -227,7 +227,7 @@ de línea de comandos de Xcode (`xcode-select --install`), por clang,
 
 - **Windows** 10 o posterior: `py-slowdown-VERSIÓN-windows-x64-setup.exe`.
   Lo instala solo para usted, sin permisos de administrador (o para todos,
-  si así lo elige), con su entrada en el menú Inicio y «Abrir con» para los
+  si así lo elige), con su entrada en el menú Inicio y “Abrir con” para los
   archivos de audio; abre también los `.slx`. No está firmado por
   Microsoft: si SmartScreen lo detiene, elija *Más información > Ejecutar
   de todas formas*.
@@ -263,7 +263,7 @@ que viene con `pip install --user -U "yt-dlp[default]"` (véase la
 
 ### Abrir desde Firefox
 
-La extensión «Abrir en py-slowdown» le añade a Firefox un elemento para
+La extensión “Abrir en py-slowdown” le añade a Firefox un elemento para
 los enlaces a videos de YouTube (youtube.com, youtu.be, music.youtube.com),
 *Abrir en py-slowdown*, también en la página de un video fuera de sus
 enlaces (la canción que suena en YouTube Music), y un botón que abre el

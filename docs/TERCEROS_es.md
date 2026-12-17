@@ -12,8 +12,8 @@ tree` muestra las de cualquier versión posterior. Las licencias van como
 identificadores SPDX, tal como cada proyecto las declara.
 
 Todas estas licencias permiten su uso en un programa bajo la GPL 3. La
-biblioteca Rubber Band está bajo la GPL 2 «o (a su elección) cualquier
-versión posterior», así que puede usarse bajo la GPL 3. PySide6 y Qt se usan
+biblioteca Rubber Band está bajo la GPL 2 “o (a su elección) cualquier
+versión posterior”, así que puede usarse bajo la GPL 3. PySide6 y Qt se usan
 bajo la LGPL 3 de GNU, como bibliotecas que se cargan al correr. La primera
 versión de py-slowdown llegaba a Rubber Band por medio de pylibrb, que
 declara solo la GPL 2 y por eso no puede combinarse con un programa bajo la

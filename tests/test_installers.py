@@ -93,7 +93,7 @@ def test_windows_installer_script():
     assert "PrivilegesRequired=lowest" in iss and "MinVersion=10.0" in iss
     assert '"compiler:Languages\\Spanish.isl"' in iss
     assert '"-s -m py_slowdown"' in iss and "uninsdeletekey" in iss
-    # Los .slx: su tipo, «Abrir con», y su programa solo si no tenía otro (y se quita solo si es este)
+    # Los .slx: su tipo, “Abrir con”, y su programa solo si no tenía otro (y se quita solo si es este)
     assert '#define SettingsProgId "py-slowdown.settings"' in iss
     assert "Software\\Classes\\.slx\\OpenWithProgids" in iss
     assert "RegQueryStringValue(HKEY_CLASSES_ROOT, '.slx'" in iss and "(Current = '{#SettingsProgId}')" in iss

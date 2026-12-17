@@ -1,4 +1,4 @@
-// «Abrir en py-slowdown»: el enlace de un video de YouTube (youtube.com, youtu.be, music.youtube.com), o la página
+// “Abrir en py-slowdown”: el enlace de un video de YouTube (youtube.com, youtu.be, music.youtube.com), o la página
 // de uno, va por la mensajería nativa al puente de py-slowdown (py_slowdown/bridge.py), que se lo da a la ventana:
 // ella baja el audio con yt-dlp y lo abre. El botón hace lo mismo con el video que muestra la pestaña.
 // En Android no hay py-slowdown ni mensajería nativa: el botón abre una página que lo explica (android.html).
@@ -19,7 +19,7 @@ const PAGES = ["watch*", "shorts/*", "live/*"].map((path) => `*://*.youtube.com/
 
 // El menú lo guarda Firefox: se hace de nuevo al instalar o actualizar la extensión (Android no tiene menús).
 // Dos elementos con el mismo texto: uno en los enlaces a YouTube, de cualquier página, y otro en la página de un
-// video, fuera de los enlaces (Firefox nunca muestra los dos a la vez: «page» es donde no hay otra cosa).
+// video, fuera de los enlaces (Firefox nunca muestra los dos a la vez: “page” es donde no hay otra cosa).
 browser.runtime.onInstalled.addListener(async (details) => {
   if (await android()) {
     if (details.reason === "install") {

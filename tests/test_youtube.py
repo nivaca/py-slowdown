@@ -18,7 +18,7 @@ from py_slowdown.window import Window
 ID = "1ORFirKSpXs"
 
 # Un yt-dlp falso: escribe las líneas que el verdadero escribe con nuestros --print y --progress-template, y
-# copia FAKE_SOURCE a la carpeta (-P) como «Liberia [ID].wav». FAKE_MODE=fail falla como un video que no está;
+# copia FAKE_SOURCE a la carpeta (-P) como “Liberia [ID].wav”. FAKE_MODE=fail falla como un video que no está;
 # FAKE_MODE=slow deja un .part y no termina nunca (hasta que lo detienen); FAKE_MODE=cookies falla como cuando no
 # encuentra las cookies del navegador, y FAKE_MODE=solver como cuando no resuelve el acertijo de JavaScript.
 FAKE = textwrap.dedent('''

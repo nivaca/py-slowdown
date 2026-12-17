@@ -116,7 +116,7 @@ def lay_out(appdir: Path, tree: Path):
         path = bin_dir / name
         path.write_text(LAUNCHER % {"python": python, "module": module, "what": what})
         path.chmod(0o755)
-    # El programa que Firefox arranca para la extensión «Abrir en py-slowdown» (bridge.py), para todos
+    # El programa que Firefox arranca para la extensión “Abrir en py-slowdown” (bridge.py), para todos
     host = tree / "usr" / "lib" / APP / "firefox-host"
     host.parent.mkdir(parents=True)
     host.write_text(LAUNCHER % {"python": python, "module": "py_slowdown.bridge",

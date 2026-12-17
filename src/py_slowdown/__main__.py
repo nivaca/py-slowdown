@@ -1,4 +1,4 @@
-"""Permite «python -m py_slowdown»: abre la ventana."""
+"""Permite “python -m py_slowdown”: abre la ventana."""
 
 from .app import main
 

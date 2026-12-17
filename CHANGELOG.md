@@ -4,6 +4,13 @@ All notable changes to py-slowdown. The releases, with the AppImage, the
 Debian package, the RPM, the wheel and the source, are on
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
+## Unreleased
+
+- Spanish texts quote with curly quotes (“ ”) instead of angle quotes (the
+  interface in `locale/es.xml`, the Firefox add-on's Spanish message, the
+  man page, the Windows installer, the READMEs, the changelog and the
+  comments).
+
 ## 2.4.2 — 2026-12-17
 
 - The AppImage, the `.run` and the `.deb` open the window on systems
@@ -116,7 +123,7 @@ The audio of a YouTube video, from its link.
 
 ## 2.1.2 — 2026-12-01
 
-- Spanish: «línea de comandos», not «línea de órdenes», for the command
+- Spanish: “línea de comandos”, not “línea de órdenes”, for the command
   line, in the interface and the documentation.
 - Releases are published on GitHub only; the Codeberg repository is no
   longer kept up to date.

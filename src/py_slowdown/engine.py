@@ -2,7 +2,7 @@
 
 Renderer produce el audio de salida por bloques, a partir de un Audio, de una
 velocidad y de un cambio de altura en semitonos. A velocidad 1 y sin cambio de
-altura copia las muestras tal cual (bit a bit); si no, las pasa por el motor R3 («finer») de Rubber Band (rubberband.py), en modo
+altura copia las muestras tal cual (bit a bit); si no, las pasa por el motor R3 (“finer”) de Rubber Band (rubberband.py), en modo
 de tiempo real, que estira o encoge el tiempo y conserva la altura y el timbre.
 Rubber Band no es transparente a velocidad 1 (deja un error de unos -40 dB en un sonido ruidoso), y
 por eso no se usa entonces.
