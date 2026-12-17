@@ -62,6 +62,21 @@ la PSF-2.0), y un Rubber Band y un PortAudio compilados por
 Rubber Band), con la biblioteca de C++ de [zig](https://ziglang.org) (la
 libc++ de LLVM, Apache-2.0 WITH LLVM-exception) dentro.
 
+Llevan también, en `opt/x11-libs/`, las bibliotecas de X11 que Qt 6.5 y
+posteriores necesitan y que muchos sistemas no traen (entre ellos un Ubuntu
+22.04 recién instalado): libxcb-cursor, libxcb-icccm, libxcb-image,
+libxcb-keysyms, libxcb-render-util y libxcb-util
+([xcb-util](https://gitlab.freedesktop.org/xorg/lib), de la X.Org
+Foundation y otros), libxcb-xkb
+([libxcb](https://gitlab.freedesktop.org/xorg/lib/libxcb)) y libxkbcommon
+con libxkbcommon-x11 ([libxkbcommon](https://xkbcommon.org/), de Daniel
+Stone, Ran Benita y otros), bajo las licencias MIT y X11 (los archivos de
+empaquetado de Debian, bajo la GPL-2.0-or-later). Son las bibliotecas
+compiladas de [Debian 10](https://archive.debian.org/debian/)
+(libxcb-util.so.1, de Debian 11), copiadas sin cambios, cada una con el
+aviso de copyright de su paquete; `packaging/appimage/x11_libs.py` las
+carga solo si el sistema no las tiene.
+
 
 Lo que aprendió de otros programas
 ----------------------------------

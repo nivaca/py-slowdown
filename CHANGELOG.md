@@ -6,6 +6,16 @@ Debian package, the RPM, the wheel and the source, are on
 
 ## Unreleased
 
+- The AppImage, the `.run` and the `.deb` open the window on systems
+  without the X11 libraries that Qt 6.5 and later needs (a new Ubuntu
+  22.04 has no `libxcb-cursor`, `libxcb-icccm`, `libxkbcommon-x11` and
+  others, and the AppImage ended with "no Qt platform plugin could be
+  initialized"): they carry them, from Debian 10, in `opt/x11-libs/`, and
+  `packaging/appimage/x11_libs.py`, at the end of the bundled Python's
+  `sitecustomize.py`, loads each one only when the system lacks it
+  (`libxkbcommon` and its x11 library together); with their copyright
+  notices, and credited in `docs/THIRD-PARTY.md`.
+
 - The Zenodo deposit holds the source of the tag as a `.zip`
   (`py-slowdown-VERSION-source.zip`, made by `git archive`, manuals
   included), with its signature, a signed `SHA256SUMS` and the public key;

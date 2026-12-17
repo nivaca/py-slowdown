@@ -180,6 +180,105 @@ def test_icons():
     assert (icons / "windows/py-slowdown.ico").is_file()
 
 
+def bundle_appimage():
+    """tools/bundle-appimage.py, as a module."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("bundle_x11", ROOT / "tools" / "bundle-appimage.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def fake_deb(files: dict, links: dict) -> bytes:
+    """A Debian package with FILES {path: bytes} and LINKS {path: target} in its data.tar.xz."""
+    import io
+    import tarfile
+
+    data = io.BytesIO()
+    with tarfile.open(fileobj=data, mode="w:xz") as t:
+        for path, contents in files.items():
+            info = tarfile.TarInfo("./" + path)
+            info.size = len(contents)
+            t.addfile(info, io.BytesIO(contents))
+        for path, target in links.items():
+            info = tarfile.TarInfo("./" + path)
+            info.type = tarfile.SYMTYPE
+            info.linkname = target
+            t.addfile(info)
+    out = b"!<arch>\n"
+    for name, body in (("debian-binary", b"2.0\n"), ("data.tar.xz", data.getvalue())):
+        out += f"{name:<16}{0:<12}{0:<6}{0:<6}{100644:<8}{len(body):<10}`\n".encode() + body
+        if len(body) % 2:
+            out += b"\n"
+    return out
+
+
+def test_the_x11_libraries_under_their_soname(tmp_path, monkeypatch):
+    """The X11 libraries for Qt are taken from their Debian packages, each under its soname, with the
+    package's copyright notice; a package with another SHA-256 stops the build (and is deleted)."""
+    import hashlib
+
+    bundle = bundle_appimage()
+    lib = "usr/lib/x86_64-linux-gnu/"
+    deb = fake_deb({lib + "libxcb-cursor.so.0.0.0": b"ELF cursor",
+                    "usr/share/doc/libxcb-cursor0/copyright": b"MIT notice",
+                    "usr/share/doc/libxcb-cursor0/README": b"text"},
+                   {lib + "libxcb-cursor.so.0": "libxcb-cursor.so.0.0.0"})
+    path = tmp_path / "libxcb-cursor0_0.1_amd64.deb"
+    path.write_bytes(deb)
+    monkeypatch.setattr(bundle, "download", lambda url, p: path)
+    monkeypatch.setattr(bundle, "X11_DEBS", (("pool/x/libxcb-cursor0_0.1_amd64.deb",
+                                              hashlib.sha256(deb).hexdigest()),))
+    out = tmp_path / "libs"
+    bundle.x11_libs(out)
+    assert sorted(p.name for p in out.iterdir()) == ["copyright", "libxcb-cursor.so.0"]
+    assert (out / "libxcb-cursor.so.0").read_bytes() == b"ELF cursor"
+    assert (out / "copyright" / "libxcb-cursor0").read_bytes() == b"MIT notice"
+    monkeypatch.setattr(bundle, "X11_DEBS", (("pool/x/libxcb-cursor0_0.1_amd64.deb", "0" * 64),))
+    with pytest.raises(OSError):
+        bundle.x11_libs(tmp_path / "other")
+    assert not path.exists()
+    with pytest.raises(OSError):
+        bundle.deb_files(b"not an archive")
+
+
+def test_the_x11_packages_are_pinned():
+    """The ten Debian packages are named with their SHA-256, and the hook is there."""
+    bundle = bundle_appimage()
+    assert len(bundle.X11_DEBS) == 10
+    for path, sha256 in bundle.X11_DEBS:
+        assert path.startswith("pool/main/") and path.endswith("_amd64.deb"), path
+        assert re.fullmatch(r"[0-9a-f]{64}", sha256)
+    assert bundle.X11_HOOK.is_file()
+
+
+def test_the_x11_hook(tmp_path, monkeypatch):
+    """The hook appended to sitecustomize.py keeps what was there, does nothing without its folder, and takes
+    nothing of its own where the system has the libraries (empty copies would make ctypes fail)."""
+    import ctypes.util
+    import importlib.util
+
+    bundle = bundle_appimage()
+    site = tmp_path / "opt/python3.14/lib/python3.14/site-packages"
+    site.mkdir(parents=True)
+    (site / "sitecustomize.py").write_text("OLD = 1\n")
+    monkeypatch.setattr(bundle, "x11_libs", lambda folder: folder.mkdir(parents=True))
+    bundle.add_x11_libs(tmp_path, site)
+    text = (site / "sitecustomize.py").read_text()
+    assert text.startswith("OLD = 1\n") and "def _py_slowdown_x11_libs(" in text
+    assert (tmp_path / "opt/x11-libs").is_dir()
+    monkeypatch.delenv("PY_SLOWDOWN_X11_LIBS", raising=False)
+    spec = importlib.util.spec_from_file_location("x11_hook", bundle.X11_HOOK)
+    hook = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hook)
+    assert hook._py_slowdown_x11_libs(str(tmp_path / "nowhere")) == []
+    if ctypes.util.find_library("xkbcommon-x11") and ctypes.util.find_library("xcb-cursor"):
+        for name in ("libxcb-cursor.so.0", "libxkbcommon.so.0", "libxkbcommon-x11.so.0"):
+            (tmp_path / name).write_bytes(b"")
+        assert hook._py_slowdown_x11_libs(str(tmp_path)) == []
+
+
 @pytest.mark.skipif(shutil.which("bash") is None or __import__("os").name == "nt", reason="AppRun is bash, for Linux")
 def test_the_appimage_starts_the_window(tmp_path):
     """The AppImage's AppRun runs the program with its own Python, passing on what it was given."""

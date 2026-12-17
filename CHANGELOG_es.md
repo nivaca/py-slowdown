@@ -6,6 +6,16 @@ AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
 
 ## Sin publicar
 
+- La AppImage, el `.run` y el `.deb` abren la ventana en sistemas sin las
+  bibliotecas de X11 que Qt 6.5 y posteriores necesitan (un Ubuntu 22.04
+  recién instalado no tiene `libxcb-cursor`, `libxcb-icccm`,
+  `libxkbcommon-x11` y otras, y la AppImage terminaba con "no Qt platform
+  plugin could be initialized"): las llevan, de Debian 10, en
+  `opt/x11-libs/`, y `packaging/appimage/x11_libs.py`, al final del
+  `sitecustomize.py` de su Python, carga cada una solo si el sistema no la
+  tiene (`libxkbcommon` y su biblioteca x11, juntas); con sus avisos de
+  copyright, y en `docs/TERCEROS_es.md`.
+
 - El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
   (`py-slowdown-VERSIÓN-source.zip`, hecho con `git archive`, con los
   manuales), con su firma, un `SHA256SUMS` firmado y la clave pública; antes
