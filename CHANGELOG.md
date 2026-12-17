@@ -4,7 +4,7 @@ All notable changes to py-slowdown. The releases, with the AppImage, the
 Debian package, the RPM, the wheel and the source, are on
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
-## Unreleased
+## 2.4.2 — 2026-12-17
 
 - The AppImage, the `.run` and the `.deb` open the window on systems
   without the X11 libraries that Qt 6.5 and later needs (a new Ubuntu

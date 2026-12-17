@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-slowdown
-Version:        2.4.1
+Version:        2.4.2
 Release:        1%{?dist}
 Summary:        Play audio slower or faster without changing its pitch
 
@@ -113,6 +113,10 @@ export HOME="$PWD/check-home"
 %lang(es) %{_mandir}/es/man1/py-slowdown.1*
 
 %changelog
+* Thu Dec 17 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 2.4.2-1
+- The AppImage, the .run and the .deb carry the X11 libraries that Qt needs and
+  many systems lack
+
 * Tue Dec 15 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 2.4.1-1
 - Downloads go to ~/Music/py-slowdown when the system's Music folder is the home
   folder
