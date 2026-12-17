@@ -9,7 +9,7 @@ again at a speed one can follow. It is an app for music, not for
 transcribing speech. It follows the shape of his other desktop
 programs, such as py-pdftools (a Qt window, an interface in English and
 Spanish, settings kept between sessions). Here I explain how it was made,
-in forty stages.
+in forty-one stages.
 
 py-slowdown is free software, under the GNU General Public License,
 version 3 or later. The stretching is done by the Rubber Band Library, by
@@ -1260,10 +1260,30 @@ script stops before it starts and says which files changed. A test makes a
 small repository and checks what the script finds after a change of the
 program, a change of the extension and a new version of it.
 
+41. The X11 libraries of Qt
+---------------------------
+
+In December 2026 I sent py-words, another program of mine, to the catalog
+of AppImages, whose test runs each AppImage on the oldest Ubuntu still
+supported. There it ended at once with "no Qt platform plugin could be
+initialized", and the AppImage of py-slowdown did the same: since 6.5, the
+plugin of Qt for X11 needs `libxcb-cursor` and seven other small libraries
+that many systems do not install, and the AppImage counted on the system
+for them. Fedora has them all, so I never saw it. In 2.4.2 the AppImage
+carries them, from Debian 10 (built for glibc 2.28, like Rubber Band and
+PortAudio in stage 5), pinned by their SHA-256 sums and with their copyright notices,
+and `packaging/appimage/x11_libs.py`, at the end of the `sitecustomize.py`
+of its Python, loads each one only when the system lacks it, before Qt
+starts. `libxkbcommon-x11` works only with the `libxkbcommon` of its own
+version, so the two come together, or both from the system. The `.run`
+and the `.deb` are made from the AppImage, so the hook finds the folder
+next to itself, and all three are fixed at once. In a container like the
+test's, the window now opens.
+
 Testing
 -------
 
-The program has 398 tests (`tests/`), which `tools/test.py` runs at once,
+The program has 402 tests (`tests/`), which `tools/test.py` runs at once,
 each file in a process of its own, in a few seconds; the `%check` of the
 RPM runs them the same way, with Fedora's Python, on the installed package. They read the five
 main kinds of files (WAV, FLAC, MP3, AAC and Opus), made by the tests
