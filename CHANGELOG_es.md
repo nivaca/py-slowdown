@@ -46,10 +46,9 @@ AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
   los ajustes propios con un nombre nuevo, con el viejo propuesto. Si ya
   hay otro ajuste propio con ese nombre, pregunta antes de reemplazarlo.
   Los ajustes del programa conservan sus nombres.
-- La clave de firma tiene nivaca@fastmail.com como identidad principal, y
-  nicolasvaughan@proton.me como segunda, para que las etiquetas anteriores
-  se sigan comprobando; la etiqueta se hace con la dirección de fastmail
-  como la de quien la pone.
+- El guion de publicación (`tools/release.py`) pone la etiqueta con la
+  dirección de la clave de firma como la de quien etiqueta, para que GitHub
+  la muestre como verificada.
 - `tools/zenodo.py` y `tools/amo.py` solo mandan sus tokens al servidor de
   la API, por https: una dirección de otro servidor, en una respuesta o en
   una redirección, no recibe el token.

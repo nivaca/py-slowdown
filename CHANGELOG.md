@@ -46,9 +46,8 @@ Debian package, the RPM, the wheel and the source, are on
   new name, with the old one proposed. If another of your presets has that
   name already, it asks before replacing it. The program's own presets
   keep their names.
-- The signing key has nivaca@fastmail.com as its primary identity, and
-  nicolasvaughan@proton.me as a second one, so that older tags still
-  verify; the tag is made with the fastmail address as the tagger's.
+- The release script (`tools/release.py`) makes the tag with the address of
+  the signing key as the tagger's, so that GitHub shows the tag as verified.
 - `tools/zenodo.py` and `tools/amo.py` send their tokens only to the
   API's own host, over https: an address from another host, in an answer
   or a redirect, gets no token.
