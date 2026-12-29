@@ -4,13 +4,12 @@ Los cambios notables de py-slowdown. Las versiones publicadas, con la
 AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
-## Sin publicar
+## 2.4.3 — 2026-12-28
 
 - Los textos en español citan con comillas inglesas (“ ”) en lugar de
   angulares (la interfaz en `locale/es.xml`, el mensaje en español de la
   extensión de Firefox, la página de manual, el instalador de Windows, los
   README, el registro de cambios y los comentarios).
-
 - Un `.slx` cuya grabación no está donde dice ni a su lado ya no solo
   falla: el programa dice dónde estaba la grabación y ofrece Buscar la
   grabación…, que abre la elegida con los ajustes del `.slx`, y el `.slx`

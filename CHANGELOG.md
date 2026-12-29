@@ -4,13 +4,12 @@ All notable changes to py-slowdown. The releases, with the AppImage, the
 Debian package, the RPM, the wheel and the source, are on
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
-## Unreleased
+## 2.4.3 — 2026-12-28
 
 - Spanish texts quote with curly quotes (“ ”) instead of angle quotes (the
   interface in `locale/es.xml`, the Firefox add-on's Spanish message, the
   man page, the Windows installer, the READMEs, the changelog and the
   comments).
-
 - A `.slx` whose recording is neither where it says nor beside it no
   longer only fails: the program says where the recording was and offers
   Find the recording…, which opens the one chosen with the settings of the
