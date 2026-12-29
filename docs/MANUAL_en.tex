@@ -1161,7 +1161,14 @@ the one in the path it names, or, if both were moved together, the one of
 its name beside it. If there are both, two different files (a
 \texttt{.slx} copied with a copy of its recording, while the first one
 is still where it was), the program asks which one to open: the one
-beside the \texttt{.slx} or the one where it says. The installers make py-slowdown the program of the
+beside the \texttt{.slx} or the one where it says. If the recording is
+in neither place (moved elsewhere, or renamed), the program says where it
+was and offers \menu{Find the recording\ldots}, which opens it from where
+it is now; the \texttt{.slx} then names it. A \texttt{.slx} may have
+another name than its recording (\texttt{notes.slx} for
+\texttt{song.mp3}): once opened, it is the one where the program writes,
+then and when the recording is opened again, and no
+\texttt{song.slx} is made beside it. The installers make py-slowdown the program of the
 \texttt{.slx} files, on Linux, Windows and macOS; on Windows, only if no
 other program had them already (Simulink's models end in \texttt{.slx}
 too).

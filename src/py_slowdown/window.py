@@ -1015,6 +1015,8 @@ class Window(QMainWindow):
         self.player = player or Player()
         self.store = store or Store()
         self.audio: Audio | None = None
+        # El .slx de donde salió el archivo abierto, si tiene otro nombre que el suyo: allí se guarda, sin copias
+        self._slx: Path | None = None
         self._saved = ""  # what was saved of the file open (_snapshot), to tell its changes
         self.bookmarks: list[Bookmark] = []
         self.loops: list[Loop] = []
@@ -1737,6 +1739,7 @@ class Window(QMainWindow):
         which are then saved as any change is (its .slx)."""
         path = Path(path)
         given = None
+        slx = None  # (el .slx de donde sale, si sale de uno)
         imported = path.suffix.lower() == transcribe.EXTENSION
         if imported:
             try:
@@ -1745,16 +1748,28 @@ class Window(QMainWindow):
                 QMessageBox.warning(self, APP, tr("Cannot import {name}: {error}", name=path.name, error=error))
                 return False
         elif path.suffix.lower() == sidecar.EXTENSION:
+            slx = path
             choices = sidecar.owners(path)
+            if not choices and sidecar.named(path) is not None:
+                # Su grabación no está donde dice ni junto a él: se avisa, y se puede buscar a mano
+                found = self._find_recording(path)
+                if found is None:
+                    return False  # (cancelado)
+                choices = [found]
             # Una grabación con su nombre junto al .slx y otra en la ruta que dice: que elija el usuario.
             audio_path = self._choose_recording(path, choices) if len(choices) > 1 else next(iter(choices), None)
             if len(choices) > 1 and audio_path is None:
                 return False  # (cancelado)
             given = sidecar.read(path) if audio_path is not None else None
             if given is None:
-                QMessageBox.warning(self, APP, tr("Cannot find the recording of {name}.", name=path.name))
+                # (no es un .slx de py-slowdown, o no se puede leer)
+                QMessageBox.warning(self, APP, tr("{name} is not a settings file of py-slowdown.", name=path.name))
                 return False
             path = audio_path
+        else:
+            # Abierta directamente, la grabación puede tener un .slx elegido antes con otro nombre: ese es el suyo
+            slx = self._opened_sidecar(path)
+            given = sidecar.read(slx) if slx is not None else None
         if not self.close_file():
             return False  # (cancelado: queda el archivo de antes)
         try:
@@ -1773,6 +1788,7 @@ class Window(QMainWindow):
             QMessageBox.warning(self, APP, tr("Cannot play {name}:\n{error}", name=path.name, error=error))
             return False
         self.audio = audio
+        self._slx = self._keep_opened_sidecar(audio.path, slx) if slx is not None and given is not None else None
         self.wave.set_audio(audio)
         self.selection = None
         self.wave.set_selection(None)
@@ -1948,6 +1964,7 @@ class Window(QMainWindow):
         audio.close()
         self.b_tap.setText(tr("Tap"))
         self.audio = None
+        self._slx = None
         self.bookmarks = []
         self.loops = []
         self._show_loops()
@@ -2079,7 +2096,7 @@ class Window(QMainWindow):
         state = sidecar.FileState(self._position_to_keep(), self._file_settings(), list(self.bookmarks),
                                   list(self.loops), self.pitch_track)
         try:
-            return sidecar.save(self.audio.path, state, folder)
+            return sidecar.save(self.audio.path, state, folder, self._slx)
         except OSError as error:
             # (una carpeta de solo lectura, un disco lleno: bookmarks.json lo guarda de todos modos)
             self.statusBar().showMessage(tr("Cannot write the settings file of {name}: {error}",
@@ -2091,9 +2108,53 @@ class Window(QMainWindow):
         if self.audio is None:
             return
         self._save_all(asked=True)
-        path = sidecar.find(self.audio.path, self._sidecar_place()[1])
+        path = self._slx or sidecar.find(self.audio.path, self._sidecar_place()[1])
         if path is not None:
             self.statusBar().showMessage(tr("Saved {path}", path=str(path)), 5000)
+
+    def _find_recording(self, slx: Path) -> Path | None:
+        """The .slx at SLX names a recording that is neither where it says nor beside it: say so, and let the
+        user look for it. The file chosen, or None (cancelled)."""
+        where, name = sidecar.named(slx) or ("", "")
+        box = QMessageBox(QMessageBox.Icon.Warning, APP, tr("Cannot find the recording of {name}.", name=slx.name),
+                          parent=self)
+        if where:
+            box.setInformativeText(tr("It was at {path}. Find it?", path=where))
+        find = box.addButton(tr("&Find the recording…"), QMessageBox.ButtonRole.AcceptRole)
+        box.addButton(QMessageBox.StandardButton.Cancel)
+        box.setDefaultButton(find)
+        box.exec()
+        if box.clickedButton() is not find:
+            return None
+        patterns = " ".join(f"*.{e}" for e in EXTENSIONS)
+        # (empieza junto al .slx, con el nombre que tenía la grabación)
+        start = str(slx.parent / name) if name else str(slx.parent)
+        chosen, _ = QFileDialog.getOpenFileName(self, tr("Find the recording of {name}", name=slx.name), start,
+                                                f"{tr('Audio and video files')} ({patterns});;{tr('All files')} (*)")
+        return Path(chosen) if chosen else None
+
+    def _opened_sidecar(self, audio: Path) -> Path | None:
+        """The .slx with another name that was opened for AUDIO before, if it is still there and still of it."""
+        opened = json.loads(self.settings.value("sidecar/opened", "{}") or "{}")
+        slx = opened.get(str(audio.resolve()))
+        if not slx or not Path(slx).is_file():
+            return None
+        named = sidecar.named(Path(slx))
+        return Path(slx) if named is not None and named[0] == str(audio.resolve()) else None
+
+    def _keep_opened_sidecar(self, audio: Path, slx: Path) -> Path | None:
+        """Remember SLX as the .slx of AUDIO, if it is not the one it would have by its name; that one, or None."""
+        audio = audio.resolve()
+        opened = json.loads(self.settings.value("sidecar/opened", "{}") or "{}")
+        own = sidecar.find(audio, self._sidecar_place()[1])
+        if own is not None and own.resolve() == slx.resolve():
+            opened.pop(str(audio), None)  # (es el suyo: no hace falta recordarlo)
+            kept = None
+        else:
+            opened[str(audio)] = str(slx.resolve())
+            kept = slx.resolve()
+        self.settings.setValue("sidecar/opened", json.dumps(opened, ensure_ascii=False))
+        return kept
 
     def _sidecar_chosen(self, mode: str) -> None:
         if mode == "folder":

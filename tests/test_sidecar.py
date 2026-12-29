@@ -179,9 +179,13 @@ def test_owners_both_places(tmp_path, monkeypatch, output):
     answers = [None, copy / "song.wav", (folder / "song.wav").resolve()]
     monkeypatch.setattr(Window, "_choose_recording", lambda self, slx, choices: asked.append(choices) or answers.pop(0))
     assert not w.open_file(copy / "song.slx") and w.audio is None
+    both = sidecar.owners(copy / "song.slx")
     assert w.open_file(copy / "song.slx") and w.audio.path == (copy / "song.wav").resolve()
     assert w.open_file(copy / "song.slx") and w.audio.path == (folder / "song.wav").resolve()
-    assert len(asked) == 3 and asked[0] == sidecar.owners(copy / "song.slx")
+    assert len(asked) == 3 and asked[0] == both
+    # Lo abierto se guarda en el .slx de donde salió (ahora de la grabación elegida), sin copias con otro nombre
+    assert sorted(x.name for x in copy.iterdir()) == ["song.slx", "song.wav"]
+    assert sidecar.named(copy / "song.slx")[0] == str((copy / "song.wav").resolve())
     assert w.open_file(link / "song.slx") and len(asked) == 3  # (un solo archivo: no pregunta)
     w.close_file()
     w.close()
@@ -303,3 +307,91 @@ def test_a_folder_that_cannot_be_written(tmp_path, monkeypatch, output):
         w.close()
     finally:
         locked.chmod(0o755)
+
+
+def _window(tmp_path, monkeypatch, output):
+    from PySide6.QtCore import QSettings
+    from PySide6.QtWidgets import QApplication
+
+    from py_slowdown.bookmarks import Store
+    from py_slowdown.engine import Player
+    from py_slowdown.window import Window
+
+    QApplication.instance() or QApplication([])
+    monkeypatch.setattr("py_slowdown.window.Output", type(output))
+    w = Window(player=Player(output), store=Store(tmp_path / "b.json"),
+               settings=QSettings(str(tmp_path / "s.ini"), QSettings.Format.IniFormat))
+    w.a_ask_save.setChecked(False)  # (cada cambio, al .slx en el momento)
+    return w
+
+
+def test_a_slx_of_another_name_is_kept(tmp_path, monkeypatch, output):
+    """A .slx whose name is not the recording's (notes.slx for song.wav) is written again when it is opened and
+    changed: no song.slx is made beside it. Opening the recording itself later finds notes.slx too."""
+    write(tmp_path / "song.wav", tone(3.0))
+    notes = tmp_path / "notes.slx"
+    notes.write_bytes(sidecar.save(tmp_path / "song.wav", state()).read_bytes())
+    (tmp_path / "song.slx").unlink()
+    w = _window(tmp_path, monkeypatch, output)
+    assert w.open_file(notes)
+    w.audio.wait(10)
+    w.add_bookmark_at(2.25)
+    w.close_file()
+    assert sorted(p.name for p in tmp_path.glob("*.slx")) == ["notes.slx"]
+    assert any(b.time == pytest.approx(2.25) for b in sidecar.read(notes).bookmarks)
+    # (la grabación abierta directamente, desde la lista de recientes por ejemplo: también lee y escribe ese)
+    assert w.open_file(tmp_path / "song.wav")
+    assert any(b.time == pytest.approx(2.25) for b in w.bookmarks)
+    w.add_bookmark_at(0.5)
+    w.close_file()
+    assert sorted(p.name for p in tmp_path.glob("*.slx")) == ["notes.slx"]
+    assert len(sidecar.read(notes).bookmarks) == len(state().bookmarks) + 2
+    w.close()
+
+
+def test_finding_a_lost_recording(tmp_path, monkeypatch, output):
+    """A .slx whose recording is gone (moved elsewhere, or renamed) says so and offers to find it: Cancel opens
+    nothing; the file chosen opens with the .slx's settings, and the .slx then names it. A file that is no .slx of
+    py-slowdown is said to be so."""
+    from py_slowdown import window as window_module
+
+    old = tmp_path / "old"
+    old.mkdir()
+    write(old / "song.wav", tone(3.0))
+    slx = tmp_path / "song.slx"
+    slx.write_bytes(sidecar.save(old / "song.wav", state()).read_bytes())
+    (old / "song.slx").unlink()
+    moved = tmp_path / "elsewhere" / "Song (live).wav"
+    moved.parent.mkdir()
+    (old / "song.wav").rename(moved)
+    w = _window(tmp_path, monkeypatch, output)
+    shown, answers = [], ["cancel", "find"]
+
+    def exec_(box):
+        shown.append((box.text(), box.informativeText()))
+        # (el primer botón es Buscar la grabación…; Cancelar, el otro)
+        choice = answers.pop(0)
+        box.clickedButton = lambda: box.buttons()[0] if choice == "find" else None
+        return 0
+
+    monkeypatch.setattr(window_module.QMessageBox, "exec", exec_)
+    asked = []
+    monkeypatch.setattr(window_module.QFileDialog, "getOpenFileName",
+                        lambda *args: asked.append(args[2]) or (str(moved), ""))
+    assert not w.open_file(slx) and w.audio is None and not asked
+    assert shown[0][0] == "Cannot find the recording of song.slx."
+    assert str(old / "song.wav") in shown[0][1]
+    assert w.open_file(slx) and w.audio.path == moved.resolve()
+    assert asked == [str(tmp_path / "song.wav")]  # (junto al .slx, con el nombre que tenía)
+    assert len(w.bookmarks) == len(state().bookmarks)
+    w.close_file()
+    # El .slx nombra ahora la grabación encontrada, y no hay otro .slx junto a ella
+    assert sidecar.named(slx)[0] == str(moved.resolve())
+    assert sidecar.owners(slx) == [moved.resolve()] and not list(moved.parent.glob("*.slx"))
+    # (un .slx que no es de py-slowdown)
+    warned = []
+    monkeypatch.setattr(window_module.QMessageBox, "warning", lambda *args: warned.append(args[2]))
+    (tmp_path / "other.slx").write_text("<score/>")
+    assert not w.open_file(tmp_path / "other.slx")
+    assert warned == ["other.slx is not a settings file of py-slowdown."]
+    w.close()

@@ -92,6 +92,12 @@ def _owner(path: Path) -> tuple[str, str] | None:
     return element.get("path", ""), element.get("name", "")
 
 
+def named(path: Path) -> tuple[str, str] | None:
+    """(path, name) of the audio file that the .slx at PATH is of, as it says; None if it is not a file of
+    py-slowdown."""
+    return _owner(path)
+
+
 def owners(path: Path) -> list[Path]:
     """The audio files that the .slx at PATH may be of: the one with its name beside the .slx (moved with it),
     and the one at the path it says, when they are two different files; empty if PATH is not a file of
@@ -244,10 +250,12 @@ def _text(value: float) -> str:
     return repr(round(float(value), 3))
 
 
-def save(audio: Path, state: FileState, folder: Path | None = None) -> Path:
-    """Write the .slx of AUDIO (raises OSError if it cannot), and remove its .xml of 1.2.0; its path."""
+def save(audio: Path, state: FileState, folder: Path | None = None, path: Path | None = None) -> Path:
+    """Write the .slx of AUDIO (raises OSError if it cannot), and remove its .xml of 1.2.0; its path. PATH: the
+    .slx to write, when the recording was opened from one with another name (else its own, see target)."""
     audio = audio.resolve()
-    path = target(audio, folder)
+    # Un .slx abierto con otro nombre se reescribe a sí mismo: no se hace una copia con el nombre del audio
+    path = path if path is not None else target(audio, folder)
     root = ET.Element("py-slowdown", version=__version__, format=FORMAT)
     try:
         stat = audio.stat()

@@ -11,6 +11,16 @@ AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
   extensión de Firefox, la página de manual, el instalador de Windows, los
   README, el registro de cambios y los comentarios).
 
+- Un `.slx` cuya grabación no está donde dice ni a su lado ya no solo
+  falla: el programa dice dónde estaba la grabación y ofrece Buscar la
+  grabación…, que abre la elegida con los ajustes del `.slx`, y el `.slx`
+  la nombra desde entonces. De un archivo que no es un `.slx` de
+  py-slowdown, se dice que no lo es.
+- Un `.slx` abierto con otro nombre que su grabación (`notas.slx` para
+  `canción.mp3`) es el que se escribe cuando algo cambia, entonces y cuando
+  se vuelva a abrir la grabación: ya no se hace a su lado una copia con el
+  nombre de la grabación (`canción.slx`, `canción.mp3.slx`).
+
 ## 2.4.2 — 2026-12-17
 
 - La AppImage, el `.run` y el `.deb` abren la ventana en sistemas sin las

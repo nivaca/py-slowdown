@@ -1191,7 +1191,14 @@ como se dejó: la de la ruta que nombra o, si se movieron juntos, la de su
 nombre que está a su lado. Si están las dos, y son dos archivos distintos
 (un \texttt{.slx} copiado con una copia de su grabación, mientras la
 primera sigue donde estaba), el programa pregunta cuál abrir: la que está
-junto al \texttt{.slx} o la de la ruta que nombra. Los instaladores hacen de py-slowdown el
+junto al \texttt{.slx} o la de la ruta que nombra. Si la grabación no
+está en ninguno de los dos lugares (se movió a otra parte o se le cambió el
+nombre), el programa dice dónde estaba y ofrece \menu{Buscar la
+grabación\ldots}, que la abre desde donde está ahora; el \texttt{.slx}
+la nombra desde entonces. Un \texttt{.slx} puede tener otro nombre que su
+grabación (\texttt{notas.slx} para \texttt{canción.mp3}): una vez
+abierto, es en él donde escribe el programa, entonces y cuando se vuelva a
+abrir la grabación, y no se hace un \texttt{canción.slx} a su lado. Los instaladores hacen de py-slowdown el
 programa de los archivos \texttt{.slx}, en Linux, Windows y macOS; en
 Windows, solo si ningún otro programa los tenía ya (los modelos de Simulink
 también terminan en \texttt{.slx}).

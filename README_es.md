@@ -125,7 +125,10 @@ Lo que hace
   enseguida. Todo eso se escribe además en un archivo con el nombre de la
   grabación y la extensión `.slx` (`canción.slx` para `canción.mp3`), junto
   a ella o en una carpeta elegida, de modo que viaja con la grabación;
-  abrir el `.slx` abre la grabación. Archivo > Guardar el .slx (Ctrl+S)
+  abrir el `.slx` abre la grabación (si no está donde dice el `.slx`, el
+  programa lo avisa y deja buscarla), y un `.slx` con otro nombre, una vez
+  abierto, es el que se escribe, sin hacer una copia. Archivo > Guardar el
+  .slx (Ctrl+S)
   lo escribe enseguida. Archivo > Abrir abre también un archivo
   de Transcribe! (`.xsc`): su grabación llega con sus marcadores (las secciones, los compases con nombre, el
   primer pulso y el tempo), sus bucles, su selección, su velocidad y su

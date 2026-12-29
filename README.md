@@ -121,7 +121,10 @@ What it does
   at once. All that is also written in a file with the recording's name and
   the extension `.slx` (`song.slx` for `song.mp3`), beside it or in a
   folder chosen, so that it travels with the recording; opening the `.slx`
-  opens the recording. File > Save the .slx (Ctrl+S) writes it at once.
+  opens the recording (if it is not where the `.slx` says, the program
+  says so and lets you find it), and a `.slx` of another name, once
+  opened, is the one written, with no copy made. File > Save the .slx
+  (Ctrl+S) writes it at once.
   File > Open also opens a file of Transcribe! (`.xsc`): its recording comes with its markers
   (the sections, the measures with a name, the first beat and the tempo),
   its loops, its selection, its speed and its tuning, kept from then on in

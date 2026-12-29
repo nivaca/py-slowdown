@@ -11,6 +11,16 @@ Debian package, the RPM, the wheel and the source, are on
   man page, the Windows installer, the READMEs, the changelog and the
   comments).
 
+- A `.slx` whose recording is neither where it says nor beside it no
+  longer only fails: the program says where the recording was and offers
+  Find the recording…, which opens the one chosen with the settings of the
+  `.slx`, and the `.slx` then names it. A file that is not a `.slx` of
+  py-slowdown is said to be so.
+- A `.slx` opened with another name than its recording (`notes.slx` for
+  `song.mp3`) is the one written when something changes, then and when the
+  recording is opened again later: no copy named after the recording
+  (`song.slx`, `song.mp3.slx`) is made beside it any more.
+
 ## 2.4.2 — 2026-12-17
 
 - The AppImage, the `.run` and the `.deb` open the window on systems

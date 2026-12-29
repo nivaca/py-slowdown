@@ -1791,4 +1791,20 @@
     <en>A preset named “{name}” exists already. Replace it?</en>
     <tr>Ya hay un ajuste llamado “{name}”. ¿Reemplazarlo?</tr>
   </text>
+  <text>
+    <en>It was at {path}. Find it?</en>
+    <tr>Estaba en {path}. ¿Buscarla?</tr>
+  </text>
+  <text>
+    <en>&amp;Find the recording…</en>
+    <tr>&amp;Buscar la grabación…</tr>
+  </text>
+  <text>
+    <en>Find the recording of {name}</en>
+    <tr>Buscar la grabación de {name}</tr>
+  </text>
+  <text>
+    <en>{name} is not a settings file of py-slowdown.</en>
+    <tr>{name} no es un archivo de ajustes de py-slowdown.</tr>
+  </text>
 </interface>
