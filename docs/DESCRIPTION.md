@@ -9,7 +9,7 @@ again at a speed one can follow. It is an app for music, not for
 transcribing speech. It follows the shape of his other desktop
 programs, such as py-pdftools (a Qt window, an interface in English and
 Spanish, settings kept between sessions). Here I explain how it was made,
-in forty-one stages.
+in forty-two stages.
 
 py-slowdown is free software, under the GNU General Public License,
 version 3 or later. The stretching is done by the Rubber Band Library, by
@@ -1280,10 +1280,34 @@ and the `.deb` are made from the AppImage, so the hook finds the folder
 next to itself, and all three are fixed at once. In a container like the
 test's, the window now opens.
 
+42. A `.slx` and its recording, found again
+-------------------------------------------
+
+Two things went wrong with a `.slx` opened by itself. When its recording
+was neither at the path it names nor beside it, the program said only that
+it could not find it, and there was nothing more to do but look for the
+file by hand and open it, without its settings. Now it says where the
+recording was and offers to find it: the dialog starts beside the `.slx`,
+with the old name, and the file chosen opens with what the `.slx` kept,
+which names it from then on.
+
+The other was worse, because it made files. A `.slx` may have another name
+than its recording, `notes.slx` for `song.mp3`, but the program wrote each
+change to the `.slx` it would give the recording by its name, so a
+`song.slx` appeared beside the one opened (or `song.mp3.slx`, if
+`song.slx` was another file's), and the two then went apart. The window
+now keeps the `.slx` it came from and writes there. It also remembers it in
+the settings, so that the recording opened again later from the list of
+recent files, without the `.slx`, still reads and writes `notes.slx`, as
+long as that file is there and still names it. Two tests open such a
+`.slx`, change it and reopen the recording, and find a recording that was
+moved and renamed; an older one, where a copied `.slx` is opened with a
+recording of its own beside it, now checks that no copy is made.
+
 Testing
 -------
 
-The program has 402 tests (`tests/`), which `tools/test.py` runs at once,
+The program has 404 tests (`tests/`), which `tools/test.py` runs at once,
 each file in a process of its own, in a few seconds; the `%check` of the
 RPM runs them the same way, with Fedora's Python, on the installed package. They read the five
 main kinds of files (WAV, FLAC, MP3, AAC and Opus), made by the tests
@@ -1331,4 +1355,4 @@ the installer installed the program in a temporary home and removed it,
 and was compared there with the one in bash it replaced (stage 37).
 The bridge was run as Firefox runs it, with a link, against a window
 open (which took it) and with none (a new one started and opened it).
-The program has 113 text files and about 32,600 lines (21,400 of them in Python).
+The program has 114 text files and about 33,200 lines (21,800 of them in Python).
