@@ -19,6 +19,8 @@ Debian package, the RPM, the wheel and the source, are on
   `song.mp3`) is the one written when something changes, then and when the
   recording is opened again later: no copy named after the recording
   (`song.slx`, `song.mp3.slx`) is made beside it any more.
+- The package builds with uv_build 0.14 too (`uv_build>=0.10,<0.15` in
+  `pyproject.toml`), which Fedora now ships.
 
 ## 2.4.2 — 2026-12-17
 

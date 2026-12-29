@@ -19,6 +19,8 @@ AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
   `canción.mp3`) es el que se escribe cuando algo cambia, entonces y cuando
   se vuelva a abrir la grabación: ya no se hace a su lado una copia con el
   nombre de la grabación (`canción.slx`, `canción.mp3.slx`).
+- El paquete se construye también con uv_build 0.14 (`uv_build>=0.10,<0.15`
+  en `pyproject.toml`), el que trae ahora Fedora.
 
 ## 2.4.2 — 2026-12-17
 
