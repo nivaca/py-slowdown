@@ -116,15 +116,15 @@ used.
 -------------
 
 The window has the waveform on top, with a time ruler, the part already
-played in another color, the position as a red line and the bookmarks with
+played in another colour, the position as a red line and the bookmarks with
 their labels; under it, the controls (to the start, back, play or pause,
 stop, forward, to the end), the time, the speed (a slider and a number box,
 from 0.25× to 3×, and a button for 1×) and the volume; on the right, the
 panel of bookmarks, where a label is edited in place and a double click on
 the time goes there. The waveform is scaled to the loudest point of the
-file, because a quiet recording looked almost flat.
-All the actions have keyboard shortcuts, and the back and forward buttons
-keep jumping while they are held down.
+file, because a quiet recording looked almost flat. All the actions have
+keyboard shortcuts, and the back and forward buttons keep jumping while they
+are held down.
 
 The bookmarks and the point where each file was left are kept in a JSON
 file in the user's data folder, by the full path of the audio file, which
@@ -136,18 +136,18 @@ follows the system's unless one is chosen in Settings.
 --------------------------------
 
 When the first version was done, a question was left about its licence.
-pylibrb declares "GPLv2" and ships the bare text of version 2, with no
-"or later" anywhere, not even in its source files. If it is GPL 2 only, it
-cannot be combined with a program under GPL 3 or later, and not with
-PySide6 either (LGPL 3, or as Fedora packages it, LGPL 3 or GPL 3). The
-Rubber Band Library itself has no such problem: its headers say "version 2
-of the License, or (at your option) any later version". So I kept the
-licence of all my programs, GPL 3 or later, and replaced pylibrb by a small
-binding of my own (`rubberband.py`), with ctypes, to the C interface of
-Rubber Band, which has all that the engine uses. It loads the library of
-the system (rubberband-libs in Fedora, librubberband3, or librubberband2, in Debian and Ubuntu,
-rubberband in Homebrew), or a copy inside the package. The tests passed as
-they were, with the new binding.
+pylibrb declares "GPLv2" and ships the bare text of version 2, with no "or
+later" anywhere, not even in its source files. If it is GPL 2 only, it
+cannot be combined with a program under GPL 3 or later, and not with PySide6
+either (LGPL 3, or as Fedora packages it, LGPL 3 or GPL 3). The Rubber Band
+Library itself has no such problem: its headers say "version 2 of the
+License, or (at your option) any later version". So I kept the licence of
+all my programs, GPL 3 or later, and replaced pylibrb by a small binding of
+my own (`rubberband.py`), with ctypes, to the C interface of Rubber Band,
+which has all that the engine uses. It loads the library of the system
+(rubberband-libs in Fedora, librubberband3, or librubberband2, in Debian and
+Ubuntu, rubberband in Homebrew), or a copy inside the package. The tests
+passed as they were, with the new binding.
 
 The release tooling is the same as py-pdftools': a signed RPM (also built
 on Copr), an AppImage, a Debian package made from it, the wheel, the
@@ -348,15 +348,16 @@ The count-in did not work for me: I heard no clicks. Recorded in the
 callback, with the real window and sound card, the four clicks were there,
 at the tempo set, before the music. So the sound was followed further, into
 a silent virtual output of PipeWire made for the test, with the program
-playing into it: there too the clicks arrived whole. So they were lost
-after PipeWire; and the output was a pair of Bluetooth earphones, which,
-like many, may mute themselves while they receive silence and take a
-moment to wake, so that a click of 35 milliseconds after silence would not
-wake them, and the music, which goes on, would. The count now begins with a very faint hiss (about −58 dB), four
-tenths of a second before the first click, and keeps it, fainter, between
-the clicks, so that the output is never exact silence while it counts; the
-clicks are fuller, a tone and its octave for 60 milliseconds. Through the
-virtual output, the hiss and the clicks arrive as they should.
+playing into it: there too the clicks arrived whole. So they were lost after
+PipeWire; and the output was a pair of Bluetooth earphones, which, like
+many, may mute themselves while they receive silence and take a moment to
+wake, so that a click of 35 milliseconds after silence would not wake them,
+and the music, which goes on, would. The count now begins with a very faint
+hiss (about −58 dB), four tenths of a second before the first click, and
+keeps it, fainter, between the clicks, so that the output is never exact
+silence while it counts; the clicks are fuller, a tone and its octave for 60
+milliseconds. Through the virtual output, the hiss and the clicks arrive as
+they should.
 
 12. Tapping the tempo
 --------------------
@@ -602,24 +603,22 @@ is on but greyed out.
 A file called `song.xml` says nothing of what it is, and a file manager
 offers to open it with an editor of text. So the settings files took an
 extension of their own, `.slx` (`song.slx`), still XML inside, and the
-program became their program: opening one opens its recording, found by
-the path it names or, if the two were moved together, beside it. On Linux
-this is a type of shared-mime-info, `application/x-py-slowdown`, recognised
-by the extension and by the root element of the XML, which the desktop
-file, the RPM, the Debian package, the installer of the AppImage and
-`install.sh` all install; on macOS the application declares the type in
-its `Info.plist`; on Windows the installer writes it in the registry.
-There I found that Simulink, of MATLAB, uses `.slx` for its models, so
-on Windows py-slowdown becomes the program of `.slx` only where no other
-program had it, and the uninstaller gives it back only if it is still
-py-slowdown's. The `song.xml` files of 1.2.0 are read as before, and each
-one is removed when the `.slx` that replaces it has been written, but only
-if it names that same recording. Since the `.slx` was written only when
-a file was closed, each change to the bookmarks or the loops now writes it
-at once, as it writes `bookmarks.json`, and File > Save the .slx (Ctrl+S)
-writes it at any moment,
-and also when the settings say Not saved, beside the recording, because it
-was asked for.
+program became their program: opening one opens its recording, found by the
+path it names or, if the two were moved together, beside it. On Linux this
+is a type of shared-mime-info, `application/x-py-slowdown`, recognised by
+the extension and by the root element of the XML, which the desktop file,
+the RPM, the Debian package, the installer of the AppImage and `install.sh`
+all install; on macOS the application declares the type in its `Info.plist`;
+on Windows the installer writes it in the registry. There I found that
+Simulink, of MATLAB, uses `.slx` for its models, so on Windows py-slowdown
+becomes the program of `.slx` only where no other program had it, and the
+uninstaller gives it back only if it is still py-slowdown's. The `song.xml`
+files of 1.2.0 are read as before, and each one is removed when the `.slx`
+that replaces it has been written, but only if it names that same recording.
+Since the `.slx` was written only when a file was closed, each change to the
+bookmarks or the loops now writes it at once, as it writes `bookmarks.json`,
+and File > Save the .slx (Ctrl+S) writes it at any moment, and also when the
+settings say Not saved, beside the recording, because it was asked for.
 
 The first beat of the count-in was the other problem. It was kept as an
 offset from the position, so that moving the position moved it too: after
@@ -641,21 +640,21 @@ dialog is not needed, so the dialog greys it out.
 22. Back to where it started
 ----------------------------
 
-Space paused and left the position where the music stopped, as every
-player does. But a musician who pauses usually wants to hear the same
-passage again, and had to find its start each time. So a pause now takes
-the position back to where playing started, and Space plays the passage
-again from there. The place to go back to is taken when playing starts,
-and again when the position is moved while it plays, since a click on the
-waveform during the music means "from here"; with a selection repeated it
-is kept inside the selection, and at the end of the file the position goes
-back too. The old way stays, as Playback > Continue from the pause
-(Shift+Space), which goes on from the last pause but keeps the first place
-to go back to. The place of the last pause could not be seen, so while the music does not play
-the waveform marks it with a red dotted line and a pause sign at its foot,
-apart from the position, a solid line. In Spanish, every letter of the natural names for it was
-already taken in that menu, so it has no letter of Alt there, only its
-key.
+Space paused and left the position where the music stopped, as every player
+does. But a musician who pauses usually wants to hear the same passage
+again, and had to find its start each time. So a pause now takes the
+position back to where playing started, and Space plays the passage again
+from there. The place to go back to is taken when playing starts, and again
+when the position is moved while it plays, since a click on the waveform
+during the music means "from here"; with a selection repeated it is kept
+inside the selection, and at the end of the file the position goes back too.
+The old way stays, as Playback > Continue from the pause (Shift+Space),
+which goes on from the last pause but keeps the first place to go back to.
+The place of the last pause could not be seen, so while the music does not
+play the waveform marks it with a red dotted line and a pause sign at its
+foot, apart from the position, a solid line. In Spanish, every letter of the
+natural names for it was already taken in that menu, so it has no letter of
+Alt there, only its key.
 
 The volume, which until then could only lower the sound, now goes up to
 150%, for recordings made quietly. Above the recording's level a sample
@@ -672,21 +671,22 @@ with a box beside it; then, at the user's wish, without the boxes, and at
 last two knobs, as on a mixer, with their values written next to them, 0 at
 the top, one step for each notch of the mouse wheel (Qt's dials move three)
 and a double click back to 0: semitones, from −12 to +12, and cents,
-hundredths of a semitone, from −50 to +50, which add up. The engine already kept the pitch to the
-hundredth, so only the window changed. The care was in showing a pitch as
-the two numbers: 2.5 semitones is both 2 and +50 and 3 and −50, and a
-naive rounding made the semitone control jump while the cents moved. So the
-two keep what they say while it is still true, a semitone up or down keeps
-the cents of a tuning, and only a pitch from elsewhere (a file, the reset)
-is shown with the nearest semitone. To make room, the volume went to the
-first row. The values, first beside the knobs, ended inside them: Qt's dial
-draws its pointer as a dot well inside the knob, where it covered the
-text, so the knobs are drawn by the program, as on an amplifier, with a
-short pointer at the edge of the face and the value in the middle, at the
-same angles as Qt's dial so that the pointer follows the mouse. The
-button of the original pitch became ø. The two knobs were then put closer together, each against its
-value, and the button Formants went: keeping the formants is chosen
-seldom, and Playback > Keep the formants is enough for it.
+hundredths of a semitone, from −50 to +50, which add up. The engine already
+kept the pitch to the hundredth, so only the window changed. The care was in
+showing a pitch as the two numbers: 2.5 semitones is both 2 and +50 and 3
+and −50, and a naive rounding made the semitone control jump while the cents
+moved. So the two keep what they say while it is still true, a semitone up
+or down keeps the cents of a tuning, and only a pitch from elsewhere (a
+file, the reset) is shown with the nearest semitone. To make room, the
+volume went to the first row. The values, first beside the knobs, ended
+inside them: Qt's dial draws its pointer as a dot well inside the knob,
+where it covered the text, so the knobs are drawn by the program, as on an
+amplifier, with a short pointer at the edge of the face and the value in the
+middle, at the same angles as Qt's dial so that the pointer follows the
+mouse. The button of the original pitch became ø. The two knobs were then
+put closer together, each against its value, and the button Formants went:
+keeping the formants is chosen seldom, and Playback > Keep the formants is
+enough for it.
 
 One more thing showed up in use: a file with nothing kept opened with the
 speed and the pitch of the file before, since the window only changed what
@@ -722,11 +722,12 @@ Ctrl+F4 here. And the count-in and the volume became part of what each
 file starts from: a new file opens with the count-in off and the volume
 at 100%, and the volume is kept with each file, in its `.slx` too.
 
-Version 1.3.0 had a small fault, found at once on my own desktop: the ticks of the knobs did not show. They were drawn in the
-theme's Mid colour, which in my dark KDE theme is that of the background,
-while the screenshots of the tests use a light palette. They are drawn
-now in the text colour, partly transparent, and a test draws a knob with
-such a dark palette and checks the tick at the top. That was 1.3.1.
+Version 1.3.0 had a small fault, found at once on my own desktop: the ticks
+of the knobs did not show. They were drawn in the theme's Mid colour, which
+in my dark KDE theme is that of the background, while the screenshots of the
+tests use a light palette. They are drawn now in the text colour, partly
+transparent, and a test draws a knob with such a dark palette and checks the
+tick at the top. That was 1.3.1.
 
 23. Knobs for the speed and the volume, and the arrow of Save
 -------------------------------------------------------------
@@ -967,18 +968,18 @@ Notes > Tuning sets A4, from 415 to 446 Hz, for both.
 -----------------------------------------
 
 Version 2.0.0 brings into py-slowdown the pitch analysis of py-tuner, a
-tuner I made in the same weeks (https://github.com/nivaca/py-tuner). A
-tuner must say how far a string is from its note, to the tenth of a cent,
-and py-tuner's detector does it in two steps: a coarse period by McLeod's
-method (the normalized square difference function, computed with the
-FFT), with the octave and the twelfth checked against the harmonics, as
-Strobie and Entropy Piano Tuner do; then each harmonic is located exactly,
-at the true maximum of the Fourier transform of the windowed frame, and
-the fundamental comes from a weighted fit to the model of a real string,
-with its inharmonicity. Since both programs are mine and under the same
-licence, I copied that module, `pitch.py`, whole, with its tests, rather
-than making py-slowdown depend on py-tuner, which would have brought its
-sound input into every package.
+tuner I made in the same weeks (https://github.com/nivaca/py-tuner). A tuner
+must say how far a string is from its note, to the tenth of a cent, and
+py-tuner's detector does it in two steps: a coarse period by McLeod's method
+(the normalised square difference function, computed with the FFT), with the
+octave and the twelfth checked against the harmonics, as Strobie and Entropy
+Piano Tuner do; then each harmonic is located exactly, at the true maximum
+of the Fourier transform of the windowed frame, and the fundamental comes
+from a weighted fit to the model of a real string, with its inharmonicity.
+Since both programs are mine and under the same licence, I copied that
+module, `pitch.py`, whole, with its tests, rather than making py-slowdown
+depend on py-tuner, which would have brought its sound input into every
+package.
 
 Three things were made with it. Find the note keeps its method, which
 works on chords and mixes, but the frequency it finds is then measured
@@ -1024,24 +1025,23 @@ again with the larger letters.  In 2.1.1 the speedometer of the speeds
 was drawn again, with ticks on its arc and a heavier needle, and the
 Android version took it for its button Speeds, which had been a word.
 
-In December 2026 I stopped making the installers for Windows and macOS
-with every release. Each run took half an hour or so, GitHub often had no
-Mac free and the release waited for one, and most releases changed little
-for those two systems. The tag no longer starts `installers.yml`. At first
-I kept `tools/release.py --installers`, to make them only for the versions
-where I wanted them; the same day I decided not to publish them at all,
-and took that option out of `release.py`, with the job of the workflow that
-added them to a release.
-Whoever needs one makes it from the source, on that system, with
-`tools/bundle-installer.py`: on Windows it needs Inno Setup, on macOS the
-command line tools of Xcode, and on both uv. The README and the manuals
-tell how. It is written in `build/installers/`, no longer in `dist/`,
-which keeps only the RPM, the source package and the ZIP. Such an
-installer carries no signature of mine. The steps for
-SignPath, which I had prepared for the Windows one but never set up, went
-out of the workflow too, with their configuration. I still run `installers.yml` by hand on a branch, to see that the
-installers build, install and run on the two systems; what it makes stays
-in the artifacts of the run.
+In December 2026 I stopped making the installers for Windows and macOS with
+every release. Each run took half an hour or so, GitHub often had no Mac
+free and the release waited for one, and most releases changed little for
+those two systems. The tag no longer starts `installers.yml`. At first I
+kept `tools/release.py --installers`, to make them only for the versions
+where I wanted them; the same day I decided not to publish them at all, and
+took that option out of `release.py`, with the job of the workflow that
+added them to a release. Whoever needs one makes it from the source, on that
+system, with `tools/bundle-installer.py`: on Windows it needs Inno Setup, on
+macOS the command line tools of Xcode, and on both uv. The README and the
+manuals tell how. It is written in `build/installers/`, no longer in
+`dist/`, which keeps only the RPM, the source package and the ZIP. Such an
+installer carries no signature of mine. The steps for SignPath, which I had
+prepared for the Windows one but never set up, went out of the workflow too,
+with their configuration. I still run `installers.yml` by hand on a branch,
+to see that the installers build, install and run on the two systems; what
+it makes stays in the artifacts of the run.
 
 34. “Línea de comandos”
 -----------------------
@@ -1097,30 +1097,29 @@ progress, an error of YouTube, a download stopped halfway, and the window
 opening the link from the dialog, from the clipboard and from a drop.
 
 I have a YouTube Premium account, and the next question was whether the
-program could use it. It cannot sign in by itself: yt-dlp no longer takes
-a user and a password for YouTube, and I did not want my Google password
-to pass through it anyway. What yt-dlp can do is read the cookies of a
-browser where one is signed in, so the dialog got *Sign in as in*, with
-two browsers, Firefox and Google Chrome (yt-dlp knows more, but I
-wanted only these), and
-None, remembered for the next time. The first try with Firefox gave only
-images: with an account YouTube asks for a challenge in JavaScript to be
-solved, and yt-dlp, by default, looks only for Deno, which I did not
+program could use it. It cannot sign in by itself: yt-dlp no longer takes a
+user and a password for YouTube, and I did not want my Google password to
+pass through it anyway. What yt-dlp can do is read the cookies of a browser
+where one is signed in, so the dialog got *Sign in as in*, with two
+browsers, Firefox and Google Chrome (yt-dlp knows more, but I wanted only
+these), and None, remembered for the next time. The first try with Firefox
+gave only images: with an account YouTube asks for a challenge in JavaScript
+to be solved, and yt-dlp, by default, looks only for Deno, which I did not
 have. Node.js was there, so the program passes it to yt-dlp
-(`--js-runtimes`) when there is no Deno, if the yt-dlp is new enough to
-know that option. Then the formats changed: on the official track of
-"Giant Steps", without the account the best audio is Opus at 158 kbps;
-with it, AAC at 258 kbps and Opus at 301 kbps, and `bestaudio` takes the
-latter. The status bar says which audio came, so the difference can be
-seen. When the cookies cannot be read, or the challenge is not solved,
-the message says what to do. Both choices, the folder and the browser,
-are also in Settings > YouTube, where one looks for them first. Later I
-wanted to choose where the cookies are, too: a browser may keep them out
-of the usual place, or have several profiles, and yt-dlp takes the one
-used last. So *Cookies in* points it to a folder, a profile or the folder
-of the profiles (yt-dlp accepts both, after `firefox:` or `chrome:`), kept
-for each browser; a folder without `cookies.sqlite` (Firefox) or
-`Cookies` (Chrome) a few levels down is refused before anything is tried.
+(`--js-runtimes`) when there is no Deno, if the yt-dlp is new enough to know
+that option. Then the formats changed: on the official track of "Giant
+Steps", without the account the best audio is Opus at 158 kbps; with it, AAC
+at 258 kbps and Opus at 301 kbps, and `bestaudio` takes the latter. The
+status bar says which audio came, so the difference can be seen. When the
+cookies cannot be read, or the challenge is not solved, the message says
+what to do. Both choices, the folder and the browser, are also in Settings >
+YouTube, where one looks for them first. Later I wanted to choose where the
+cookies are, too: a browser may keep them out of the usual place, or have
+several profiles, and yt-dlp takes the one used last. So *Cookies in* points
+it to a folder, a profile or the folder of the profiles (yt-dlp accepts
+both, after `firefox:` or `chrome:`), kept for each browser; a folder
+without `cookies.sqlite` (Firefox) or `Cookies` (Chrome) a few levels down
+is refused before anything is tried.
 
 By then Settings > YouTube had become a submenu of nine entries in three
 groups (the folder, three accounts, a folder of cookies for each browser
@@ -1137,30 +1136,29 @@ window. Nothing was lost; every setting is now in one place.
 36. A Firefox extension
 -----------------------
 
-The links I open come almost all from Firefox, and copying each one to
-paste it in the window was one step too many. py-pdftools, another
-program of mine, already had a Firefox extension that gives it the PDFs
-of the browser, and I followed the same scheme here, taking its code
-where it fitted. The extension, "Open in py-slowdown" (`firefox/`), adds
-an item to the menu of the links to YouTube videos, on youtube.com,
-youtu.be and music.youtube.com, and a button for the video shown in the
-tab; its texts are in English and in Spanish, by the language of Firefox.
-My first try with it was in YouTube Music, and there it showed nothing:
-the songs there have a menu of their own, which takes the right click
-from Firefox, and the page of the song playing has no link to it. So the
-same item is also on the page of a video, outside its links, for the
-video of the page; Firefox chooses where each item goes by the address
-(of the link, or of the page), so the extension needs no permission to
-read the pages, and Shift+right click brings Firefox's menu where the
-site shows its own.
-An extension cannot start a program by itself: Firefox gives the link,
-by native messaging, to a small program, the bridge (`bridge.py`), named
-in a manifest that the RPM and the Debian package install for every user,
-and that `py-slowdown firefox-bridge install` writes for one user with
-the AppImage, pip or the source. The bridge accepts only the link of a
-YouTube video, reads the video from it as Ctrl+V does, and starts
-py-slowdown with a link made again from that id alone, so that nothing
-else of what comes from the browser reaches the command line.
+The links I open come almost all from Firefox, and copying each one to paste
+it in the window was one step too many. py-pdftools, another program of
+mine, already had a Firefox extension that gives it the PDFs of the browser,
+and I followed the same scheme here, taking its code where it fitted. The
+extension, "Open in py-slowdown" (`firefox/`), adds an item to the menu of
+the links to YouTube videos, on youtube.com, youtu.be and music.youtube.com,
+and a button for the video shown in the tab; its texts are in English and in
+Spanish, by the language of Firefox. My first try with it was in YouTube
+Music, and there it showed nothing: the songs there have a menu of their
+own, which takes the right click from Firefox, and the page of the song
+playing has no link to it. So the same item is also on the page of a video,
+outside its links, for the video of the page; Firefox chooses where each
+item goes by the address (of the link, or of the page), so the extension
+needs no permission to read the pages, and Shift+right click brings
+Firefox's menu where the site shows its own. An extension cannot start a
+program by itself: Firefox gives the link, by native messaging, to a small
+program, the bridge (`bridge.py`), named in a manifest that the RPM and the
+Debian package install for every user, and that
+`py-slowdown firefox-bridge install` writes for one user with the AppImage,
+pip or the source. The bridge accepts only the link of a YouTube video,
+reads the video from it as Ctrl+V does, and starts py-slowdown with a link
+made again from that id alone, so that nothing else of what comes from the
+browser reaches the command line.
 
 That meant that `py-slowdown LINK` had to work, which until then I had
 kept out of the command line. And a second window for each link would
@@ -1263,22 +1261,22 @@ program, a change of the extension and a new version of it.
 41. The X11 libraries of Qt
 ---------------------------
 
-In December 2026 I sent py-words, another program of mine, to the catalog
+In December 2026 I sent py-words, another program of mine, to the catalogue
 of AppImages, whose test runs each AppImage on the oldest Ubuntu still
 supported. There it ended at once with "no Qt platform plugin could be
 initialized", and the AppImage of py-slowdown did the same: since 6.5, the
 plugin of Qt for X11 needs `libxcb-cursor` and seven other small libraries
-that many systems do not install, and the AppImage counted on the system
-for them. Fedora has them all, so I never saw it. In 2.4.2 the AppImage
-carries them, from Debian 10 (built for glibc 2.28, like Rubber Band and
-PortAudio in stage 5), pinned by their SHA-256 sums and with their copyright notices,
+that many systems do not install, and the AppImage counted on the system for
+them. Fedora has them all, so I never saw it. In 2.4.2 the AppImage carries
+them, from Debian 10 (built for glibc 2.28, like Rubber Band and PortAudio
+in stage 5), pinned by their SHA-256 sums and with their copyright notices,
 and `packaging/appimage/x11_libs.py`, at the end of the `sitecustomize.py`
 of its Python, loads each one only when the system lacks it, before Qt
 starts. `libxkbcommon-x11` works only with the `libxkbcommon` of its own
-version, so the two come together, or both from the system. The `.run`
-and the `.deb` are made from the AppImage, so the hook finds the folder
-next to itself, and all three are fixed at once. In a container like the
-test's, the window now opens.
+version, so the two come together, or both from the system. The `.run` and
+the `.deb` are made from the AppImage, so the hook finds the folder next to
+itself, and all three are fixed at once. In a container like the test's, the
+window now opens.
 
 42. A `.slx` and its recording, found again
 -------------------------------------------
@@ -1308,51 +1306,62 @@ Testing
 -------
 
 The program has 404 tests (`tests/`), which `tools/test.py` runs at once,
-each file in a process of its own, in a few seconds; the `%check` of the
-RPM runs them the same way, with Fedora's Python, on the installed package. They read the five
-main kinds of files (WAV, FLAC, MP3, AAC and Opus), made by the tests
-themselves, with PyAV and with the ffmpeg program, and check that the
-decoded samples are the written ones, also when a file is longer than it
+each file in a process of its own, in a few seconds; the `%check` of the RPM
+runs them the same way, with Fedora's Python, on the installed package. They
+read the five main kinds of files (WAV, FLAC, MP3, AAC and Opus), made by
+the tests themselves, with PyAV and with the ffmpeg program, and check that
+the decoded samples are the written ones, also when a file is longer than it
 announces or is cut halfway. They check that at 1× the output is the file
 itself, sample for sample; that at six speeds the output has the right
 length, keeps the pitch (a tone of 220 Hz stays at 220 Hz) and keeps each
 click at its place; that a seek while playing makes no click; and the
-binding to Rubber Band, also when the library is missing; and the
-repeating of a selection, at normal speed and stretching, the count-in,
-and the pitch, by the frequency of a tone. They check the reading in
-parts, identical to the straight one with each codec and both readers, and
-its going back to the straight reading when a part does not agree; the
-filters of Hear against a convolution, and that a change makes no click;
-the formants, by the resonance of a vowel; the equalizer, by the gain of
-each band and by a convolution; each quality, by its engine,
-its length, its pitch and its clicks; the export, its lengths, the
-places of its clicks and its formats; and the loops, the settings kept for
-each file, the `.slx` file of each recording (moved with it, two of the
-same name, a folder chosen, a folder that cannot be written, the `.xml`
-files of 1.2.0, opening it), the first beat and its grid, the keyboard
-shortcuts and the waveform kept for the next time; and the window's
-details: the menus and the keys of the knobs, the detents of the speed, the
-loops on the waveform, the clock, the panel Sound, the compact mode, the
-start screen, the zoom to the selection, and selecting by dragging; and the notes found in tones, chords and noise, and the reference tone, which must not click; py-tuner's own tests of the pitch detector (strings of known frequency, with noise, a weak or missing fundamental, inharmonicity), and a melody tracked note by note, within a fifth of a cent, the splitting into notes, and the pitch tracked in the window, kept in the `.slx` and opened again; the links of YouTube recognized, and the downloading with a fake yt-dlp (its progress, its errors, a download stopped), from the dialog, the clipboard and a drop, with a browser's account and without it; the bridge with Firefox, its messages and its manifest, the extension against the program, and a link given to the window already open. The player is
-tested with a sound card that the tests drive themselves, and the window
-offscreen: opening a file, the controls, a pause that goes back, the volume above 100%, the clicks of the count-in, the speed, the pitch in semitones and cents, the bookmarks, the
-point where it was left, a file that is not audio, the window without
-Rubber Band, and the Spanish interface, whose file must have every text of
-the program and no other. Other tests check the packaging and the
-documentation: the versions
-agree, the licence, the desktop file, the type of the `.slx` files
-(through `update-mime-database`), the metainfo, the spec, the manual
-pages, the icons, the signing key and the signing of a release (with a key
-made for the test), and that the manuals have the version of the program,
-the same pictures in both languages, and their PDFs; and the installers:
-the `.run` installed and uninstalled, the Inno Setup script, and the names
-that the workflow makes and the release looks for. Besides, the player was run on the real sound card at
-seven speeds, with no buffer underrun, also through the PortAudio and the
-Rubber Band compiled for the AppImage; the AppImage was built and started
-with a file, the Debian package was built and its contents checked, the
-RPM was built (its tests need two Fedora packages not installed here), and
-the installer installed the program in a temporary home and removed it,
-and was compared there with the one in bash it replaced (stage 37).
-The bridge was run as Firefox runs it, with a link, against a window
-open (which took it) and with none (a new one started and opened it).
-The program has 114 text files and about 33,200 lines (21,800 of them in Python).
+binding to Rubber Band, also when the library is missing; and the repeating
+of a selection, at normal speed and stretching, the count-in, and the pitch,
+by the frequency of a tone. They check the reading in parts, identical to
+the straight one with each codec and both readers, and its going back to the
+straight reading when a part does not agree; the filters of Hear against a
+convolution, and that a change makes no click; the formants, by the
+resonance of a vowel; the equalizer, by the gain of each band and by a
+convolution; each quality, by its engine, its length, its pitch and its
+clicks; the export, its lengths, the places of its clicks and its formats;
+and the loops, the settings kept for each file, the `.slx` file of each
+recording (moved with it, two of the same name, a folder chosen, a folder
+that cannot be written, the `.xml` files of 1.2.0, opening it), the first
+beat and its grid, the keyboard shortcuts and the waveform kept for the next
+time; and the window's details: the menus and the keys of the knobs, the
+detents of the speed, the loops on the waveform, the clock, the panel Sound,
+the compact mode, the start screen, the zoom to the selection, and selecting
+by dragging; and the notes found in tones, chords and noise, and the
+reference tone, which must not click; py-tuner's own tests of the pitch
+detector (strings of known frequency, with noise, a weak or missing
+fundamental, inharmonicity), and a melody tracked note by note, within a
+fifth of a cent, the splitting into notes, and the pitch tracked in the
+window, kept in the `.slx` and opened again; the links of YouTube
+recognised, and the downloading with a fake yt-dlp (its progress, its
+errors, a download stopped), from the dialog, the clipboard and a drop, with
+a browser's account and without it; the bridge with Firefox, its messages
+and its manifest, the extension against the program, and a link given to the
+window already open. The player is tested with a sound card that the tests
+drive themselves, and the window offscreen: opening a file, the controls, a
+pause that goes back, the volume above 100%, the clicks of the count-in, the
+speed, the pitch in semitones and cents, the bookmarks, the point where it
+was left, a file that is not audio, the window without Rubber Band, and the
+Spanish interface, whose file must have every text of the program and no
+other. Other tests check the packaging and the documentation: the versions
+agree, the licence, the desktop file, the type of the `.slx` files (through
+`update-mime-database`), the metainfo, the spec, the manual pages, the
+icons, the signing key and the signing of a release (with a key made for the
+test), and that the manuals have the version of the program, the same
+pictures in both languages, and their PDFs; and the installers: the `.run`
+installed and uninstalled, the Inno Setup script, and the names that the
+workflow makes and the release looks for. Besides, the player was run on the
+real sound card at seven speeds, with no buffer underrun, also through the
+PortAudio and the Rubber Band compiled for the AppImage; the AppImage was
+built and started with a file, the Debian package was built and its contents
+checked, the RPM was built (its tests need two Fedora packages not installed
+here), and the installer installed the program in a temporary home and
+removed it, and was compared there with the one in bash it replaced (stage
+37). The bridge was run as Firefox runs it, with a link, against a window
+open (which took it) and with none (a new one started and opened it). The
+program has 114 text files and about 33,200 lines (21,800 of them in
+Python).

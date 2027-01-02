@@ -38,12 +38,11 @@ What it does
   never asks for a password. Downloading a great deal with an account may
   get it limited. The Open from YouTube dialog says in one line where and
   how it downloads, with a button to these settings.
-- From Firefox, with the extension "Open in py-slowdown": a right click on
-  a link to a YouTube video (also youtu.be and YouTube Music), or on the
-  page of a video, gives *Open in py-slowdown*, and its button opens the
-  video shown in the tab. The
-  window already open downloads it and opens it, or a new one does (see
-  [Opening from Firefox](#opening-from-firefox)).
+- From Firefox, with the extension "Open in py-slowdown": a right click on a
+  link to a YouTube video (also youtu.be and YouTube Music), or on the page
+  of a video, gives *Open in py-slowdown*, and its button opens the video
+  shown in the tab. The window already open downloads it and opens it, or a
+  new one does (see [Opening from Firefox](#opening-from-firefox)).
 - Shows the audio as a waveform, with a time ruler. A click moves the
   position there; Ctrl+wheel zooms around the pointer, the wheel scrolls.
   A long file can be played while it is still being read.
@@ -53,33 +52,35 @@ What it does
   to where playing started, so that Space plays the same passage again;
   Shift+Space continues from the pause instead (or Space itself, with
   Playback > Play from the last pause).
-- Speed from 0.25× to 3× (25% to 300%, on a knob), changed while it plays, with the pitch kept. The
-  stretching is done by the [Rubber Band Library](https://breakfastquay.com/rubberband/),
-  with its R3 ("finer") engine, its highest quality, called through a small
-  binding of py-slowdown's own. At 1× the file is
-  played as it is, sample for sample, without going through Rubber Band.
-  The button with a speedometer has a list of speeds of one's own (50%, 75%, 100%,
-  125%…). A lighter quality (half the processor) or the older R2 engine (crisp
-  attacks) can be chosen (Settings > Playback quality).
+- Speed from 0.25× to 3× (25% to 300%, on a knob), changed while it plays,
+  with the pitch kept. The stretching is done by the [Rubber Band
+  Library](https://breakfastquay.com/rubberband/), with its R3 ("finer")
+  engine, its highest quality, called through a small binding of
+  py-slowdown's own. At 1× the file is played as it is, sample for sample,
+  without going through Rubber Band. The button with a speedometer has a
+  list of speeds of one's own (50%, 75%, 100%, 125%…). A lighter quality
+  (half the processor) or the older R2 engine (crisp attacks) can be chosen
+  (Settings > Playback quality).
 - Bookmarks at the playing position (B), or anywhere with a right click on
   the waveform; each can have a label. They are listed in a side panel,
   drawn on the waveform, and can be exported as a text file. Ctrl+← and
   Ctrl+→ go to the previous and next bookmark.
 - Moves the pitch up or down, in semitones (from −12 to +12) and cents
   (hundredths of a semitone, from −50 to +50, to tune a recording to an
-  instrument), each with a knob, without changing the speed, also
-  while it plays; with Playback > Keep the formants, a voice or an instrument keeps its timbre.
+  instrument), each with a knob, without changing the speed, also while it
+  plays; with Playback > Keep the formants, a voice or an instrument keeps
+  its timbre.
 - A five-band equalizer, with knobs (the button with three faders, or Hear >
   Equalizer), presets for music, and presets of your own, saved, renamed
   and removed under Presets.
 - Hears one part of the mix (Hear): one channel, the two in one, the mix
   without its centre (where the voice and the solo usually are), only the
   bass, or everything but the bass.
-- Repeats a selection without end and without a gap (drag on the
-  waveform, or I and O, then L): the end of the passage runs into its
-  start through a short fade, at any speed; with nothing selected, the whole
-  file is repeated. Selections can be kept as
-  loops with a name (Shift+L), to repeat them again with a double click.
+- Repeats a selection without end and without a gap (drag on the waveform,
+  or I and O, then L): the end of the passage runs into its start through a
+  short fade, at any speed; with nothing selected, the whole file is
+  repeated. Selections can be kept as loops with a name (Shift+L), to repeat
+  them again with a double click.
 - Finds the note of a passage (Notes > Find the note, K): the main note of
   the selection, as C4 with the cents it is off (−12 ¢) and its frequency,
   written on the selection, with the other notes that stand out (those of
@@ -115,23 +116,23 @@ What it does
 - Exports the recording, or the selection, as it sounds (at the speed and
   pitch chosen, and as it is heard, if asked): WAV, FLAC, MP3 or Opus
   (File > Export the audio, Ctrl+E).
-- Remembers, for each file, its bookmarks, its loops, the point where it
-  was left and how it was played (speed, pitch, way of hearing, selection,
+- Remembers, for each file, its bookmarks, its loops, the point where it was
+  left and how it was played (speed, pitch, way of hearing, selection,
   count-in), and goes on from there the next time, with its whole waveform
   at once. All that is also written in a file with the recording's name and
-  the extension `.slx` (`song.slx` for `song.mp3`), beside it or in a
-  folder chosen, so that it travels with the recording; opening the `.slx`
-  opens the recording (if it is not where the `.slx` says, the program
-  says so and lets you find it), and a `.slx` of another name, once
-  opened, is the one written, with no copy made. File > Save the .slx
-  (Ctrl+S) writes it at once.
-  File > Open also opens a file of Transcribe! (`.xsc`): its recording comes with its markers
-  (the sections, the measures with a name, the first beat and the tempo),
-  its loops, its selection, its speed and its tuning, kept from then on in
-  its `.slx`. To convert many at once, `tools/xsc2slx.py` (in the source,
-  not installed with the program) converts every `.xsc` of a folder and its
-  subfolders to `.slx`. It can also reopen the last file when it starts
-  (Settings > Reopen the last file when starting).
+  the extension `.slx` (`song.slx` for `song.mp3`), beside it or in a folder
+  chosen, so that it travels with the recording; opening the `.slx` opens
+  the recording (if it is not where the `.slx` says, the program says so and
+  lets you find it), and a `.slx` of another name, once opened, is the one
+  written, with no copy made. File > Save the .slx (Ctrl+S) writes it at
+  once. File > Open also opens a file of Transcribe! (`.xsc`): its recording
+  comes with its markers (the sections, the measures with a name, the first
+  beat and the tempo), its loops, its selection, its speed and its tuning,
+  kept from then on in its `.slx`. To convert many at once,
+  `tools/xsc2slx.py` (in the source, not installed with the program)
+  converts every `.xsc` of a folder and its subfolders to `.slx`. It can
+  also reopen the last file when it starts (Settings > Reopen the last file
+  when starting).
 - The keyboard shortcuts can be changed (Settings > Keyboard shortcuts),
   also for a foot pedal that sends keys.
 - Interface in English and in Spanish (Settings > Language).
@@ -190,15 +191,16 @@ the source, on that system (see [Windows and macOS](#windows-and-macos)
 below). Each installer carries all the program needs (its own Python, Qt,
 FFmpeg and Rubber Band), so nothing else has to be installed.
 
-- **Linux**: an RPM for Fedora (also in Copr: `sudo dnf copr enable
-  nivaca/py-slowdown` and `sudo dnf install py-slowdown`), which uses
-  Fedora's Rubber Band, PortAudio and ffmpeg; a Debian package for Debian
-  12, Ubuntu 22.04 and later (also in the APT repository of my programs,
-  [github.com/nivaca/apt](https://github.com/nivaca/apt), so that `apt
-  upgrade` brings each new version); and, for any Linux with glibc 2.34 or later,
-  an installer (`sh py-slowdown-VERSION-linux-x86_64.run`, for you alone,
-  or with sudo for everyone, with a menu entry and an uninstaller) and an
-  AppImage, which needs no installing.
+- **Linux**: an RPM for Fedora (also in Copr:
+  `sudo dnf copr enable nivaca/py-slowdown` and
+  `sudo dnf install py-slowdown`), which uses Fedora's Rubber Band,
+  PortAudio and ffmpeg; a Debian package for Debian 12, Ubuntu 22.04 and
+  later (also in the APT repository of my programs,
+  [github.com/nivaca/apt](https://github.com/nivaca/apt), so that
+  `apt upgrade` brings each new version); and, for any Linux with glibc 2.34
+  or later, an installer (`sh py-slowdown-VERSION-linux-x86_64.run`, for you
+  alone, or with sudo for everyone, with a menu entry and an uninstaller)
+  and an AppImage, which needs no installing.
 - The wheel and the source, for installing with pip.
 
 Every file is signed with the key in `packaging/RPM-GPG-KEY-py-slowdown`
@@ -236,50 +238,50 @@ source gives.
 
 From the source, with Python 3.14 or later, `install/install.sh` installs it
 for one user on Linux or macOS, in an environment of its own, with a menu
-entry (`--uninstall` removes it). The script only looks for that Python
-(or takes the one given with `--python`) and runs `install/install.py` with
-it, which does the rest. It needs the Rubber Band Library (version
-3 or later) and, on Linux, PortAudio from the system: `sudo dnf install
-rubberband-libs portaudio` on Fedora, `sudo apt install librubberband3
-libportaudio2` on Debian and Ubuntu (`librubberband2` on older releases), `brew install rubberband` on macOS.
+entry (`--uninstall` removes it). The script only looks for that Python (or
+takes the one given with `--python`) and runs `install/install.py` with it,
+which does the rest. It needs the Rubber Band Library (version 3 or later)
+and, on Linux, PortAudio from the system:
+`sudo dnf install rubberband-libs portaudio` on Fedora,
+`sudo apt install librubberband3 libportaudio2` on Debian and Ubuntu
+(`librubberband2` on older releases), `brew install rubberband` on macOS.
 
 To open from YouTube, py-slowdown needs the program
-[yt-dlp](https://github.com/yt-dlp/yt-dlp), on any system: `sudo dnf
-install yt-dlp`, `sudo apt install yt-dlp`, or `pip install --user
-yt-dlp`. YouTube changes often and an old yt-dlp stops working, so it is
-better kept up to date (`pip install --user -U yt-dlp`, or `yt-dlp -U`).
-The RPM and the Debian package recommend it.
-With an account, YouTube asks yt-dlp to solve a challenge in JavaScript:
-that needs a JavaScript runtime (Deno, or Node.js, which py-slowdown
-passes to yt-dlp when there is no Deno) and yt-dlp's solver, which comes
-with `pip install --user -U "yt-dlp[default]"` (see the
-[yt-dlp wiki](https://github.com/yt-dlp/yt-dlp/wiki/EJS)).
+[yt-dlp](https://github.com/yt-dlp/yt-dlp), on any system:
+`sudo dnf install yt-dlp`, `sudo apt install yt-dlp`, or
+`pip install --user yt-dlp`. YouTube changes often and an old yt-dlp stops
+working, so it is better kept up to date (`pip install --user -U yt-dlp`, or
+`yt-dlp -U`). The RPM and the Debian package recommend it. With an account,
+YouTube asks yt-dlp to solve a challenge in JavaScript: that needs a
+JavaScript runtime (Deno, or Node.js, which py-slowdown passes to yt-dlp
+when there is no Deno) and yt-dlp's solver, which comes with
+`pip install --user -U "yt-dlp[default]"` (see the [yt-dlp
+wiki](https://github.com/yt-dlp/yt-dlp/wiki/EJS)).
 
 ### Opening from Firefox
 
-The extension "Open in py-slowdown" adds to Firefox an item for the links
-to YouTube videos (youtube.com, youtu.be, music.youtube.com), *Open in
+The extension "Open in py-slowdown" adds to Firefox an item for the links to
+YouTube videos (youtube.com, youtu.be, music.youtube.com), *Open in
 py-slowdown*, also on the page of a video outside its links (the song
 playing in YouTube Music), and a button that opens the video shown in the
 tab. YouTube Music shows a menu of its own on its songs: Shift+right click
 shows Firefox's, with the item. The link goes to the window already open,
 which downloads the audio and opens it, as with Ctrl+V; if none is open, a
-new one starts. The extension,
-`py-slowdown-firefox-VERSION.xpi`, comes with each release from 2.3.0 on:
-open it in Firefox to install it. It needs the bridge, the small program
-Firefox gives the links to: the RPM and the .deb install it for everyone;
-with the AppImage, pip or the source, run once
+new one starts. The extension, `py-slowdown-firefox-VERSION.xpi`, comes with
+each release from 2.3.0 on: open it in Firefox to install it. It needs the
+bridge, the small program Firefox gives the links to: the RPM and the .deb
+install it for everyone; with the AppImage, pip or the source, run once
 
     $ py-slowdown firefox-bridge install
 
 (`py-slowdown.AppImage firefox-bridge install` with the AppImage, and
 `firefox-bridge status` to see whether Firefox finds it). The bridge takes
 only the link of a YouTube video, from which it keeps only the video.
-Firefox installed as a Snap or a Flatpak can't start programs outside its
-box, so the bridge works only with Firefox from the distribution's
-packages or from Mozilla. The extension installs on Firefox for Android
-too, but there is no py-slowdown there to give the videos to: its button
-only says so.
+Firefox installed as a Snap or a Flatpak cannot start programs outside its
+box, so the bridge works only with Firefox from the distribution's packages
+or from Mozilla. The extension installs on Firefox for Android too, but
+there is no py-slowdown there to give the videos to: its button only says
+so.
 
 To run it from the source, with [uv](https://docs.astral.sh/uv/):
 
@@ -308,8 +310,9 @@ Where things are kept
   Settings > Settings files of each recording (or not at all). Those of
   version 1.2.0 (`song.xml`) are still read, and replaced.
 - The audio opened from YouTube: in `py-slowdown` in the Music folder
-  (`~/Music/py-slowdown`; `~/Music` if the system names the home folder
-  as the Music folder), or in the folder chosen in Settings > YouTube…, as `Title [id].webm` (or `.m4a`).
+  (`~/Music/py-slowdown`; `~/Music` if the system names the home folder as
+  the Music folder), or in the folder chosen in Settings > YouTube…, as
+  `Title [id].webm` (or `.m4a`).
 - Bookmarks, loops, positions and how each file was played:
   `bookmarks.json`, by the full path of each audio
   file, in `~/.local/share/py-slowdown/` on Linux (`$XDG_DATA_HOME`),
@@ -340,20 +343,21 @@ Code signing policy
 
 No installer for Windows or macOS is published, so none is signed with
 Authenticode or by Apple. The GPG signatures of every release, the team
-roles and the privacy policy (the program never connects to the internet) are in
-[CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
+roles and the privacy policy (the program never connects to the internet)
+are in [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
 
 License
 -------
 
-py-slowdown is free software, under the GNU General Public License,
-version 3 or later (see [LICENSE](LICENSE)). It uses the Rubber Band
-Library (GPL 2 or later), PortAudio (MIT), PyAV (BSD) with FFmpeg (LGPL 2.1
-or later), PySide6 (LGPL 3), sounddevice (MIT) and NumPy (BSD), all of them
-compatible with that licence. The AppImage and the Debian package carry a
-Rubber Band compiled from its source, which is published with each release.
-How the markers are written in the files of Transcribe! was learnt from
-Rory O’Kane's [Transcribe-xsc-file-converter](https://github.com/roryokane/Transcribe-xsc-file-converter)
+py-slowdown is free software, under the GNU General Public License, version
+3 or later (see [LICENSE](LICENSE)). It uses the Rubber Band Library (GPL 2
+or later), PortAudio (MIT), PyAV (BSD) with FFmpeg (LGPL 2.1 or later),
+PySide6 (LGPL 3), sounddevice (MIT) and NumPy (BSD), all of them compatible
+with that licence. The AppImage and the Debian package carry a Rubber Band
+compiled from its source, which is published with each release. How the
+markers are written in the files of Transcribe! was learnt from Rory
+O’Kane's
+[Transcribe-xsc-file-converter](https://github.com/roryokane/Transcribe-xsc-file-converter)
 (BlueOak-1.0.0); none of its code is used.
 
 Nicolas Vaughan &lt;nicolasvaughan@proton.me&gt;

@@ -7,8 +7,8 @@ py-slowdown es software libre, bajo la Licencia Pública General de GNU,
 versión 3 o posterior (GPL-3.0-or-later). Está hecho sobre el software de
 código abierto que se lista aquí: las bibliotecas que usa, los programas que
 corre y las herramientas con que se hace, se prueba y se empaqueta. Las
-versiones son las de py-slowdown 2.4.3 (como las resuelve `uv.lock`); `uv
-tree` muestra las de cualquier versión posterior. Las licencias van como
+versiones son las de py-slowdown 2.4.4 (como las resuelve `uv.lock`);
+`uv tree` muestra las de cualquier versión posterior. Las licencias van como
 identificadores SPDX, tal como cada proyecto las declara.
 
 Todas estas licencias permiten su uso en un programa bajo la GPL 3. La

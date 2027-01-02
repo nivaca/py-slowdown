@@ -4,6 +4,13 @@ All notable changes to py-slowdown. The releases, with the AppImage, the
 Debian package, the RPM, the wheel and the source, are on
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
+## 2.4.4 — 2027-01-01
+
+- The documentation was revised, in English and in Spanish: plainer wording,
+  no contractions, and curly quotes in the Spanish.
+- The Firefox add-on has not changed: its latest version is the one of
+  2.4.3.
+
 ## 2.4.3 — 2026-12-28
 
 - Spanish texts quote with curly quotes (“ ”) instead of angle quotes (the
@@ -82,13 +89,12 @@ YouTube links from Firefox.
 
 - A Firefox extension, "Open in py-slowdown" (`firefox/`), for Firefox on
   the computer: a right click on the link of a YouTube video (youtube.com,
-  youtu.be, music.youtube.com), or on the page of a video (the song
-  playing in YouTube Music), gives *Open in py-slowdown*, and its button
-  opens the video shown in the tab. In Spanish, *Abrir en py-slowdown*.
-  On YouTube Music's songs, which have a menu of their own, Shift+right
-  click shows Firefox's.
-  On Firefox for Android it installs, but its button only says that it
-  works on a computer with py-slowdown.
+  youtu.be, music.youtube.com), or on the page of a video (the song playing
+  in YouTube Music), gives *Open in py-slowdown*, and its button opens the
+  video shown in the tab. In Spanish, *Abrir en py-slowdown*. On YouTube
+  Music's songs, which have a menu of their own, Shift+right click shows
+  Firefox's. On Firefox for Android it installs, but its button only says
+  that it works on a computer with py-slowdown.
 - The bridge, the program Firefox gives the links to (native messaging),
   takes only the link of a YouTube video and gives py-slowdown only the
   video. The RPM and the .deb install it for everyone;
@@ -244,11 +250,11 @@ A script to convert many files of Transcribe! at once.
 
 Files of Transcribe! are opened, and the Tap button shows the tempo tapped.
 
-- **Files of Transcribe!** (`.xsc`) are opened (File > Import .xsc,
-  File > Open, the command line, or dropped on the window): their recording comes with their
-  sections and named measures as bookmarks, the first beat and the tempo of
-  their beats, their loops, their selection, their speed and their tuning,
-  kept from then on in its `.slx`.
+- **Files of Transcribe!** (`.xsc`) are opened (File > Import .xsc, File >
+  Open, the command line, or dropped on the window): their recording comes
+  with their sections and named measures as bookmarks, the first beat and
+  the tempo of their beats, their loops, their selection, their speed and
+  their tuning, kept from then on in its `.slx`.
 - The **Tap** button shows the tempo heard while one taps (“120 BPM”;
   “…” after the first tap), and keeps it until another file is opened or
   this one closed. Its width stays the same, so the row does not move.
@@ -273,10 +279,10 @@ Select the whole file with Ctrl+A, and a Zenodo deposit for each release.
   metadata are in `.zenodo.json`; the description is the whole README of the
   tag, in HTML. The languages, the copyright, the repository on GitHub, the
   programming language and the development status, which Zenodo's deposit
-  API doesn't take, are added to the draft through its records API.
-  The token is taken from `$ZENODO_TOKEN` or, if it isn't set, from the
-  desktop keyring (`secret-tool store --label="Zenodo token" service
-  zenodo`); `tools/zenodo.py check-token` says whether there is one.
+  API does not take, are added to the draft through its records API. The
+  token is taken from `$ZENODO_TOKEN` or, if it is not set, from the desktop
+  keyring (`secret-tool store --label="Zenodo token" service zenodo`);
+  `tools/zenodo.py check-token` says whether there is one.
 
 ## 1.4.0 — 2026-11-25
 
@@ -388,13 +394,13 @@ recording travel in a `.slx` file of its own, saved when asked.
 - **The volume goes up to 150%**, for recordings made quietly; its value is
   shown in percent beside the slider, and above 100% the slider and the
   number are red. What goes beyond full scale is clipped.
-- **The pitch in semitones and cents**, each with a knob (0 at the top),
-  its value written in the middle, a short pointer at its edge: one step for each notch of the mouse wheel, a
-  double click back to 0. The semitones from −12 to +12, the cents (hundredths of a semitone) from −50
-  to +50, to tune a recording to an instrument; they add up. Ctrl+↑ and
-  Ctrl+↓ move a semitone and keep the cents; moving the cents never makes
-  the semitones jump. The volume moves to the right of the first row, to
-  make room.
+- **The pitch in semitones and cents**, each with a knob (0 at the top), its
+  value written in the middle, a short pointer at its edge: one step for
+  each notch of the mouse wheel, a double click back to 0. The semitones
+  from −12 to +12, the cents (hundredths of a semitone) from −50 to +50, to
+  tune a recording to an instrument; they add up. Ctrl+↑ and Ctrl+↓ move a
+  semitone and keep the cents; moving the cents never makes the semitones
+  jump. The volume moves to the right of the first row, to make room.
 - **Go to the start goes to the first beat** (Home, the button, the menu)
   when the count-in is on and the file has a first beat, so that the count
   leads into it; otherwise to the beginning of the file. Its tooltip says

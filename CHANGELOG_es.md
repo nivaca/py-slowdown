@@ -4,6 +4,12 @@ Los cambios notables de py-slowdown. Las versiones publicadas, con la
 AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
 [GitHub](https://github.com/nivaca/py-slowdown/releases).
 
+## 2.4.4 — 2027-01-01
+
+- La documentación, revisada en español y en inglés: redacción más llana, y
+  comillas “ ” en español.
+- El complemento de Firefox no cambió: su última versión es la de la 2.4.3.
+
 ## 2.4.3 — 2026-12-28
 
 - Los textos en español citan con comillas inglesas (“ ”) en lugar de
@@ -85,9 +91,10 @@ Los enlaces de YouTube desde Firefox.
   YouTube (youtube.com, youtu.be, music.youtube.com), o sobre la página de
   un video (la canción que suena en YouTube Music), da *Abrir en
   py-slowdown*, y su botón abre el video que muestra la pestaña. En inglés,
-  *Open in py-slowdown*. Sobre las canciones de YouTube Music, que tienen
-  un menú propio, Mayús+clic derecho muestra el de Firefox. En Firefox para Android se instala, pero su botón
-  solo dice que funciona en un computador con py-slowdown.
+  *Open in py-slowdown*. Sobre las canciones de YouTube Music, que tienen un
+  menú propio, Mayús+clic derecho muestra el de Firefox. En Firefox para
+  Android se instala, pero su botón solo dice que funciona en un computador
+  con py-slowdown.
 - El puente, el programa al que Firefox le da los enlaces (mensajería
   nativa), solo acepta el enlace de un video de YouTube y no le da a
   py-slowdown más que el video. El RPM y el .deb lo instalan para todos;
@@ -248,11 +255,11 @@ Se abren los archivos de Transcribe!, y el botón Marcar muestra el tempo
 marcado.
 
 - Se abren los **archivos de Transcribe!** (`.xsc`) (Archivo > Importar
-  .xsc, Archivo > Abrir, la línea de comandos, o soltándolos en la
-  ventana): su grabación llega con
-  sus secciones y sus compases con nombre como marcadores, el primer pulso
-  y el tempo de sus pulsos, sus bucles, su selección, su velocidad y su
-  afinación, que desde entonces guarda su `.slx`.
+  .xsc, Archivo > Abrir, la línea de comandos, o soltándolos en la ventana):
+  su grabación llega con sus secciones y sus compases con nombre como
+  marcadores, el primer pulso y el tempo de sus pulsos, sus bucles, su
+  selección, su velocidad y su afinación, que desde entonces guarda su
+  `.slx`.
 - El botón **Marcar** muestra el tempo oído mientras se marca (“120 BPM”;
   “…” tras el primer golpe), y lo deja hasta que se abre otro archivo o se
   cierra este. Su ancho no cambia, así que la fila no se mueve.
@@ -365,13 +372,13 @@ un reloj de compases y pulsos, un modo compacto, una pantalla de inicio.
   300 % en la derecha; 5 % por cada muesca de la rueda, un doble clic la
   devuelve a 100 %. La barra y la casilla de al lado se van; 1× y
   Velocidades se quedan.
-- **El volumen también es una perilla**, junto a la altura, de 0 a 100 %
-  (el sonido de la grabación), con **Refuerzo**, que multiplica el sonido
-  por 1,8 y deja el número de la perilla como está (Configuración >
-  Refuerzo del volumen: ×1,2, 1,5, 1,8, 2, 2,5 o 3); donde eso es más
-  fuerte que la grabación (desde 75 % con ×1,8), el valor y el indicador de
-  la perilla se ven en rojo. Una grabación guardada por la 1.3 por encima de 100 % se
-  abre reforzada, a más o menos el mismo volumen.
+- **El volumen también es una perilla**, junto a la altura, de 0 a 100 % (el
+  sonido de la grabación), con **Refuerzo**, que multiplica el sonido por
+  1,8 y deja el número de la perilla como está (Configuración > Refuerzo del
+  volumen: ×1,2, 1,5, 1,8, 2, 2,5 o 3); donde eso es más fuerte que la
+  grabación (desde 75 % con ×1,8), el valor y el indicador de la perilla se
+  ven en rojo. Una grabación guardada por la 1.3 por encima de 100 % se abre
+  reforzada, a más o menos el mismo volumen.
 - **La flecha de Guardar**, en la pregunta antes de cerrar un archivo:
   Guardar siempre, en esta grabación (desde entonces se guarda al hacerlo,
   sin preguntar); Guardar siempre, en todas las grabaciones (se apaga
@@ -408,8 +415,9 @@ grabación viajan en un archivo `.slx` propio, que se guarda cuando se pide.
   aparece en por ciento junto a la barra, y por encima de 100 % la barra y
   el número están en rojo. Lo que pasa del máximo se recorta.
 - **La altura en semitonos y cents**, cada uno con una perilla (el 0
-  arriba), su valor escrito en el centro y una raya corta en el borde: un paso por cada muesca de la rueda del
-  ratón, y un doble clic la vuelve a 0. Los semitonos de −12 a +12, los cents (centésimas de semitono) de −50 a
+  arriba), su valor escrito en el centro y una raya corta en el borde: un
+  paso por cada muesca de la rueda del ratón, y un doble clic la vuelve a 0.
+  Los semitonos de −12 a +12, los cents (centésimas de semitono) de −50 a
   +50, para afinar una grabación con un instrumento; se suman. Ctrl+↑ y
   Ctrl+↓ mueven un semitono y conservan los cents; mover los cents nunca
   hace saltar los semitonos. El volumen pasa a la derecha de la primera

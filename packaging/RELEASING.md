@@ -2,13 +2,12 @@
 
 1. Set the new version in `pyproject.toml` and `src/py_slowdown/__init__.py`
    (and in `firefox/manifest.json` only if the extension changed since its
-   version was last raised: it keeps its own version, see step 2), add it to the releases of
-   `packaging/io.github.nivaca.py-slowdown.metainfo.xml`, remake the manual
-   pages (`uv run python tools/manpage.py`), then bump the spec, with a
-   changelog entry:
+   version was last raised: it keeps its own version, see step 2), add it to
+   the releases of `packaging/io.github.nivaca.py-slowdown.metainfo.xml`,
+   remake the manual pages (`uv run python tools/manpage.py`), then bump the
+   spec, with a changelog entry:
 
-   ```bash
-   rpmdev-bumpspec -n 0.2.0 -c "What changed" \
+   ```bash rpmdev-bumpspec -n 0.2.0 -c "What changed" \
        -u "Nicolas Vaughan <nicolasvaughan@proton.me>" packaging/py-slowdown.spec
    ```
 
@@ -16,30 +15,28 @@
 
 2. Commit, then publish:
 
-   ```bash
-   uv run python tools/release.py --notes-file NOTES.md
-   ```
+   ```bash uv run python tools/release.py --notes-file NOTES.md ```
 
    This runs the tests; makes the wheel, the source package, the ZIP of the
    source, the AppImage, the Debian package, the Firefox extension signed by
-   Mozilla (`tools/amo.py`: sent to addons.mozilla.org as an unlisted version,
-   with the API keys kept in the keyring; `--no-firefox` leaves it out), only
-   when its version is that of the release: unchanged, it isn't sent again, and
-   the notes say which release has the latest; changed since its version was
-   last raised but without a new one, the release stops before it starts) and
-   the signed RPM (always; `--no-rpm` leaves it out); signs every file (`FILE.asc`), with
-   `SHA256SUMS` and its signature, and checks each signature with only the
-   public key that is published (`tools/sign_release.py`); sends the signed
-   source RPM to Copr (project nivaca/py-slowdown) and waits for its builds,
-   which run the tests again; then tags `vVERSION`, a signed tag, and checks
-   it (`git tag -v`); pushes to GitHub (`origin`); and attaches the files to
-   the release there. The releases are published on GitHub only.
-   `--dry-run` only shows the commands. It also makes the installer for
-   Linux (`.run`, from the AppImage).
-   Everything but the RPM is made in `build/release/`, not in `dist/`, and
-   deleted at the end, once published: the RPM (in `build/rpm/` and its
-   copy in `dist/`), the source package, the ZIP and the signed Firefox
-   extension (`.xpi`) are kept in `dist/`, the newest of each.
+   Mozilla (`tools/amo.py`: sent to addons.mozilla.org as an unlisted
+   version, with the API keys kept in the keyring; `--no-firefox` leaves it
+   out), only when its version is that of the release: unchanged, it is not
+   sent again, and the notes say which release has the latest; changed since
+   its version was last raised but without a new one, the release stops
+   before it starts) and the signed RPM (always; `--no-rpm` leaves it out);
+   signs every file (`FILE.asc`), with `SHA256SUMS` and its signature, and
+   checks each signature with only the public key that is published
+   (`tools/sign_release.py`); sends the signed source RPM to Copr (project
+   nivaca/py-slowdown) and waits for its builds, which run the tests again;
+   then tags `vVERSION`, a signed tag, and checks it (`git tag -v`); pushes
+   to GitHub (`origin`); and attaches the files to the release there. The
+   releases are published on GitHub only. `--dry-run` only shows the
+   commands. It also makes the installer for Linux (`.run`, from the
+   AppImage). Everything but the RPM is made in `build/release/`, not in
+   `dist/`, and deleted at the end, once published: the RPM (in `build/rpm/`
+   and its copy in `dist/`), the source package, the ZIP and the signed
+   Firefox extension (`.xpi`) are kept in `dist/`, the newest of each.
 
 3. The installers for Windows and macOS are not published, since
    December 2026: not with each release, nor afterwards. Whoever needs one
@@ -65,23 +62,21 @@ sudo dnf install rpm-build rpm-sign rpmdevtools python3-devel pyproject-rpm-macr
 whole test suite on the installed package, so they must be installed here.
 It runs it as `tools/test.py` does, each test file in a process of its own,
 as many at once as the build may use (`RPM_BUILD_NCPUS` lowers it): the
-whole RPM is built in under a minute.
-(Where RPM Fusion's `ffmpeg` is installed, it provides `/usr/bin/ffmpeg`
-instead of `ffmpeg-free`.)
+whole RPM is built in under a minute. (Where RPM Fusion's `ffmpeg` is
+installed, it provides `/usr/bin/ffmpeg` instead of `ffmpeg-free`.)
 
 ## The installers for Windows and macOS
 
 `tools/bundle-installer.py` makes them, each on its own system (whoever
-needs one, or the workflow on GitHub when it is run by hand): a Python 3.14 of python-build-standalone, pinned with its
-SHA-256, with py-slowdown and its wheels installed into it, Qt trimmed as
-in the AppImage, and the Rubber Band of `tools/build-libs.py` (for
-Windows compiled with zig, from any system; for macOS with Apple's clang,
-on macOS). `--stage-only` lays out the folder of an installer on any
-system, to look at it. They are written in `build/installers/`, not in
-`dist/`. They are not signed
-by Microsoft or Apple (that needs paid certificates), nor with the
-project's GPG key, so SmartScreen and Gatekeeper warn the first time; the
-manuals say what to do.
+needs one, or the workflow on GitHub when it is run by hand): a Python 3.14
+of python-build-standalone, pinned with its SHA-256, with py-slowdown and
+its wheels installed into it, Qt trimmed as in the AppImage, and the Rubber
+Band of `tools/build-libs.py` (for Windows compiled with zig, from any
+system; for macOS with Apple's clang, on macOS). `--stage-only` lays out the
+folder of an installer on any system, to look at it. They are written in
+`build/installers/`, not in `dist/`. They are not signed by Microsoft or
+Apple (that needs paid certificates), nor with the project's GPG key, so
+SmartScreen and Gatekeeper warn the first time; the manuals say what to do.
 
 ## The libraries in the AppImage and the Debian package
 
@@ -105,10 +100,11 @@ machine's gpg keyring. A copy of the public key is
 
 The same key signs everything a release publishes: the RPM (inside it), each
 file (a detached signature, `FILE.asc`), `SHA256SUMS`, and the tag. A
-release stops before publishing anything if one signature doesn't verify
+release stops before publishing anything if one signature does not verify
 with the published key. gpg must have the key's passphrase cached when the
-release runs in the background (sign anything once first, e.g. `echo test |
-gpg --clearsign -u 81870643CA221AF90C30554EBE6832CD35994948 > /dev/null`).
+release runs in the background (sign anything once first, e.g.
+`echo test | gpg --clearsign -u 81870643CA221AF90C30554EBE6832CD35994948 >
+/dev/null`).
 
 For GitHub to show the tags as "Verified", the public key must be added to
 the GitHub account (Settings > SSH and GPG keys), and its e-mail address be
@@ -125,28 +121,28 @@ API token in `~/.config/copr` (it expires after 180 days).
 ## Zenodo
 
 Each release makes in `build/zenodo/` what goes to Zenodo: the tree of the
-tag as `py-slowdown-VERSION-source.zip`, made with `git archive`, its signature,
-a `SHA256SUMS` of only that file with its signature, and the public key.
-`tools/release.py` makes it after the tag (`tools/zenodo.py collect`),
-and checks every signature there with only the public key.
-The packages of the release (the wheel, the AppImage, the RPM...) stay on
-GitHub only; Zenodo keeps the source, manuals included.
+tag as `py-slowdown-VERSION-source.zip`, made with `git archive`, its
+signature, a `SHA256SUMS` of only that file with its signature, and the
+public key. `tools/release.py` makes it after the tag
+(`tools/zenodo.py collect`), and checks every signature there with only the
+public key. The packages of the release (the wheel, the AppImage, the
+RPM...) stay on GitHub only; Zenodo keeps the source, manuals included.
 
 At the end of each release, `tools/release.py` sends it to Zenodo and
 publishes it (unless `--no-zenodo`; with `--zenodo-draft` it stays a draft;
-`tools/zenodo.py upload [--publish]` does the same on its own),
-with the metadata of `.zenodo.json`, the version, the date of the tag,
-links to the tag on GitHub, and the whole `README.md` of the tag
-as the description, in HTML (headings become bold paragraphs and images are
-left out, since Zenodo doesn't take them). What Zenodo's deposit API doesn't
-take is then set on the draft through its records API: the languages
-(`languages` in `.zenodo.json`), the copyright (the year of the tag and the
-first creator), the repository on GitHub, the programming language and the
-development status (`programming_language`, `development_status`). If Zenodo already has a published
-deposit with the same title, the draft is a new version of it, under the
-same concept DOI. It is published at the end, with a new DOI, once
-all of that is set; a draft left on Zenodo (with `--zenodo-draft`, or
-by a failure) is published with `tools/zenodo.py publish`. The token (made at
+`tools/zenodo.py upload [--publish]` does the same on its own), with the
+metadata of `.zenodo.json`, the version, the date of the tag, links to the
+tag on GitHub, and the whole `README.md` of the tag as the description, in
+HTML (headings become bold paragraphs and images are left out, since Zenodo
+does not take them). What Zenodo's deposit API does not take is then set on
+the draft through its records API: the languages (`languages` in
+`.zenodo.json`), the copyright (the year of the tag and the first creator),
+the repository on GitHub, the programming language and the development
+status (`programming_language`, `development_status`). If Zenodo already has
+a published deposit with the same title, the draft is a new version of it,
+under the same concept DOI. It is published at the end, with a new DOI, once
+all of that is set; a draft left on Zenodo (with `--zenodo-draft`, or by a
+failure) is published with `tools/zenodo.py publish`. The token (made at
 https://zenodo.org/account/settings/applications/, with deposit:write and
 deposit:actions) is kept once in the desktop keyring:
 

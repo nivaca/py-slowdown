@@ -3,10 +3,10 @@ Open-source software used by py-slowdown
 
 *(Español: [TERCEROS_es.md](TERCEROS_es.md))*
 
-py-slowdown is free software, under the GNU General Public License, version 3
-or later (GPL-3.0-or-later). It is built on the open-source software listed
-here: the libraries it uses, the programs it runs, and the tools that build,
-test and package it. The versions are those of py-slowdown 2.4.3 (as
+py-slowdown is free software, under the GNU General Public License, version
+3 or later (GPL-3.0-or-later). It is built on the open-source software
+listed here: the libraries it uses, the programs it runs, and the tools that
+build, test and package it. The versions are those of py-slowdown 2.4.4 (as
 `uv.lock` resolves them); `uv tree` shows those of any later version.
 Licences are given as SPDX identifiers, as each project declares them.
 
@@ -60,19 +60,18 @@ PSF-2.0), and a Rubber Band and a PortAudio compiled by
 Rubber Band), with the C++ library of [zig](https://ziglang.org) (LLVM's
 libc++, Apache-2.0 WITH LLVM-exception) inside.
 
-They also carry, in `opt/x11-libs/`, the X11 libraries that Qt 6.5 and
-later needs and many systems lack (a new Ubuntu 22.04 among them):
-libxcb-cursor, libxcb-icccm, libxcb-image, libxcb-keysyms,
-libxcb-render-util and libxcb-util ([xcb-util](https://gitlab.freedesktop.org/xorg/lib),
-by the X.Org Foundation and others), libxcb-xkb
+They also carry, in `opt/x11-libs/`, the X11 libraries that Qt 6.5 and later
+needs and many systems lack (a new Ubuntu 22.04 among them): libxcb-cursor,
+libxcb-icccm, libxcb-image, libxcb-keysyms, libxcb-render-util and
+libxcb-util ([xcb-util](https://gitlab.freedesktop.org/xorg/lib), by the
+X.Org Foundation and others), libxcb-xkb
 ([libxcb](https://gitlab.freedesktop.org/xorg/lib/libxcb)) and libxkbcommon
 with libxkbcommon-x11 ([libxkbcommon](https://xkbcommon.org/), by Daniel
-Stone, Ran Benita and others), under the MIT and X11 licences (Debian's
-own packaging files under GPL-2.0-or-later). They are the compiled
-libraries of [Debian 10](https://archive.debian.org/debian/) (libxcb-util.so.1
-of Debian 11), copied unchanged, each with the copyright notice of its
-package; `packaging/appimage/x11_libs.py` loads them only when the system
-lacks them.
+Stone, Ran Benita and others), under the MIT and X11 licences (Debian's own
+packaging files under GPL-2.0-or-later). They are the compiled libraries of
+[Debian 10](https://archive.debian.org/debian/) (libxcb-util.so.1 of Debian
+11), copied unchanged, each with the copyright notice of its package;
+`packaging/appimage/x11_libs.py` loads them only when the system lacks them.
 
 
 What it learnt from other programs
@@ -103,7 +102,7 @@ py-tuner or in py-slowdown):
 | Software | Licence | The ideas that reached py-slowdown through py-tuner |
 |---|---|---|
 | [Strobie](https://github.com/dsego/strobe-tuner) (strobe-tuner), by Davorin Šego | GPL-3.0 | The prominence of a partial over its local background (its harmonic stack), used to choose the octave and to name the peaks of the spectrum; the high-pass under the range; the spectrum with its loudest peaks named |
-| [Entropy Piano Tuner](https://gitlab.com/tp3/Entropy-Piano-Tuner), by Haye Hinrichsen and Christoph Wick | GPL-3.0 | The negative weights of its key recognizer's kernel, where the partials of a wrong octave would fall |
+| [Entropy Piano Tuner](https://gitlab.com/tp3/Entropy-Piano-Tuner), by Haye Hinrichsen and Christoph Wick | GPL-3.0 | The negative weights of its key recogniser's kernel, where the partials of a wrong octave would fall |
 | [Tuneo](https://github.com/DonBraulio/tuneo), by Braulio Ríos | "MIT No-Competition" (MIT with a restriction on commercial app stores) | Following the note that is sounding (its octave) from one moment to the next |
 
 
