@@ -6,8 +6,7 @@ AppImage, el paquete de Debian, el RPM, el wheel y el código fuente, están en
 
 ## 2.4.4 — 2027-01-01
 
-- La documentación, revisada en español y en inglés: redacción más llana, y
-  comillas “ ” en español.
+- La documentación, revisada en español y en inglés: redacción más llana.
 - El complemento de Firefox no cambió: su última versión es la de la 2.4.3.
 
 ## 2.4.3 — 2026-12-28

@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-slowdown
-Version:        2.4.3
+Version:        2.4.4
 Release:        1%{?dist}
 Summary:        Play audio slower or faster without changing its pitch
 
@@ -113,6 +113,9 @@ export HOME="$PWD/check-home"
 %lang(es) %{_mandir}/es/man1/py-slowdown.1*
 
 %changelog
+* Fri Jan 01 2027 Nicolas Vaughan <nicolasvaughan@proton.me> - 2.4.4-1
+- Documentation revised in English and Spanish
+
 * Mon Dec 28 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 2.4.3-1
 - A .slx whose recording is lost offers to find it; a .slx of another name is
   written again, not copied

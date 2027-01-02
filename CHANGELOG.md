@@ -7,7 +7,7 @@ Debian package, the RPM, the wheel and the source, are on
 ## 2.4.4 — 2027-01-01
 
 - The documentation was revised, in English and in Spanish: plainer wording,
-  no contractions, and curly quotes in the Spanish.
+  British spelling and no contractions.
 - The Firefox add-on has not changed: its latest version is the one of
   2.4.3.
 
